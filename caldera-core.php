@@ -143,7 +143,7 @@ if ( !version_compare(PHP_VERSION, '8.4.0', '>=') ) {
 
 	add_action('plugins_loaded', [ 'Caldera_Forms', 'get_instance' ]);
 
-	// ACSIM : shortcode [cf_entries] (ex-extension « Caldera Entries Shortcode »), classes/shortcode/entries.php.
+	// ACSIM : shortcode [cf_entries] (d'abord extension de site « Caldera Entries Shortcode »), classes/shortcode/entries.php.
 	add_action('plugins_loaded', 'caldera_forms_entries_shortcode_init', 20);
 	function caldera_forms_entries_shortcode_init()
 	{

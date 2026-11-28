@@ -1,10 +1,11 @@
 <?php
 /**
- * Shortcode [cf_entries form_id="..."] : tableau des entrées d'un formulaire + fenêtre de détail.
+ * Shortcode [cf_entries form_id="..."] : tableau public allégé des entrées d'un formulaire (quelques champs choisis,
+ * sans les colonnes techniques de la liste d'admin : date de soumission, numéro d'entrée...) + fenêtre de détail.
  *
- * Intégré à Caldera Forms (ACSIM) depuis l'extension autonome « Caldera Entries Shortcode (table + modal) » 1.0.6.
+ * Écrit pour ce fork ; d'abord utilisé comme extension de site « Caldera Entries Shortcode (table + modal) » 1.0.6.
  * Mêmes shortcode et action AJAX : les pages existantes ne changent pas.
- * Différences avec l'extension :
+ * Différences avec cette extension :
  *  - le jeton (nonce) est lié au formulaire affiché : la fenêtre de détail ne peut plus lire les entrées
  *    d'un autre formulaire (avant, n'importe quel form_id était accepté, y compris pour les visiteurs anonymes) ;
  *  - unserialize() sans objets (allowed_classes => false).
