@@ -3,6 +3,10 @@
 
 namespace calderawp\calderaforms\cf2;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 
 use calderawp\calderaforms\cf2\Fields\FieldTypes\FileFieldType;
 use calderawp\calderaforms\cf2\Fields\Handlers\FileFieldHandler;

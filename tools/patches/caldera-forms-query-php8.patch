@@ -1,0 +1,33 @@
+--- a/vendor/calderawp/caldera-forms-query/src/CreatesSqlQueries.php
++++ b/vendor/calderawp/caldera-forms-query/src/CreatesSqlQueries.php
+@@ -38,7 +38,7 @@
+ 	 * @param MySqlBuilder|null $builder New builder or null to use default empty
+ 	 * @return $this
+ 	 */
+-	public function resetBuilder(MySqlBuilder $builder = null);
++	public function resetBuilder(?MySqlBuilder $builder = null);
+ 
+ 	/**
+ 	 * Reset the query
+--- a/vendor/calderawp/caldera-forms-query/src/MySqlBuilder.php
++++ b/vendor/calderawp/caldera-forms-query/src/MySqlBuilder.php
+@@ -19,7 +19,7 @@
+ 	 *
+ 	 * @param PlaceholderWriter|null $writer
+ 	 */
+-	public function setPlaceHolderWriter(PlaceholderWriter $writer = null)
++	public function setPlaceHolderWriter(?PlaceholderWriter $writer = null)
+ 	{
+ 		if ($writer) {
+ 			$this->placeholderWriter = $writer;
+--- a/vendor/calderawp/caldera-forms-query/src/QueryBuilder.php
++++ b/vendor/calderawp/caldera-forms-query/src/QueryBuilder.php
+@@ -45,7 +45,7 @@
+ 	}
+ 
+ 	/** @inheritdoc */
+-	public function resetBuilder(MySqlBuilder $builder = null)
++	public function resetBuilder(?MySqlBuilder $builder = null)
+ 	{
+ 		if (! $builder) {
+ 			$builder = new MySqlBuilder();

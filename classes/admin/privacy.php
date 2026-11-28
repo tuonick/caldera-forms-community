@@ -77,7 +77,7 @@ class Caldera_Forms_Admin_Privacy{
 				</div>
 			',
 				esc_attr( $id_attr ),
-				$pii_text,
+				$pii_text, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Already escaped with esc_html__() on line 57.
 				esc_attr( $id_attr ),
 				sprintf( 'config[fields][%s][config][%s]',
 					esc_attr($field_id),

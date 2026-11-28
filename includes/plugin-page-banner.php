@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 add_action('admin_init', 'caldera_forms_notice_ignore');
 add_action('admin_notices', 'caldera_forms_activation_admin_notice');
 
@@ -242,7 +246,7 @@ function caldera_forms_activation_admin_notice() {
 
 			<div class="updated caldera_forms">
 				<header>
-					<img src="<?php echo CFCORE_URL; ?>/assets/images/new-icon.png"  class="caldera_forms-logo" style="width:80px;hieght:80px;"/>
+					<img src="<?php echo esc_attr( CFCORE_URL ); ?>/assets/images/new-icon.png"  class="caldera_forms-logo" style="width:80px;hieght:80px;"/>
 
 					<h3><?php esc_html_e( 'Thanks for installing Caldera Forms','caldera-forms'); ?></h3>
 
@@ -251,14 +255,14 @@ function caldera_forms_activation_admin_notice() {
 				<div class="caldera_forms-banner-actions">
 
 					<div class="caldera_forms-banner-action">
-						<a href="https://calderaforms.com/getting-started?utm_source=wordpress&utm_medium=plugin-page&utm_term=v<?php echo CFCORE_VER; ?>&utm_campaign=post-install-banner">
+						<a href="https://calderaforms.com/getting-started?utm_source=wordpress&utm_medium=plugin-page&utm_term=v<?php echo esc_attr( CFCORE_VER ); ?>&utm_campaign=post-install-banner">
 							<span class="dashicons dashicons-admin-settings"></span>
 							<?php esc_html_e('Get Started','caldera-forms'); ?>
 						</a>
 					</div>
 
 					<div class="caldera_forms-banner-action">
-						<a href="https://calderaforms.com/caldera-forms-add-ons?utm_source=wordpress&utm_medium=plugin-page&utm_term=v<?php echo CFCORE_VER; ?>&utm_campaign=post-install-banner" target="_blank">
+						<a href="https://calderaforms.com/caldera-forms-add-ons?utm_source=wordpress&utm_medium=plugin-page&utm_term=v<?php echo esc_attr( CFCORE_VER ); ?>&utm_campaign=post-install-banner" target="_blank">
 							<span class="dashicons dashicons-download"></span>
 							<?php esc_html_e('Go Further','caldera-forms'); ?>
 						</a>
@@ -303,6 +307,7 @@ function caldera_forms_activation_admin_notice() {
 function caldera_forms_notice_ignore() {
 	$user_id = get_current_user_id();
 
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Dismisses an admin notice for the current user only.
 	if ( isset($_GET['caldera_forms_notice_ignore']) && '0' == $_GET['caldera_forms_notice_ignore'] ) {
 		add_user_meta($user_id, 'caldera_forms_activation_ignore_notice', 'true', true);
 	}

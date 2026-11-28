@@ -1,8 +1,12 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
+<?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms_Admin::add_shortcode_inserter().
+?>
 <div class="caldera-backdrop caldera-forms-insert-modal" style="display: none;"></div>
 <form id="calderaf_forms_shortcode_modal" class="caldera-modal-wrap caldera-forms-insert-modal" style="display: none; width: 700px; max-height: 500px; margin-left: -350px;">
 	<div class="caldera-modal-title" id="calderaf_forms_shortcode_modalTitle" style="display: block;">
 		<a href="#close" class="caldera-modal-closer" data-dismiss="modal" aria-hidden="true" id="calderaf_forms_shortcode_modalCloser">×</a>
-		<h3 class="modal-label" id="calderaf_forms_shortcode_modalLable"><?php echo __('Insert Caldera Form', 'caldera-forms'); ?></h3>
+		<h3 class="modal-label" id="calderaf_forms_shortcode_modalLable"><?php echo esc_html__('Insert Caldera Form', 'caldera-forms'); ?></h3>
 	</div>
 	<div class="caldera-modal-body none" id="calderaf_forms_shortcode_modalBody" style="width: 70%;">
 		<div class="modal-body modal-forms-list">
@@ -12,15 +16,15 @@
 			if(!empty($forms)){
 				foreach($forms as $form_id=>$form){
 
-					echo '<div class="modal-list-item"><label><input name="insert_form_id" autocomplete="off" class="selected-form-shortcode" value="' . $form_id . '" type="radio">' . $form['name'];
+					echo '<div class="modal-list-item"><label><input name="insert_form_id" autocomplete="off" class="selected-form-shortcode" value="' . esc_attr( $form_id ) . '" type="radio">' . esc_html( $form['name'] );
 					if(!empty($form['description'])){
-						echo '<p style="margin-left: 20px;" class="description"> '.$form['description'] .' </p>';
+						echo '<p style="margin-left: 20px;" class="description"> '.$form['description'] .' </p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form description may contain HTML; stored by form admins.
 					}
 					echo ' </label></div>';
 
 				}
 			}else{
-				echo '<p>' . __('You don\'t have any forms to insert.', 'caldera-forms') .'</p>';
+				echo '<p>' . esc_html__('You don\'t have any forms to insert.', 'caldera-forms') .'</p>';
 			}
 
 		?>
@@ -50,7 +54,7 @@
 	<?php if(!empty($forms)){ ?>		
 		<button class="button caldera-form-shortcode-insert" style="float:right;"><?php esc_html_e('Insert Form', 'caldera-forms'); ?></button>
 	<?php }else{ ?>
-		<button class="button caldera-modal-closer"><?php echo __('Close', 'caldera-forms'); ?></button>
+		<button class="button caldera-modal-closer"><?php echo esc_html__('Close', 'caldera-forms'); ?></button>
 	<?php } ?>
 	</div>
 </form>

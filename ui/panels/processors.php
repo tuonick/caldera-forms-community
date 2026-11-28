@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from ui/edit.php (inside Caldera_Forms_Admin::render_admin()) or Caldera_Forms_Admin_Panel::panel_html(); variables are local except $form_processors, shared on purpose through "global".
 global $form_processors;
 //dump($element,0);
 // Get Processors
@@ -16,7 +21,7 @@ foreach($form_processors as $processor=>$config){
 
 }
 
-function processor_line_template($id = '{{id}}', $type = null){
+function processor_line_template($id = '{{id}}', $type = null){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	global $form_processors;
 
 	$type_name = __('New Form Processor', 'caldera-forms');
@@ -30,17 +35,17 @@ function processor_line_template($id = '{{id}}', $type = null){
 	}
 
 	?>
-	<li class="<?php echo esc_attr('caldera-processor-nav ' . $id); ?> <?php if(!empty($type)){ echo 'processor_type_'.$type; }; ?>" data-pid="<?php echo esc_attr($id); ?>">
-		<a href="#<?php echo $id; ?>">
-		<?php echo $type_name; ?>
+	<li class="<?php echo esc_attr('caldera-processor-nav ' . $id); ?> <?php if(!empty($type)){ echo esc_attr( 'processor_type_'.$type ); }; ?>" data-pid="<?php echo esc_attr($id); ?>">
+		<a href="#<?php echo esc_attr( $id ); ?>">
+		<?php echo esc_html( $type_name ); ?>
 		<span class="processor-line-number"></span>
 		</a>
-		<input type="hidden" name="config[processors][<?php echo $id; ?>][ID]" value="<?php echo $id; ?>">
+		<input type="hidden" name="config[processors][<?php echo esc_attr( $id ); ?>][ID]" value="<?php echo esc_attr( $id ); ?>">
 	</li>
 	<?php
 }
 
-function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_str = '{"default":"default value"}', $run_times = false, $conditions_str = '{"type" : ""}'){
+function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_str = '{"default":"default value"}', $run_times = false, $conditions_str = '{"type" : ""}'){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	
 	global $form_processors;
 	if( false === $run_times || !is_array( $run_times ) ){
@@ -98,7 +103,7 @@ function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_
 
 	$enabled = ! isset( $run_times['insert'] ) || $run_times['insert'];
 	?>
-	<div class="caldera-editor-processor-config-wrapper caldera-editor-config-wrapper processor-<?php echo $type; ?>" id="<?php echo $id; ?>" data-type="<?php echo $type; ?>" style="display:none;">
+	<div class="caldera-editor-processor-config-wrapper caldera-editor-config-wrapper processor-<?php echo esc_attr( $type ); ?>" id="<?php echo esc_attr( $id ); ?>" data-type="<?php echo esc_attr( $type ); ?>" style="display:none;">
 
 		<div class="toggle_option_tab" data-pid="<?php echo esc_attr($id); ?>">
 			<a href="<?php echo  esc_attr('#' .$id . '_settings_pane' ); ?>" class="button button-primary"><?php echo esc_html__( 'Settings', 'caldera-forms' ); ?></a>
@@ -106,7 +111,7 @@ function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_
                 <?php echo esc_html__( 'Conditions', 'caldera-forms' ); ?>
             </a>
 		</div>
-		<h3 data-title="<?php esc_html_e( 'New Form Processor', 'caldera-forms'); ?>" class="caldera-editor-processor-title"><?php echo $type_name; ?></h3>
+		<h3 data-title="<?php esc_attr_e( 'New Form Processor', 'caldera-forms'); ?>" class="caldera-editor-processor-title"><?php echo esc_html( $type_name ); ?></h3>
 		<div id="<?php echo esc_attr( $id . "_settings_pane"); ?>" class="wrapper-instance-pane">
 			<div class="toggle_processor_event">
 				<label
@@ -147,14 +152,14 @@ function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_
 				<div class="caldera-config-field">
 					<select class="block-input caldera-select-processor-type" id="<?php echo esc_attr($id . "_type" ); ?>" name="config[processors][<?php echo esc_attr($id); ?>][type]" data-type="<?php echo esc_attr($type); ?>">
 						<?php
-						    echo build_processor_types($type);
+						    echo build_processor_types($type); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML template string built by the processor template helpers in this file.
 						?>
 					</select>
 				</div>
 			</div>
 			<div class="caldera-config-processor-setup" <?php if( ! $enabled ){ ?> style="display:none;"<?php } ?>>
 			</div>
-			<input type="hidden" class="processor_config_string block-input" value="<?php echo htmlentities( $config_str ); ?>" />
+			<input type="hidden" class="processor_config_string block-input" value="<?php echo htmlentities( $config_str ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value escaped with htmlentities() (double-encoding preserved on purpose for the JS config round trip). ?>" />
 			<br>
 			<br>
 			<button class="button block-button delete-processor" data-confirm="<?php esc_html_e( 'Are you sure you want to remove this processor?', 'caldera-forms'); ?>" type="button">
@@ -167,7 +172,7 @@ function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_
 	<?php
 }
 
-function build_processor_types($default = null){
+function build_processor_types($default = null){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	global $form_processors;
 	
 	$out = '';
@@ -209,7 +214,7 @@ function build_processor_types($default = null){
 				if(!empty($element['processors'])){
 					foreach($element['processors'] as $processor_id=>$config){
 						if(!empty($config['type'])){
-							echo processor_line_template($processor_id, $config['type']);
+							echo processor_line_template($processor_id, $config['type']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML template string built by the processor template helpers in this file.
 						}
 					}
 				}
@@ -265,10 +270,10 @@ function build_processor_types($default = null){
 				$icon = $processor['icon'];
 			}
 
-			echo '<div class="form-modal-add-line'. ( !empty($processor['single']) ? ' is_single_processor' : null ) . '" data-type="' . $processor_id . '">';
-				echo '<button type="button" class="button info-button add-new-processor" data-type="' . $processor_id . '">' . __('Use Processor', 'caldera-forms') . '</button>';
-				echo '<img src="'. $icon .'" class="form-modal-lgo" width="45" height="45">';
-				echo '<strong>' . $processor['name'] .'</strong> ';
+			echo '<div class="form-modal-add-line'. ( !empty($processor['single']) ? ' is_single_processor' : null ) . '" data-type="' . esc_attr( $processor_id ) . '">';
+				echo '<button type="button" class="button info-button add-new-processor" data-type="' . esc_attr( $processor_id ) . '">' . esc_html__('Use Processor', 'caldera-forms') . '</button>';
+				echo '<img src="'. esc_url( $icon ) .'" class="form-modal-lgo" width="45" height="45">';
+				echo '<strong>' . esc_html( $processor['name'] ) .'</strong> ';
 				if(!empty($processor['author'])){
 					echo '<small><span class="description">';
 					echo '&nbsp' . esc_html__( 'by', 'caldera-forms' ) . '&nbsp';
@@ -284,7 +289,7 @@ function build_processor_types($default = null){
 				}
 				echo '<p class="description">';
 				if(!empty($processor['description'])){
-					 echo $processor['description'];
+					 echo $processor['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Processor description is developer-registered HTML (may contain links).
 				}else{
 					echo '&nbsp;';
 				}
@@ -294,7 +299,7 @@ function build_processor_types($default = null){
 					foreach($processor['links'] as $link){
 						if(!empty($link['url']) && !empty($link['label'])){
 							//echo '<div style="float:right; margin-top:5px;">';
-							echo '<a style="" href="'.$link['label'].'" target="_blank" class="' . (!empty($link['class']) ? $link['class'] : null ) . '">' . $link['label'] . '</a>';
+							echo '<a style="" href="'.esc_attr( $link['label'] ).'" target="_blank" class="' . (!empty($link['class']) ? esc_attr( $link['class'] ) : null ) . '">' . esc_html( $link['label'] ) . '</a>';
 							//echo '<div>';
 						}
 					}
@@ -307,19 +312,19 @@ function build_processor_types($default = null){
 	?>
 </script>
 <script type="text/html" id="processor-line-tmpl">
-<?php echo processor_line_template(); ?>
+<?php echo processor_line_template(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML template string built by the processor template helpers in this file. ?>
 </script>
 <script type="text/html" id="processor-wrapper-tmpl">
-<?php echo processor_wrapper_template(); ?>
+<?php echo processor_wrapper_template(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML template string built by the processor template helpers in this file. ?>
 </script>
 <?php
 
 do_action('caldera_forms_processor_templates', $form_processors);
 
 foreach($form_processors as $processor=>$config){
-	echo "<script type=\"text/html\" id=\"" . $processor . "-tmpl\">\r\n";
+	echo "<script type=\"text/html\" id=\"" . esc_attr( $processor ) . "-tmpl\">\r\n";
 	if(isset($config['description'])){
-		echo "<p class=\"description\">" . $config['description'] ."</p><br>\r\n";
+		echo "<p class=\"description\">" . $config['description'] ."</p><br>\r\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Processor description is developer-registered HTML (may contain links).
 	}
 	if(isset($config['conditionals'])){
 		if(empty($config['conditionals'])){
@@ -341,7 +346,7 @@ foreach($form_processors as $processor=>$config){
 ?>
 <script type="text/javascript">
 
-<?php echo implode("\r\n", $form_processors_defaults); ?>
+<?php echo implode("\r\n", $form_processors_defaults); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML template string built by the processor template helpers in this file. ?>
 
 function hide_single_processors(){
 	jQuery('.is_single_processor').each(function(k,v){

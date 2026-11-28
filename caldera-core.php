@@ -1,15 +1,18 @@
 <?php
 /*
-  Plugin Name: Caldera Forms
-  Plugin URI: https://CalderaForms.com
-  Description: Easy to use, grid based responsive form builder for creating simple to complex forms.
-  Author: Caldera Forms
-  Version: 1.9.7
-  Author URI: https://CalderaForms.com
+  Plugin Name: Caldera Forms Community
+  Description: Community fork of Caldera Forms (CalderaWP), maintained for PHP 8.4+ and WordPress 6+. Easy to use, grid based responsive form builder. Not affiliated with or endorsed by the original authors.
+  Author: CalderaWP LLC (original authors), Caldera Forms Community contributors
+  Version: 2.0.0
+  License: GPL-2.0-or-later
+  License URI: https://www.gnu.org/licenses/gpl-2.0.html
   Text Domain: caldera-forms
-  GitHub Plugin URI: https://github.com/CalderaWP/caldera-forms
-  Release Asset: true
+  Requires at least: 6.0
+  Requires PHP: 8.4
+  Update URI: false
 */
+// Fork of Caldera Forms 1.9.x (Copyright CalderaWP LLC, GPL-2.0-or-later). Changes: see CHANGES.md.
+// "Update URI: false" keeps WordPress from replacing this fork with a plugin of the same slug from WordPress.org.
 
 // If this file is called directly, abort.
 if ( !defined('WPINC') ) {
@@ -18,7 +21,7 @@ if ( !defined('WPINC') ) {
 
 //Check version minimums first
 global $wp_version;
-if ( !version_compare(PHP_VERSION, '5.6.0', '>=') ) {
+if ( !version_compare(PHP_VERSION, '8.4.0', '>=') ) {
 	function caldera_forms_php_version_nag()
 	{
 		?>
@@ -36,7 +39,7 @@ if ( !version_compare(PHP_VERSION, '5.6.0', '>=') ) {
 	add_shortcode('caldera_form', 'caldera_forms_fallback_shortcode');
 	add_shortcode('caldera_form_modal', 'caldera_forms_fallback_shortcode');
 	add_action('admin_notices', 'caldera_forms_php_version_nag');
-} elseif ( !version_compare($wp_version, '5.1.0', '>=') ) {
+} elseif ( !version_compare($wp_version, '6.0.0', '>=') ) {
 	function caldera_forms_wp_version_nag(){
 		?>
 		<div class="notice notice-error">
@@ -53,7 +56,7 @@ if ( !version_compare(PHP_VERSION, '5.6.0', '>=') ) {
 } else {
 	define('CFCORE_PATH', plugin_dir_path(__FILE__));
 	define('CFCORE_URL', plugin_dir_url(__FILE__));
-	define( 'CFCORE_VER', '1.9.7' );
+	define( 'CFCORE_VER', '2.0.0' );
 	define('CFCORE_EXTEND_URL', 'https://api.calderaforms.com/1.0/');
 	define('CFCORE_BASENAME', plugin_basename(__FILE__));
 
@@ -139,6 +142,24 @@ if ( !version_compare(PHP_VERSION, '5.6.0', '>=') ) {
 	}
 
 	add_action('plugins_loaded', [ 'Caldera_Forms', 'get_instance' ]);
+
+	// ACSIM : shortcode [cf_entries] (ex-extension « Caldera Entries Shortcode »), classes/shortcode/entries.php.
+	add_action('plugins_loaded', 'caldera_forms_entries_shortcode_init', 20);
+	function caldera_forms_entries_shortcode_init()
+	{
+		// Ancienne extension encore active : elle garde la main, on ne déclare rien en double.
+		if ( class_exists('CF_Entries_Shortcode_Table_Modal', false) ) {
+			add_action('admin_notices', function () {
+				if ( current_user_can('activate_plugins') ) {
+					echo '<div class="notice notice-warning"><p>'
+						. esc_html__('Le shortcode [cf_entries] est maintenant intégré à Caldera Forms : désactivez puis supprimez l\'extension « Caldera Entries Shortcode (table + modal) ».', 'caldera-forms')
+						. '</p></div>';
+				}
+			});
+			return;
+		}
+		new Caldera_Forms_Shortcode_Entries();
+	}
 
 
 	// Admin & Admin Ajax stuff.

@@ -647,12 +647,12 @@ jQuery( function ($) {
 				);
 				field_input
 					.appendTo(jQuery(".caldera-editor-fields-list ul.active"))
-					.focus();
+					.trigger('focus');
 			} else {
 				var group_input = jQuery(
 					'<input type="text" class="new-group-input block-input">'
 				);
-				group_input.appendTo(jQuery(".caldera-editor-groups-panel")).focus();
+				group_input.appendTo(jQuery(".caldera-editor-groups-panel")).trigger('focus');
 			}
 		}
 	);
@@ -842,7 +842,7 @@ jQuery( function ($) {
 			.val(clicked.data("type"))
 			.trigger("change");
 
-		jQuery("#" + clicked.data("field") + "_lable").focus();
+		jQuery("#" + clicked.data("field") + "_lable").trigger('focus');
 
 		jQuery("#field_setup_baldrickModalCloser").trigger("click");
 	});
@@ -970,7 +970,7 @@ jQuery( function ($) {
 		var clicked = jQuery(this),
 			input = clicked.prev();
 
-		input.focus().trigger("init.magic");
+		input.trigger('focus').trigger("init.magic");
 	});
 	// show magic tag autocompletes
 	jQuery("body").on(
@@ -1205,7 +1205,7 @@ jQuery( function ($) {
 														stream.substr(end)
 												)
 												.trigger("change")
-												.focus();
+												.trigger('focus');
 											input[0].selectionStart =
 												start +
 												selected.length -
@@ -1835,8 +1835,8 @@ jQuery( function ($) {
 		newfield.find(".icon-edit").trigger("click");
 
 		jQuery("#" + name + "_lable")
-			.focus()
-			.select();
+			.trigger('focus')
+			.trigger('select');
 		baldrickTriggers();
 		jQuery(document).trigger("field.added", {
 			field: field_set,
@@ -2345,7 +2345,7 @@ jQuery( function ($) {
 
 		if (clicked.data("bulk")) {
 			jQuery(clicked.data("bulk")).toggle();
-			jQuery(clicked.data("bulk")).find("textarea").focus();
+			jQuery(clicked.data("bulk")).find("textarea").trigger('focus');
 			return;
 		}
 
@@ -2407,7 +2407,7 @@ jQuery( function ($) {
 			handle: ".dashicons-sort",
 		});
 		if (!batch) {
-			toggle_rows.find(".toggle_label_field").last().focus();
+			toggle_rows.find(".toggle_label_field").last().trigger('focus');
 		}
 	});
 	// presets
@@ -2683,7 +2683,7 @@ jQuery( function ($) {
 		rebuild_field_binding();
 	});
 	jQuery(document).on("click", "#cf-shortcode-preview", function () {
-		jQuery(this).focus().select();
+		jQuery(this).trigger('focus').trigger('select');
 	});
 	jQuery(document).on("change", ".cf-email-preview-toggle", function () {
 		var clicked = jQuery(this),

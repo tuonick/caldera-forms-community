@@ -196,7 +196,7 @@ class Caldera_Forms_API_Form  implements  ArrayAccess {
 	/**
 	 * @inheritdoc
 	 */
-	public function offsetSet($offset, $value) {
+	public function offsetSet(mixed $offset, mixed $value): void {
 		if (is_null($offset)) {
 			$this->form[] = $value;
 		} else {
@@ -207,21 +207,21 @@ class Caldera_Forms_API_Form  implements  ArrayAccess {
 	/**
 	 * @inheritdoc
 	 */
-	public function offsetExists($offset) {
+	public function offsetExists(mixed $offset): bool {
 		return isset($this->form[$offset]);
 	}
 
 	/**
 	 * @inheritdoc
 	 */
-	public function offsetUnset($offset) {
+	public function offsetUnset(mixed $offset): void {
 		unset($this->form[$offset]);
 	}
 
 	/**
 	 * @inheritdoc
 	 */
-	public function offsetGet($offset) {
+	public function offsetGet(mixed $offset): mixed {
 		return isset($this->form[$offset]) ? $this->form[$offset] : null;
 	}
 

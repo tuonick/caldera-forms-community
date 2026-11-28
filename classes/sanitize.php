@@ -90,6 +90,7 @@ class Caldera_Forms_Sanitize {
              */
             global $wpdb;
 
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- The query template comes from the field config and is prepared with the field value.
             $output = $wpdb->prepare( $params[ 'type' ], $output );
         }
         else {
@@ -101,7 +102,7 @@ class Caldera_Forms_Sanitize {
         }
 
         if( true === $params[ 'strip_tags' ] ){
-            $output = strip_tags( $output );
+            $output = strip_tags( $output ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Plain strip_tags() kept on purpose: wp_strip_all_tags() would also drop script/style bodies and trim, changing the output.
         }
 
         return $output;
@@ -144,14 +145,7 @@ class Caldera_Forms_Sanitize {
 		else {
 			global $wpdb;
 
-			//backwords-compat check for pre WP4.0
-			if ( method_exists( 'wpdb', 'esc_like' ) ) {
-				$output = $wpdb->esc_like( self::sanitize( $input ) );
-			}
-			else {
-				// like_escape is deprecated in WordPress 4.0
-				$output = like_escape( self::sanitize( $input ) );
-			}
+			$output = $wpdb->esc_like( self::sanitize( $input ) );
 		}
 
 		return $output;
@@ -267,7 +261,7 @@ class Caldera_Forms_Sanitize {
      * @return string
      */
 	public static function sanitize_header($header){
-        return preg_replace( '=((<CR>|<LF>|0x0A/%0A|0x0D/%0D|\\n|\\r)\S).*=i', null, $header );
+        return preg_replace( '=((<CR>|<LF>|0x0A/%0A|0x0D/%0D|\\n|\\r)\S).*=i', '', $header ); // PHP84-FIX: null replacement is deprecated (PHP 8.1+)
 
 	}
 	

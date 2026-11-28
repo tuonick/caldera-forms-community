@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
     <label for="{{_id}}_allow_multiple_text">
         <?php echo esc_html__('Button Text', 'caldera-forms'); ?>

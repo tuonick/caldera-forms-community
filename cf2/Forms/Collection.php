@@ -60,7 +60,7 @@ class Collection implements FormCollection
     public function getForm(string $formId)
     {
         if (!$this->hasForm($formId)) {
-            throw new Exception("No form with ID $formId found");
+            throw new Exception( esc_html( "No form with ID $formId found" ) );
         }
         return $this->forms[$formId];
     }
@@ -90,7 +90,7 @@ class Collection implements FormCollection
     public function removeForm(string $formId)
     {
         if (!$this->hasForm($formId)) {
-            throw new Exception("No form with ID $formId found");
+            throw new Exception( esc_html( "No form with ID $formId found" ) );
         }
         unset($this->forms[$formId]);
         return $this;

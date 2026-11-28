@@ -11,13 +11,13 @@ namespace calderawp\calderaforms\pro\attachments;
 class attachments
 {
 	/**
-	 * @var phpmailer
+	 * @var mailer_attachments
 	 */
 	protected $phpMailer;
 
 	public function __construct()
 	{
-		$this->phpMailer = new phpmailer;
+		$this->phpMailer = new mailer_attachments;
 	}
 
 	/**
@@ -39,8 +39,8 @@ class attachments
 
 		try {
 			$attached = $this->phpMailer->addAttachment($path);
-		} catch ( \phpmailerException $e ) {
-			throw new Exception($e->getMessage(), $e->getCode());
+		} catch ( \PHPMailer\PHPMailer\Exception $e ) {
+			throw new Exception( esc_html( $e->getMessage() ), (int) $e->getCode() );
 		}
 
 		return $attached;

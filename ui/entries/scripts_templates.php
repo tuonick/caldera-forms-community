@@ -30,7 +30,7 @@ if( ! defined( 'ABSPATH' ) ){
 			active			= obj.rawData.active,
 			toggles			= jQuery('.status_toggles'),
 			exporter		= jQuery('.caldera-entry-exporter'),
-			tense			= ( total === 1 ? ' <?php _e('item'); ?>' : ' <?php _e('items'); ?>' ),
+			tense			= ( total === 1 ? ' <?php esc_html_e('item', 'caldera-forms' ); ?>' : ' <?php esc_html_e('items', 'caldera-forms' ); ?>' ),
 			pages			= obj.rawData.pages,
 			current			= obj.rawData.current_page,
 			form			= obj.params.trigger.data('form'),

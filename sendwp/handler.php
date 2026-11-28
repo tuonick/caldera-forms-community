@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 add_action( 'wp_ajax_caldera_forms_sendwp_remote_install', 'caldera_forms_sendwp_remote_install_handler' );
 function caldera_forms_sendwp_remote_install_handler () {
@@ -77,7 +80,7 @@ function caldera_forms_sendwp_remote_install_handler () {
     if( ! function_exists('sendwp_get_server_url') ) {
         ob_end_clean();
         echo json_encode( array(
-            'error' => esc_html__( 'Something went wrong. SendWP was not installed correctly.' ),
+            'error' => esc_html__( 'Something went wrong. SendWP was not installed correctly.', 'caldera-forms' ),
             'install' => $install,
             ) );
         exit;

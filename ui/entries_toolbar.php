@@ -1,5 +1,6 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 		<?php
-			$entry_perpage = get_option( '_caldera_forms_entry_perpage', 20 );
+			$caldera_forms_entry_perpage = get_option( '_caldera_forms_entry_perpage', 20 );
 		?>
 		<div class="caldera-entry-exporter" style="display:none;">
 			<?php wp_nonce_field( 'cf_toolbar', 'cf_toolbar_actions' ); ?>

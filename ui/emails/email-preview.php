@@ -9,7 +9,10 @@
  * @copyright 2016 CalderaWP LLC
  */
 
-if( ! defined( 'ABSPATH' ) || ! isset( $message, $headers ) ){
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+if ( ! isset( $message, $headers ) ) {
 	exit;
 }
 status_header( 200 );
@@ -56,10 +59,10 @@ header( "Cache-Control: no-cache, must-revalidate, post-check=0, pre-check=0" );
 <div id="wrap">
 	<div id="inner">
 		<div id="headers" class="item">
-			<?php echo $headers; ?>
+			<?php echo $headers; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Email headers preview built by Caldera_Forms_Email_Previews::format_headers(). ?>
 		</div>
 		<div id="message">
-			<?php echo $message; ?>
+			<?php echo $message; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Preview of the HTML mail body exactly as it would be sent. ?>
 		</div>
 	</div>
 </div>

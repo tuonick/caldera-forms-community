@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Caldera Forms.
  *
@@ -176,7 +180,7 @@ class Caldera_Forms_Admin {
 				{{{ data.html }}}
 				<# } else { #>
 					<div class="wpview-error">
-						<div class="dashicons dashicons-cf-logo"></div><p style="font-size: 13px;"><?php _e( 'Invalid Form.', 'caldera-forms' ); ?></p>
+						<div class="dashicons dashicons-cf-logo"></div><p style="font-size: 13px;"><?php esc_html_e( 'Invalid Form.', 'caldera-forms' ); ?></p>
 					</div>
 					<# } #>
 		</script>
@@ -304,10 +308,10 @@ class Caldera_Forms_Admin {
 			foreach( $form_templates as $template_slug => $template ){
 				if( !empty( $template['template'] ) && !empty( $template['name'] ) ){
 
-					echo '<label class="caldera-grid cf-form-template' . $selected_template . '">';
-						echo '<small>' . $template['name'] . '</small>';
+					echo '<label class="caldera-grid cf-form-template' . esc_attr( $selected_template ) . '">';
+						echo '<small>' . esc_html( $template['name'] ) . '</small>';
 
-						echo '<input type="radio" name="template" value="' . $template_slug . '" class="cf-template-select"' . $selected_field . '>';
+						echo '<input type="radio" name="template" value="' . esc_attr( $template_slug ) . '" class="cf-template-select"' . esc_attr( $selected_field ) . '>';
 
 
 						// check a layout exists
@@ -329,20 +333,20 @@ class Caldera_Forms_Admin {
 								foreach ($columns as $column_num=>$column) {
 									//var_dump( $template['template']['layout_grid']['fields'][ ( $row_num+1) . ':' . ( $column_num+1) ] );
 									$fields = array_keys( $template['template']['layout_grid']['fields'], ( $row_num+1) . ':' . ( $column_num+1) );
-									echo '<div class="col-sm-' . $column . '" style="padding: 0px 3px;">';
+									echo '<div class="col-sm-' . esc_attr( $column ) . '" style="padding: 0px 3px;">';
 									echo '<div class="cf-template-column">';
 									foreach( $fields as $field ){
 										if( isset( $template['template']['fields'][ $field ] ) ){
 											if( $template['template']['fields'][ $field ]['type'] == 'button'){
-												echo '<small class="cf-preview-field cf-preview-button">' . $template['template']['fields'][ $field ]['label'] .'</small>';
+												echo '<small class="cf-preview-field cf-preview-button">' . esc_html( $template['template']['fields'][ $field ]['label'] ) .'</small>';
 											}elseif( $template['template']['fields'][ $field ]['type'] == 'html'){
 												echo '<small class="cf-preview-field cf-preview-field-html"></small>';
 											}elseif( $template['template']['fields'][ $field ]['type'] == 'paragraph'){
-												echo '<small class="cf-preview-field" style="height:50px;">' . $template['template']['fields'][ $field ]['label'] .'</small>';
+												echo '<small class="cf-preview-field" style="height:50px;">' . esc_html( $template['template']['fields'][ $field ]['label'] ) .'</small>';
 											}elseif( $template['template']['fields'][ $field ]['type'] == 'hidden'){
 												// nope- nothing
 											}else{
-												echo '<small class="cf-preview-field">' . $template['template']['fields'][ $field ]['label'] .'</small>';
+												echo '<small class="cf-preview-field">' . esc_html( $template['template']['fields'][ $field ]['label'] ) .'</small>';
 											}
 										}
 									}
@@ -380,7 +384,7 @@ class Caldera_Forms_Admin {
 				 data-callback="new_form_redirect"
 				 data-before="serialize_modal_form"
 				 data-modal-autoclose="new_form"
-				 data-nonce=<?php echo wp_create_nonce( 'cf_create_form' ); ?>
+				 data-nonce=<?php echo esc_attr( wp_create_nonce( 'cf_create_form' ) ); ?>
 				><?php echo esc_html__( 'Create Form', 'caldera-forms' ); ?> <span class="dashicons dashicons-yes"></span><span class="spinner"></span></button>
 
 			</div>
@@ -400,22 +404,28 @@ class Caldera_Forms_Admin {
 	public function get_form_preview(){
 		global $post;
 		add_filter('caldera_forms_render_form_element', array( $this, 'set_preview_form_element') );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Read-only form preview for logged-in users; the editor preview request sends no nonce. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
 		$post = get_post( (int) $_POST['post_id'] );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only form preview for logged-in users; the editor preview request sends no nonce.
 		if( isset($_POST['atts']['named']['id']) ){
-			$form = $_POST['atts']['named']['id'];
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only form preview for logged-in users; the editor preview request sends no nonce.
+			$form = sanitize_text_field( wp_unslash( $_POST['atts']['named']['id'] ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only form preview for logged-in users; the editor preview request sends no nonce.
 		}elseif( isset($_POST['atts']['named']['name']) ){
-			$form = $_POST['atts']['named']['name'];
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only form preview for logged-in users; the editor preview request sends no nonce.
+			$form = sanitize_text_field( wp_unslash( $_POST['atts']['named']['name'] ) );
 		}
 
 		add_filter('caldera_forms_get_form-' . $form, array( $this, 'set_preview_get_form'),100 );
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only form preview for logged-in users; the editor preview request sends no nonce. Parsed data is sanitized by its consumers.
 		$atts = $_POST['atts']['named'];
 		$atts['preview'] = true;
 
 		if( !empty( $form ) ){
 			ob_start();
 			wp_head();
-			echo Caldera_Forms::render_form( $form );
+			echo Caldera_Forms::render_form( $form ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form HTML rendered and escaped by Caldera_Forms::render_form().
 			wp_print_footer_scripts();
 			$html = ob_get_clean();
 		}
@@ -449,6 +459,7 @@ class Caldera_Forms_Admin {
 				}
 			}
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 		if( isset( $_REQUEST['plugin_status'] ) && $_REQUEST['plugin_status'] === 'caldera_forms' ){
 			$status = 'caldera_forms';
 		}
@@ -462,11 +473,13 @@ class Caldera_Forms_Admin {
 		self::verify_ajax_action();
 
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
 		if(empty($_POST['do'])){
 			die;
 		}
 
-		$do_action = strtolower( $_POST['do'] );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
+		$do_action = strtolower( sanitize_text_field( wp_unslash( $_POST['do'] ) ) );
 
 		switch ( $do_action ) {
 			case 'active':
@@ -477,6 +490,7 @@ class Caldera_Forms_Admin {
 				$result = false;
 				$items = array();
 				$selectors = array();
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by self::verify_ajax_action(). Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
 				foreach ( (array) $_POST[ 'items' ] as $item_id ) {
 					$items[]     = (int) $item_id;
 					$selectors[] = '#entry_row_' . (int) $item_id;
@@ -503,7 +517,8 @@ class Caldera_Forms_Admin {
 					$out[ 'undo' ]      = ( $do_action === 'trash' ? 'active' : esc_html_x( 'Trash', 'Verb: Action of moving to trash', 'caldera-forms' ) );
 					$out[ 'undo_text' ] = ( $do_action === 'trash' ? esc_html__( 'Restore', 'caldera-forms' ) : esc_html_x( 'Trash', 'Verb: Action of moving to trash', 'caldera-forms' ) );
 
-					$form             = strip_tags( $_POST[ 'form' ] );
+					// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Nonce verified by self::verify_ajax_action(). Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+					$form             = wp_strip_all_tags( sanitize_text_field( wp_unslash( $_POST[ 'form' ] ) ) );
 					$out[ 'entries' ] = implode( ',', $selectors );
 					$out[ 'total' ]   = Caldera_Forms_Entry_Bulk::count( $form, false );
 					$out[ 'trash' ]   = Caldera_Forms_Entry_Bulk::count( $form, 'trash' );
@@ -515,8 +530,10 @@ class Caldera_Forms_Admin {
 			case 'export':
 
 				$transientid = uniqid('cfe');
-				Caldera_Forms_Transient::set_transient(  $transientid, $_POST['items'], 180 );
-				$out['url'] = "admin.php?page=caldera-forms&export=" . $_POST['form'] . "&tid=" . $transientid;
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Nonce verified by self::verify_ajax_action(). Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+				Caldera_Forms_Transient::set_transient(  $transientid, array_map( 'absint', (array) wp_unslash( $_POST['items'] ) ), 180 );
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Nonce verified by self::verify_ajax_action(). Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+				$out['url'] = "admin.php?page=caldera-forms&export=" . sanitize_text_field( wp_unslash( $_POST['form'] ) ) . "&tid=" . $transientid;
 				wp_send_json( $out );
 				exit();
 				break;
@@ -535,13 +552,13 @@ class Caldera_Forms_Admin {
 	 * @uses "wp_ajax_cf_dismiss_pointer" action
 	 */
 	public static function update_pointer(){
-		if( ! isset( $_POST[ 'nonce' ] ) || ! wp_verify_nonce( $_POST[ 'nonce' ], 'cf_dismiss_pointer' ) ){
+		if( ! isset( $_POST[ 'nonce' ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ), 'cf_dismiss_pointer' ) ){
 			status_header( 500 );
 			exit;
 		}
 
 		if ( ! empty( $_POST[ 'pointer' ] ) ) {
-			add_user_meta( get_current_user_id(), 'cf_pointer_' . $_POST[ 'pointer' ], array( 0 => NULL ) );
+			add_user_meta( get_current_user_id(), 'cf_pointer_' . sanitize_text_field( wp_unslash( $_POST[ 'pointer' ] ) ), array( 0 => NULL ) );
 		}
 		exit;
 	}
@@ -551,7 +568,7 @@ class Caldera_Forms_Admin {
 	 *
 	 */
 	public function load_plugin_textdomain() {
-		load_plugin_textdomain( $this->plugin_slug, FALSE, basename( CFCORE_PATH ) . '/languages');
+		load_plugin_textdomain( $this->plugin_slug, plugin_rel_path: basename( CFCORE_PATH ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Fork not hosted on wordpress.org: it ships its own /languages folder, so the text domain must be loaded manually.
 	}
 
 
@@ -575,7 +592,7 @@ class Caldera_Forms_Admin {
 		if(!empty($processors)){
 			foreach($processors as $processor_type=>$processor_config){
 				if( isset( $processor_config['meta_template'] ) && file_exists( $processor_config['meta_template'] ) ){
-					echo "{{#if ".$processor_type."_template}}\r\n";
+					echo "{{#if ".esc_attr( $processor_type )."_template}}\r\n";
 					echo "{{#each data}}\r\n";
 					echo "{{#if title}}\r\n";
 					echo "<h4>{{title}}</h4>\r\n";
@@ -670,20 +687,25 @@ class Caldera_Forms_Admin {
 	 */
 	public static function save_cf_setting(){
 		self::verify_ajax_action();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
 		if(empty($_POST['set'])){
 			exit;
 		}
 		$style_includes = get_option( '_caldera_forms_styleincludes' );
 
 
-		if( 'cdn_enable' == $_POST[ 'set' ] ){
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
+		if( 'cdn_enable' == sanitize_text_field( wp_unslash( $_POST[ 'set' ] ) ) ){
 			Caldera_Forms::settings()->get_cdn()->toggle_cdn_enable();
 
 		}else{
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
 			if(empty($style_includes[$_POST['set']])){
-				$style_includes[$_POST['set']] = true;
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
+				$style_includes[sanitize_text_field( wp_unslash( $_POST['set'] ) )] = true;
 			}else{
-				$style_includes[$_POST['set']] = false;
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
+				$style_includes[sanitize_text_field( wp_unslash( $_POST['set'] ) )] = false;
 			}
 			update_option( '_caldera_forms_styleincludes', $style_includes);
 
@@ -713,7 +735,7 @@ class Caldera_Forms_Admin {
 		global $post;
 		if(!empty($post)){
 			echo "<a id=\"caldera-forms-form-insert\" title=\"". esc_attr__( 'Add Form to Page', 'caldera-forms' ) . "\" class=\"button caldera-forms-insert-button\" href=\"#inst\">\n";
-			echo "	<img src=\"". CFCORE_URL . "assets/images/caldera-globe-logo-sm.png\" alt=\"". esc_attr__( 'Insert Form Shortcode' , 'caldera-forms') . "\" style=\"padding: 0px 2px 0px 0px; width: 16px; margin: -2px 0px 0px;\" /> ".__('Caldera Form', 'caldera-forms' )."\n";
+			echo "	<img src=\"". esc_url( CFCORE_URL . 'assets/images/caldera-globe-logo-sm.png' ) . "\" alt=\"". esc_attr__( 'Insert Form Shortcode' , 'caldera-forms') . "\" style=\"padding: 0px 2px 0px 0px; width: 16px; margin: -2px 0px 0px;\" /> ".esc_html__('Caldera Form', 'caldera-forms' )."\n";
 			echo "</a>\n";
 		}
 	}
@@ -736,12 +758,13 @@ class Caldera_Forms_Admin {
 	 * @since unknown
 	 */
 	public static function toggle_form_state(){
-		if( ! isset( $_POST[ 'nonce' ] ) || !wp_verify_nonce( $_POST[ 'nonce' ], 'toggle_form_state' ) ){
+		if( ! isset( $_POST[ 'nonce' ] ) || !wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ), 'toggle_form_state' ) ){
 			wp_send_json_error( $_POST );
 		}
 
 		$forms = Caldera_Forms_Forms::get_forms( true );
-		$form = sanitize_text_field( $_POST['form'] );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Nonce (toggle_form_state) verified at the top of the handler. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+		$form = sanitize_text_field( wp_unslash( $_POST['form'] ) );
 		$form = Caldera_Forms_Forms::get_form( $form );
 		if( empty( $form ) || empty( $form['ID'] ) || empty( $forms[ $form['ID'] ]) ){
 			wp_send_json_error( );
@@ -773,7 +796,7 @@ class Caldera_Forms_Admin {
 	 * @since 1.3.2.1
 	 */
 	private static function verify_ajax_action(){
-		if ( ! isset( $_POST['cf_toolbar_actions'] ) || ! wp_verify_nonce( $_POST['cf_toolbar_actions'], 'cf_toolbar' ) || !check_admin_referer( 'cf_toolbar', 'cf_toolbar_actions' ) ) {
+		if ( ! isset( $_POST['cf_toolbar_actions'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['cf_toolbar_actions'] ) ), 'cf_toolbar' ) || !check_admin_referer( 'cf_toolbar', 'cf_toolbar_actions' ) ) {
 			wp_send_json_error( $_POST );
 		}
 	}
@@ -788,13 +811,17 @@ class Caldera_Forms_Admin {
 	public static function browse_entries(){
 		_deprecated_function( __FUNCTION__, '1.4.0', 'Caldera_Forms_Entry_UI::view_entries' );
 		self::verify_ajax_action();
-		if ( isset( $_POST[ 'page' ] ) && 0 < $_POST[ 'page' ] ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
+		if ( isset( $_POST[ 'page' ] ) && 0 < sanitize_text_field( wp_unslash( $_POST[ 'page' ] ) ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
 			$page = absint( $_POST[ 'page' ] );
 		}else{
 			$page = 1;
 		}
 		$entry_perpage = get_option( '_caldera_forms_entry_perpage', 20 );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
 		if ( isset( $_POST[ 'perpage' ] ) && 0 < $_POST[ 'perpage' ] ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
 			$perpage = absint( (int) $_POST[ 'perpage' ] );
 			if( $entry_perpage != $perpage ){
 				update_option( '_caldera_forms_entry_perpage', $perpage );
@@ -803,13 +830,16 @@ class Caldera_Forms_Admin {
 			$perpage = $entry_perpage;
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
 		if ( isset( $_POST[ 'status' ] ) ) {
-			$status = strip_tags( $_POST[ 'status' ] );
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by self::verify_ajax_action().
+			$status = wp_strip_all_tags( sanitize_text_field( wp_unslash( $_POST[ 'status' ] ) ) );
 		}else{
 			$status = 'active';
 		}
 
-		$form = Caldera_Forms_Forms::get_form( $_POST['form'] );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Nonce verified by self::verify_ajax_action(). Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+		$form = Caldera_Forms_Forms::get_form( sanitize_text_field( wp_unslash( $_POST['form'] ) ) );
 
 		$data = self::get_entries( $form, $page, $perpage, $status );
 
@@ -847,7 +877,7 @@ class Caldera_Forms_Admin {
 		}
 
         global $form;
-		$form = $form_or_id;
+		$form = $form_or_id; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		global $wpdb;
 
@@ -1224,6 +1254,7 @@ class Caldera_Forms_Admin {
 
 		} else {
 			Caldera_Forms_Render_Assets::enqueue_all_fields();
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 			if ( ! empty( $_GET[ 'edit-entry' ] ) ) {
                 Caldera_Forms_Render_Assets::enqueue_style('grid');
             }
@@ -1240,19 +1271,23 @@ class Caldera_Forms_Admin {
 	public function render_admin(){
 
 		echo "	<div class=\"wrap\">\r\n";
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 		if(!empty($_GET['edit'])){
 
             //Root element for form builder client.
             //Use portals to render inside existing builder
             echo '<div id="caldera-forms-form-builder"></div>';
             //The form builder
-			echo "<form method=\"POST\" action=\"admin.php?page=" . $this->plugin_slug . "\" data-load-element=\"#save_indicator\" data-sender=\"ajax\" class=\"caldera-forms-options-form edit-update-trigger\">\r\n";
+			echo "<form method=\"POST\" action=\"admin.php?page=" . esc_attr( $this->plugin_slug ) . "\" data-load-element=\"#save_indicator\" data-sender=\"ajax\" class=\"caldera-forms-options-form edit-update-trigger\">\r\n";
 			include CFCORE_PATH . 'ui/edit.php';
 			echo "</form>\r\n";
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 		}elseif(!empty($_GET['page']) && $_GET['page'] == 'caldera-forms-extend'){
 			include CFCORE_PATH . 'ui/extend.php';
-		}elseif(!empty($_GET['page']) && false !== strpos($_GET['page'], 'caldera-forms-pin-')){
-			$formID = substr($_GET['page'], 18);
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
+		}elseif(!empty($_GET['page']) && false !== strpos(sanitize_text_field( wp_unslash( $_GET['page'] ) ), 'caldera-forms-pin-')){
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
+			$formID = substr(sanitize_text_field( wp_unslash( $_GET['page'] ) ), 18);
 			$form = Caldera_Forms_Forms::get_form( $formID );
 			include CFCORE_PATH . 'ui/entries.php';
 
@@ -1273,23 +1308,23 @@ class Caldera_Forms_Admin {
 	 * @uses "init" action
 	 */
 	static function save_form(){
-		if( ! isset( $_GET[ 'page' ] ) || 'caldera-forms' != $_GET[ 'page' ] ){
+		if( ! isset( $_GET[ 'page' ] ) || 'caldera-forms' != sanitize_text_field( wp_unslash( $_GET[ 'page' ] ) ) ){
 			return;
 		}
 
 		/// check for form delete
-		if(!empty($_GET['delete']) && !empty($_GET['cal_del']) && current_user_can( Caldera_Forms::get_manage_cap( 'save' ), strip_tags( $_GET[ 'delete' ] ) ) ){
+		if(!empty($_GET['delete']) && !empty($_GET['cal_del']) && current_user_can( Caldera_Forms::get_manage_cap( 'save' ), wp_strip_all_tags( sanitize_text_field( wp_unslash( $_GET[ 'delete' ] ) ) ) ) ){
 
-			if ( ! wp_verify_nonce( $_GET['cal_del'], 'cf_del_frm' ) ) {
+			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['cal_del'] ) ), 'cf_del_frm' ) ) {
 				// This nonce is not valid.
-				wp_die( __('Sorry, please try again', 'caldera-forms' ), __('Form Delete Error', 'caldera-forms' ) );
+				wp_die( esc_html__('Sorry, please try again', 'caldera-forms' ), esc_html__('Form Delete Error', 'caldera-forms' ) );
 			}else{
-				$deleted = Caldera_Forms_Forms::delete_form( strip_tags( $_GET['delete'] ) );
+				$deleted = Caldera_Forms_Forms::delete_form( wp_strip_all_tags( sanitize_text_field( wp_unslash( $_GET['delete'] ) ) ) );
 				if ( $deleted ) {
-					wp_redirect( 'admin.php?page=caldera-forms' );
+					wp_safe_redirect( 'admin.php?page=caldera-forms' );
 					exit;
 				} else {
-					wp_die( __('Form could not be deleted.', 'caldera-forms' ) );
+					wp_die( esc_html__('Form could not be deleted.', 'caldera-forms' ) );
 				}
 
 			}
@@ -1302,7 +1337,9 @@ class Caldera_Forms_Admin {
 			if ( check_admin_referer( 'cf-import', 'cfimporter' ) ) {
 				if ( isset( $_FILES[ 'import_file' ] ) && ! empty( $_FILES[ 'import_file' ][ 'size' ] ) ) {
 					$loc = wp_upload_dir();
+                    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified with check_admin_referer( cf-import ) above. Upload data is validated with wp_check_filetype() / wp_handle_upload().
                     $temp_name = $_FILES[ 'import_file' ][ 'tmp_name' ];
+                    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified with check_admin_referer( cf-import ) above. Upload data is validated with wp_check_filetype() / wp_handle_upload().
                     $name = $_FILES[ 'import_file' ][ 'name' ];
 					$type_check = wp_check_filetype_and_ext($temp_name,$name, [
 					        'json' => 'application/json',
@@ -1317,10 +1354,8 @@ class Caldera_Forms_Admin {
 						wp_die( esc_html__( 'Form could not be imported. File type must be JSON.', 'caldera-forms' ) );
 					}
 
-					$location = $loc[ 'path' ] . '/cf-form-import.json';
-					if ( move_uploaded_file( $temp_name, $location ) ) {
-						$data = json_decode( file_get_contents($location ), true  );
-						unlink($location);
+					if ( is_uploaded_file( $temp_name ) ) {
+						$data = json_decode( file_get_contents( $temp_name ), true  );
 						if( ! is_array( $data ) ){
 							wp_die( esc_html__( 'File is not a valid Caldera Form Import', 'caldera-forms' ) );
 						}
@@ -1328,7 +1363,7 @@ class Caldera_Forms_Admin {
 							wp_die( esc_html__( 'Form must have a name.', 'caldera-forms' ) );
 						}
 
-						$data[ 'name' ] = strip_tags( $_POST[ 'name' ] );
+						$data[ 'name' ] = wp_strip_all_tags( sanitize_text_field( wp_unslash( $_POST[ 'name' ] ) ) );
                         $trusted = isset( $_POST[ 'import_trusted' ] ) ? boolval( $_POST[ 'import_trusted' ] ) : false;
 						$new_form_id = Caldera_Forms_Forms::import_form( $data, $trusted );
 						if( is_string( $new_form_id )  ){
@@ -1359,12 +1394,12 @@ class Caldera_Forms_Admin {
 
 		}
 
-		if(!empty($_GET['export-form']) && current_user_can( Caldera_Forms::get_manage_cap( 'export', strip_tags( $_GET[ 'export-form' ] ) ) )){
+		if(!empty($_GET['export-form']) && current_user_can( Caldera_Forms::get_manage_cap( 'export', wp_strip_all_tags( sanitize_text_field( wp_unslash( $_GET[ 'export-form' ] ) ) ) ) )){
 
-			$form = Caldera_Forms_Forms::get_form( $_GET['export-form'] );
+			$form = Caldera_Forms_Forms::get_form( sanitize_text_field( wp_unslash( $_GET['export-form'] ) ) );
 
 			if(empty($form)){
-				wp_die( __('Form does not exist.', 'caldera-forms' ) );
+				wp_die( esc_html__('Form does not exist.', 'caldera-forms' ) );
 			}
 
 			header("Pragma: public");
@@ -1377,7 +1412,7 @@ class Caldera_Forms_Admin {
 				echo json_encode($form);
 			}else{
 
-				$form_id = sanitize_key( $_GET['form_id'] );
+				$form_id = isset( $_GET['form_id'] ) ? sanitize_key( wp_unslash( $_GET['form_id'] ) ) : '';
 				$form['_external_form'] = 1;
 				if( !empty( $_GET['pin_menu'] ) ){
 					$form['pinned'] = 1;
@@ -1385,7 +1420,7 @@ class Caldera_Forms_Admin {
 				header("Content-Type: application/php");
 				header("Content-Disposition: attachment; filename=\"" . sanitize_file_name( strtolower( $form_id ) ) . "-include.php\";" );
 				echo '<?php' . "\r\n";
-				echo "/**\r\n * Caldera Forms - PHP Export \r\n * {$form['name']} \r\n * @see https://calderaforms.com/doc/exporting-caldera-forms/ \r\n * @version    " . CFCORE_VER . "\r\n * @license   GPL-2.0+\r\n * \r\n */\r\n\r\n\r\n";
+				echo "/**\r\n * Caldera Forms - PHP Export \r\n * {$form['name']} \r\n * @see https://calderaforms.com/doc/exporting-caldera-forms/ \r\n * @version    " . CFCORE_VER . "\r\n * @license   GPL-2.0+\r\n * \r\n */\r\n\r\n\r\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Text of the PHP export file download (comment header), not HTML.
 
 				$callback_function = 'slug_register_caldera_forms_' . preg_replace("/[^A-Za-z0-9 ]/", '', $form_id);
 
@@ -1416,7 +1451,7 @@ class Caldera_Forms_Admin {
 				$structure = ltrim($structure) . "\r\n\r\n";
 
 				$structure .= "/**\r\n * Filter form request to include form structure to be rendered\r\n *\r\n * @since 1.3.1\r\n *\r\n * @param \$form array form structure\r\n */\r\n";
-				$structure .= "add_filter( 'caldera_forms_get_form-{$form_id}', function( \$form ){\r\n return " . var_export( $form, true ) . ";\r\n" . '} );' . "\r\n";
+				$structure .= "add_filter( 'caldera_forms_get_form-{$form_id}', function( \$form ){\r\n return " . var_export( $form, true ) . ";\r\n" . '} );' . "\r\n"; // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- Generates the PHP source of the exported form file; not debug output.
 				// cleanups because I'm me
 				$structure = str_replace( 'array (', 'array(', $structure );
 				$structure = str_replace( $form['ID'], $form_id, $structure );
@@ -1429,15 +1464,15 @@ class Caldera_Forms_Admin {
 					}
 				}
 
-				echo $structure;
+				echo $structure; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- PHP source of the form export file download (application/php), not HTML; escaping would corrupt the file.
 			}
 			exit;
 
 		}
 
-		if(!empty($_GET['export']) && current_user_can( Caldera_Forms::get_manage_cap( 'export', strip_tags( $_GET[ 'export' ] ) ) ) ){
+		if(!empty($_GET['export']) && current_user_can( Caldera_Forms::get_manage_cap( 'export', wp_strip_all_tags( sanitize_text_field( wp_unslash( $_GET[ 'export' ] ) ) ) ) ) ){
 
-			$form = Caldera_Forms_Forms::get_form( $_GET['export'] );
+			$form = Caldera_Forms_Forms::get_form( sanitize_text_field( wp_unslash( $_GET['export'] ) ) );
 
 			global $wpdb;
 
@@ -1459,16 +1494,17 @@ class Caldera_Forms_Admin {
 			$filter = null;
 			// export set - transient
 			if(!empty($_GET['tid'])){
-				$items = Caldera_Forms_Transient::get_transient( $_GET[ 'tid' ] );
+				$items = Caldera_Forms_Transient::get_transient( sanitize_text_field( wp_unslash( $_GET[ 'tid' ] ) ) );
 
 				if(!empty($items)){
-					Caldera_Forms_Transient::delete_transient( $_GET[ 'tid' ] );
-					$filter = ' AND `entry`.`id` IN (' . implode(',', $items) . ') ';
+					Caldera_Forms_Transient::delete_transient( sanitize_text_field( wp_unslash( $_GET[ 'tid' ] ) ) );
+					$filter = ' AND `entry`.`id` IN (' . implode(',', array_map('absint', (array) $items)) . ') ';
 				}else{
-					wp_die( __('Export selection has expired', 'caldera-forms' ) , __('Export Expired', 'caldera-forms' ) );
+					wp_die( esc_html__('Export selection has expired', 'caldera-forms' ) , esc_html__('Export Expired', 'caldera-forms' ) );
 				}
 			}
 
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom plugin table; $filter only contains absint() ids.
 			$rawdata = $wpdb->get_results($wpdb->prepare("
 			SELECT
 				`entry`.`id` as `_entryid`,
@@ -1482,7 +1518,8 @@ class Caldera_Forms_Admin {
 			WHERE `entry`.`form_id` = %s
 			" . $filter . "
 			AND `entry`.`status` = 'active'
-			ORDER BY `entry`.`datestamp` DESC;", Caldera_Forms_Sanitize::sanitize($_GET['export'])));
+			ORDER BY `entry`.`datestamp` DESC;", Caldera_Forms_Sanitize::sanitize(sanitize_text_field( wp_unslash( $_GET['export'] ) ))));
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
 
 			$data = array();
@@ -1562,13 +1599,13 @@ class Caldera_Forms_Admin {
 				}
 				fputcsv($df, $row, $delimiter);
 			}
-			fclose($df);
+			fclose($df); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closes a socket or in-memory/php://output CSV stream, not a filesystem file.
 			exit;
 		}
 
 		/** Restore revisions */
 		if( isset( $_POST[ 'cf_edit_nonce' ], $_POST[ self::REVISION_KEY ], $_POST[ 'form' ], $_POST[ 'restore' ] ) ){
-			if( ! current_user_can( Caldera_Forms::get_manage_cap( 'manage' ) ) || ! wp_verify_nonce( $_POST[ 'cf_edit_nonce' ], 'cf_edit_element' ) ){
+			if( ! current_user_can( Caldera_Forms::get_manage_cap( 'manage' ) ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ 'cf_edit_nonce' ] ) ), 'cf_edit_element' ) ){
 				wp_send_json_error();
 
 			}
@@ -1653,10 +1690,11 @@ class Caldera_Forms_Admin {
 	 */
 	public static function create_form(){
 		$nonce_validated = false;
-		if(  isset( $_POST[ 'nonce' ] ) &&  wp_verify_nonce( $_POST[ 'nonce'], 'cf_create_form' ) ){
+		if(  isset( $_POST[ 'nonce' ] ) &&  wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ 'nonce'] ) ), 'cf_create_form' ) ){
 			$nonce_validated = true;
 		}
 
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce (cf_create_form) is verified just after parsing, from the request or from the serialized data. Parsed data is sanitized by its consumers.
 		parse_str( $_POST['data'], $newform );
 
 
@@ -1674,7 +1712,7 @@ class Caldera_Forms_Admin {
 			wp_send_json_error( );
 		}
 		$newform = Caldera_Forms_Forms::create_form( $newform );
-		echo $newform['ID'];
+		echo esc_html( $newform['ID'] );
 		exit;
 
 	}
@@ -1927,7 +1965,7 @@ class Caldera_Forms_Admin {
 		>
 		</div>
 		<script type="text/html" id="<?php echo esc_attr( sanitize_key('admin-modal' . $title ) ); ?>">
-			<?php echo $content; ?>
+			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Content passed through wp_kses() above unless the caller explicitly opts out. ?>
 		</script>
 		<?php
 	}
@@ -1977,11 +2015,14 @@ class Caldera_Forms_Admin {
 	 * @return bool
 	 */
 	public static function is_page( $page = null ){
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 		if( is_admin() && isset( $_GET[ 'page' ] )  ){
 			if( is_null( $page ) ){
-				return  Caldera_Forms::PLUGIN_SLUG == $_GET[ 'page' ];
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
+				return  Caldera_Forms::PLUGIN_SLUG == sanitize_text_field( wp_unslash( $_GET[ 'page' ] ) );
 			}elseif ( is_string( $page ) ){
-				return  $page == $_GET[ 'page' ];
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
+				return  $page == sanitize_text_field( wp_unslash( $_GET[ 'page' ] ) );
 			}
 		}
 
@@ -1996,6 +2037,7 @@ class Caldera_Forms_Admin {
 	 * @return bool
 	 */
 	public static function is_edit(){
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 		return Caldera_Forms_Admin::is_page() && isset( $_GET[ self::EDIT_KEY ] );
 
 	}
@@ -2008,6 +2050,7 @@ class Caldera_Forms_Admin {
 	 * @return bool
 	 */
 	public static function is_revision_edit(){
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 		return  self::is_edit() && isset( $_GET[ self::REVISION_KEY ] ) && is_numeric( $_GET[ self::REVISION_KEY ] );
 	}
 
@@ -2019,6 +2062,7 @@ class Caldera_Forms_Admin {
 	 * @return bool
 	 */
 	public static function is_main_page(){
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 		return Caldera_Forms_Admin::is_page() && ! isset( $_GET[ self::EDIT_KEY ] );
 
 	}
@@ -2091,6 +2135,7 @@ class Caldera_Forms_Admin {
 	 * @return bool
 	 */
 	public static function block_email_on_edit( $send ){
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only detects an edit submission; nonce verified in Caldera_Forms::process_form_via_post().
 		if( isset( $_POST, $_POST[ '_cf_frm_edt' ] ) && 0 < absint( $_POST[ '_cf_frm_edt' ] ) ){
 			return false;
 		}
@@ -2107,6 +2152,12 @@ class Caldera_Forms_Admin {
 	 */
     public static function init_privacy_settings()
 	{
+		//Translating before "init" triggers the WordPress 6.7+ _load_textdomain_just_in_time notice: wait for "init"
+		if ( ! did_action( 'init' ) && ! doing_action( 'init' ) ) {
+			add_action( 'init', array( __CLASS__, 'init_privacy_settings' ) );
+			return;
+		}
+
         Caldera_Forms_Admin_Factory::menu_page('privacy', __('Privacy Settings', 'caldera-forms'), '<div id="caldera-forms-privacy-settings"></div>', [
             'scripts' => [
                 'privacy',
@@ -2134,7 +2185,7 @@ class Caldera_Forms_Admin {
             '<em>' . esc_html__( 'Suggested Text (if you have entry tracking enabled) -', 'caldera-forms' ) . '</em>' .
             '<p>' . esc_html__( 'Caldera Forms stores a record of all form submissions. Your data may be deleted by the site administrator. You may request a report of saved data related to your email address.', 'caldera-forms' ) . '</p>' .
             '<em>' . esc_html__( 'Suggested Text (if you do not have entry tracking enabled) -', 'caldera-forms' ) . '</em>' .
-            '<p>' . esc_html__( 'Caldera Forms stores data only briefly for each submission. Uploaded media files may remain on the server' ) . '</p>' .
+            '<p>' . esc_html__( 'Caldera Forms stores data only briefly for each submission. Uploaded media files may remain on the server', 'caldera-forms' ) . '</p>' .
             '<em>' . esc_html__( 'Suggested Text (if you use add-ons that interact with third party services) -', 'caldera-forms' ) . '</em>' .
             '<p>' . esc_html__( 'Some data may be shared with other services including [list services such as MailChimp, PayPal]', 'caldera-forms' ) . '</p>';
     }

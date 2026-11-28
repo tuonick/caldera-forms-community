@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Handles file uploading from file fields
@@ -202,7 +205,7 @@ class Caldera_Forms_Files{
         $dir = $uploads[ 'basedir' ] . '/' . self::secret_dir($field_id, $form_id);
         if (is_dir($dir)) {
             array_map('unlink', glob($dir . '/*'));
-            rmdir($dir);
+            rmdir($dir); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Removes an empty directory created by the plugin inside uploads; behaviour kept identical, WP_Filesystem needs initialised credentials.
         }
 
     }

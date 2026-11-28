@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Start Caldera Forms Pro API client
  *
@@ -18,7 +22,7 @@ function caldera_forms_pro_client_init()
 	if ( !version_compare(PHP_VERSION, '5.6.0', '>=') ) {
 		$admin = new Caldera_Forms_Admin_Pro();
 		$admin->add_hooks();
-		define('CF_PRO_NOT_LOADED', true);
+		define('CF_PRO_NOT_LOADED', true); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public API kept for backward compatibility with add-ons.
 	} else {
 		if ( !defined('CF_PRO_VER') ) {
 			define('CF_PRO_LOADED', true);

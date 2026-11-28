@@ -1,3 +1,7 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
+<?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from ui/entries/viewer.php and ui/entries.php (both included from method scope).
+?>
 		<?php
 			$entry_perpage = get_option( '_caldera_forms_entry_perpage', 20 );
 		?>

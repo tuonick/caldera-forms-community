@@ -221,7 +221,7 @@ function CFState(formId, $ ){
 		} else {
 			val = self.getState(id);
 
-			if ($.isArray(val)) {
+			if (Array.isArray(val)) {
 				val = val.reduce( function ( a, b) {
 					return parseFloat( a ) + parseFloat( b );
 				}, 0);

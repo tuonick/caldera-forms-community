@@ -3,6 +3,10 @@
 
 namespace calderawp\calderaforms\pro;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 use calderawp\calderaforms\pro\api\client;
 use calderawp\calderaforms\pro\exceptions\Exception;
 

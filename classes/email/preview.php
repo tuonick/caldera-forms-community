@@ -14,7 +14,7 @@ class Caldera_Forms_Email_Preview extends Caldera_Forms_Email_Save {
 	/**
 	 * @inheritdoc
 	 */
-	public function jsonSerialize() {
+	public function jsonSerialize(): mixed {
 		return array(
 			'headers' => $this->headers(),
 			'message' => $this->body(),

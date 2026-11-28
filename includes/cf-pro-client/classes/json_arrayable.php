@@ -21,7 +21,7 @@ abstract class json_arrayable implements \JsonSerializable, arrayable
 	 * @inheritdoc
 	 * @since 0.0.1
 	 */
-	public function jsonSerialize()
+	public function jsonSerialize(): mixed
 	{
 		return $this->toArray();
 	}

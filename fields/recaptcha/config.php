@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <input type="hidden" value="1" name="config[fields][{{_id}}][required]" class="field-config">
 
 <p class="description" style="text-align:center;"><?php esc_html_e('reCaptcha required keys from Google.', 'caldera-forms'); ?><a href="https://www.google.com/recaptcha" target="_blank"> Visit reCAPTCHA</a></p>
@@ -24,10 +25,10 @@
 	<div class="caldera-config-field">
 		<select id="{{_id}}_theme" aria-describedby="{{_id}}_theme-description" class="block-input field-config" name="{{_name}}[theme]">
 			<option value="light" {{#is theme value="light"}}selected="selected"{{/is}}>
-                <?php esc_html_e('Light'); ?>
+                <?php esc_html_e('Light', 'caldera-forms' ); ?>
             </option>
 			<option value="dark" {{#is theme value="dark"}}selected="selected"{{/is}}>
-                <?php esc_html_e('Dark'); ?>
+                <?php esc_html_e('Dark', 'caldera-forms' ); ?>
             </option>
 		</select>
 		<p class="description" id="{{_id}}_theme-description">

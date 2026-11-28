@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Main class for magic tag parsing (or will be someday)
  *
@@ -45,7 +49,7 @@ class Caldera_Forms_Magic {
 
 			//Set default $form value to be an empty array (prevents option labels that use magic tags to break entry viewer)
 			if ( $form === null ){
-				$form = array();
+				$form = array(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 			}
 
 			if ( Caldera_Forms_Field_Util::has_field_type( 'credit_card_exp', $form ) ) {

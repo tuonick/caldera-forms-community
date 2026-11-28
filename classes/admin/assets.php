@@ -93,13 +93,13 @@ class Caldera_Forms_Admin_Assets
         $version = Caldera_Forms::VERSION;
         Caldera_Forms_Render_Assets::maybe_validator_i18n(true);
 
-        wp_register_script(self::slug('shortcode-insert'), Caldera_Forms_Render_Assets::make_url('shortcode-insert'), array('jquery', 'wp-color-picker'), $version);
+        wp_register_script(self::slug('shortcode-insert'), Caldera_Forms_Render_Assets::make_url('shortcode-insert'), array('jquery', 'wp-color-picker'), $version); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter -- Scripts are registered for the head on purpose; moving them to the footer would change load order.
 
-        wp_register_script(self::slug('baldrick'), Caldera_Forms_Render_Assets::make_url('wp-baldrick-full'), array('jquery'), $version);
+        wp_register_script(self::slug('baldrick'), Caldera_Forms_Render_Assets::make_url('wp-baldrick-full'), array('jquery'), $version); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter -- Scripts are registered for the head on purpose; moving them to the footer would change load order.
 
-        wp_register_script(Caldera_Forms_Render_Assets::make_slug('admin-client'), Caldera_Forms_Render_Assets::make_url('admin-client'), Caldera_Forms_Render_Assets::cf_dependencies('admin-client' ), $version);
+        wp_register_script(Caldera_Forms_Render_Assets::make_slug('admin-client'), Caldera_Forms_Render_Assets::make_url('admin-client'), Caldera_Forms_Render_Assets::cf_dependencies('admin-client' ), $version); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter -- Scripts are registered for the head on purpose; moving them to the footer would change load order.
 
-        wp_register_script(self::slug('admin'), Caldera_Forms_Render_Assets::make_url('admin'), array(
+        wp_register_script(self::slug('admin'), Caldera_Forms_Render_Assets::make_url('admin'), array( // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter -- Scripts are registered for the head on purpose; moving them to the footer would change load order.
             self::slug('baldrick'),
             Caldera_Forms_Render_Assets::make_slug('conditionals'),
             'wp-pointer',
@@ -108,12 +108,12 @@ class Caldera_Forms_Admin_Assets
 
 
 
-        wp_register_script(self::slug('edit-fields'), Caldera_Forms_Render_Assets::make_url('fields'), array(
+        wp_register_script(self::slug('edit-fields'), Caldera_Forms_Render_Assets::make_url('fields'), array( // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter -- Scripts are registered for the head on purpose; moving them to the footer would change load order.
             'jquery',
             'wp-color-picker',
         ), $version);
 
-        wp_register_script(self::slug('support-page'), Caldera_Forms_Render_Assets::make_url('support-page'), array('jquery'), $version);
+        wp_register_script(self::slug('support-page'), Caldera_Forms_Render_Assets::make_url('support-page'), array('jquery'), $version); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter -- Scripts are registered for the head on purpose; moving them to the footer would change load order.
 
         wp_localize_script(self::slug('editor'), 'CF_ADMIN_TOOLTIPS', self::get_tooltips());
         /**
@@ -367,7 +367,8 @@ class Caldera_Forms_Admin_Assets
         $data = array_merge($data, $api_config->toArray());
 
         if (Caldera_Forms_Admin::is_edit()) {
-            $form_id = trim($_GET[Caldera_Forms_Admin::EDIT_KEY]);
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Admin screen routing/display only; no state change. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+            $form_id = trim(sanitize_text_field( wp_unslash( $_GET[Caldera_Forms_Admin::EDIT_KEY] ) ));
             $form = Caldera_Forms_Forms::get_form($form_id);
             $data['rest']['form'] = esc_url_raw(Caldera_Forms_API_Util::url('forms/' . $form_id, true));
             $data['rest']['revisions'] = esc_url_raw(Caldera_Forms_API_Util::url('forms/' . $form_id . '/revisions', true));

@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Filter input and return sanitized output
  *
@@ -29,7 +33,7 @@ function caldera_forms_sanitize( $input, $params = array() ){
  * @return string
  */
 function caldera_forms_very_safe_string( $string ){
-	return Caldera_Forms_Sanitize::remove_scripts(trim( strip_tags( stripslashes_deep( $string ) ) ) );
+	return Caldera_Forms_Sanitize::remove_scripts(trim( strip_tags( stripslashes_deep( $string ) ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Plain strip_tags() kept on purpose: wp_strip_all_tags() would also drop script/style bodies and trim, changing the output.
 }
 
 
@@ -45,7 +49,8 @@ function caldera_forms_fix_license_manger_link(){
 		return;
 	}
 	global $pagenow;
-	if( 'options-general.php' == $pagenow && isset( $_GET[ 'page' ] ) && 'calderawp_license_manager' == $_GET[ 'page' ]  ){
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
+	if( 'options-general.php' == $pagenow && isset( $_GET[ 'page' ] ) && 'calderawp_license_manager' == sanitize_text_field( wp_unslash( $_GET[ 'page' ] ) )  ){
 		cf_redirect( add_query_arg( 'page', 'calderawp_license_manager', self_admin_url( 'wp-admin/admin.php') ) );
 	}
 }
@@ -183,7 +188,7 @@ function caldera_forms_implode_field_attributes( array $attrs ){
 function caldera_forms_get_roles(){
 	global $wp_roles;
 	$all_roles      = $wp_roles->roles;
-	return  apply_filters( 'editable_roles', $all_roles );
+	return  apply_filters( 'editable_roles', $all_roles ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress filter, not a plugin hook.
 
 }
 

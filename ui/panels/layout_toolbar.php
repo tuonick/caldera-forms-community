@@ -1,14 +1,18 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
+<?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from ui/edit.php (inside Caldera_Forms_Admin::render_admin()) or Caldera_Forms_Admin_Panel::panel_html().
+?>
 &nbsp;
 <a class="add-new-h2 caldera-add-group caldera-add-page ajax-trigger" 
 	
-	data-addtitle="<?php echo __('Page', 'caldera-forms'); ?>"
+	data-addtitle="<?php echo esc_attr__('Page', 'caldera-forms'); ?>"
 	data-template="#grid-page-tmpl"
 	data-target-insert="append"
 	data-request="add_new_grid_page"
 	data-target="#grid-pages-panel"
 	data-callback="add_page_grid"
 
- href="#code_panels_tag"><?php echo __('Add Page', 'caldera-forms'); ?></a>
+ href="#code_panels_tag"><?php echo esc_html__('Add Page', 'caldera-forms'); ?></a>
 <div id="newfield-tool" class="button button-primary button-small layout-new-form-field" title="<?php esc_attr_e( 'Drag this box onto the layout grid where you want the field to appear', 'caldera-forms'); ?>">
 	<i class="icon-edit" style="display:none;"></i>
 	<i class="dashicons dashicons-admin-page" style="display:none;"></i>
@@ -34,7 +38,7 @@ if(empty($haspointer)){ ?>
 	
 	jQuery(document).ready( function($) {
 		$( '#new-form-element' ).pointer( {
-			content: '<h3><?php _e( 'Form Elements & Fields', 'caldera-forms' ); ?></h3><p><img src="<?php echo CFCORE_URL . 'assets/images/howto.gif'; ?>"></p>',
+			content: '<h3><?php _e( 'Form Elements & Fields', 'caldera-forms' ); // phpcs:ignore WordPress.Security.EscapeOutput.UnsafePrintingFunction -- Translated heading is injected into an HTML string; escaping would turn the literal ampersand into an entity. ?></h3><p><img src="<?php echo esc_attr( CFCORE_URL . 'assets/images/howto.gif' ); ?>"></p>',
 			position: {
 				edge: 'top',
 				align: 'left'

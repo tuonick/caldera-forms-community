@@ -1,8 +1,11 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 add_filter('caldera_forms_view_field_checkbox', 'cf_handle_multi_view', 10, 3);
-function cf_handle_multi_view( $data, $field ){
+function cf_handle_multi_view( $data, $field ){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 
 	if( empty( $data ) || !is_array( $data ) ){
 		return $data;
@@ -43,7 +46,7 @@ add_filter('caldera_forms_process_field_advanced_file', 'cf_handle_file_upload',
  *
  * @return bool|mixed
  */
-function cf_handle_file_upload( $entry, $field, $form ){
+function cf_handle_file_upload( $entry, $field, $form ){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	if( ! Caldera_Forms_Field_Util::is_file_field( $field, $form ) ){
 		return false;
 	}
@@ -59,11 +62,16 @@ function cf_handle_file_upload( $entry, $field, $form ){
 
 	}
 
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Reached through process_form_via_post() (nonce verified) or the front-end uploader.
 	if( isset($_POST[ '_cf_frm_edt' ] ) ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Reached through process_form_via_post() (nonce verified) or the front-end uploader.
 		if ( ! isset( $_FILES )
+		     // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Reached through process_form_via_post() (nonce verified) or the front-end uploader.
 		     || ( isset( $_FILES[ $field[ 'ID' ] ][ 'size' ][0] ) && 0 == $_FILES[ $field[ 'ID' ] ][ 'size' ][0] )
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Reached through process_form_via_post() (nonce verified) or the front-end uploader.
 			|| ( isset( $_FILES[ $field[ 'ID' ] ][ 'size' ] ) && 0 == $_FILES[ $field[ 'ID' ] ][ 'size' ]  )
 		) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Reached through process_form_via_post() (nonce verified) or the front-end uploader.
 			$entry = Caldera_Forms::get_field_data( $field[ 'ID' ], $form, absint( $_POST[ '_cf_frm_edt' ] ) );
 
 			return $entry;
@@ -73,6 +81,7 @@ function cf_handle_file_upload( $entry, $field, $form ){
 	if ( isset( $field[ 'required' ] ) &&  $field[ 'required' ] ){
 		$required = true;
 	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Reached through process_form_via_post() (nonce verified) or the front-end uploader.
 	if(!empty($_FILES[$field['ID']]['size'])){
 
 		// build wp allowed types
@@ -101,6 +110,7 @@ function cf_handle_file_upload( $entry, $field, $form ){
 		}
 
 		// check each file now
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Reached through process_form_via_post() (nonce verified) or the front-end uploader. Upload data is validated with wp_check_filetype() / wp_handle_upload().
 		foreach( (array) $_FILES[$field['ID']]['name'] as $file_name ){
 			if( empty( $file_name ) ){
 				return $entry;
@@ -116,6 +126,7 @@ function cf_handle_file_upload( $entry, $field, $form ){
         }
 		
 		$files = array();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Reached through process_form_via_post() (nonce verified) or the front-end uploader. Upload data is validated with wp_check_filetype() / wp_handle_upload().
 		foreach( (array) $_FILES[$field['ID']] as $file_key=>$file_parts ){
 			foreach( (array) $file_parts as $part_index=>$part_value ){
 				$files[ $part_index ][ $file_key ] = $part_value;
@@ -146,6 +157,7 @@ function cf_handle_file_upload( $entry, $field, $form ){
 			if( is_callable( $uploader) ){
 				$upload = call_user_func( $uploader, $file, $upload_args );
 			}else{
+				// translators: %s: documentation URL
 				return new WP_Error( 'invalid-upload-handler', sprintf( __( 'Invalid file upload handler. See %s', 'caldera-forms'), 'https://calderaforms.com/doc/alternative-file-upload-directory/') );
 			}
 
@@ -202,6 +214,7 @@ add_filter( 'caldera_forms_render_get_field_type-hidden', 'caldera_forms_allow_e
  * @return mixed
  */
 function caldera_forms_allow_edit_hidden_fields( $field ){
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- Only switches the field type in the edit view; no state change.
 	if( ( ! empty( $_GET[ 'modal' ] ) && 'view_entry' == $_GET[ 'modal' ]  ) || ( ! empty( $_POST[ '_cf_frm_edt' ] ) )  ){
 		$field[ 'type' ] = 'text';
 	}

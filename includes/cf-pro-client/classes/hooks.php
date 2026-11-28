@@ -3,6 +3,10 @@
 
 namespace calderawp\calderaforms\pro;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 use calderawp\calderaforms\pro\admin\menu;
 use calderawp\calderaforms\pro\admin\scripts;
 use calderawp\calderaforms\pro\api\client;
@@ -308,9 +312,11 @@ class hooks
 	 */
 	public function add_pdf_link_not_ajax($notices, $form)
 	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 		if ( !isset($_GET[ 'cf_id' ]) || !isset($_GET[ 'cf_su' ]) ) {
 			return $notices;
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 		$entry_id = absint($_GET[ 'cf_id' ]);
 		$message = container::get_instance()->get_messages_db()->get_by_entry_id($entry_id);
 		if ( $message && !is_wp_error($message) ) {
@@ -371,7 +377,7 @@ class hooks
 	 */
 	public function delete_file($file)
 	{
-		unlink($file);
+		wp_delete_file($file);
 	}
 
 	/**
@@ -403,6 +409,10 @@ class hooks
 		}
 		if ( !is_object(container::get_instance()->get_tables()) ) {
 			\Caldera_Forms::check_tables();
+		}
+		if ( ! function_exists( '\Inpsyde\Wonolog\bootstrap' ) || ! class_exists( '\Monolog\Handler\AbstractHandler' ) ) {
+			//Wonolog/Monolog are no longer bundled
+			return;
 		}
 		\Inpsyde\Wonolog\bootstrap(new \calderawp\calderaforms\pro\log\handler());
 

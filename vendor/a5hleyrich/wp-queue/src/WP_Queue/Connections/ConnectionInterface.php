@@ -36,7 +36,7 @@ interface ConnectionInterface {
 	 *
 	 * @param Job $job
 	 */
-	public function release( $job );
+	public function release( Job $job );
 
 	/**
 	 * Push a job onto the failure queue.
@@ -44,7 +44,7 @@ interface ConnectionInterface {
 	 * @param Job       $job
 	 * @param Exception $exception
 	 *
-	 * @return
+	 * @return bool
 	 */
 	public function failure( $job, Exception $exception );
 
@@ -61,5 +61,4 @@ interface ConnectionInterface {
 	 * @return int
 	 */
 	public function failed_jobs();
-
 }

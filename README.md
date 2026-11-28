@@ -1,119 +1,37 @@
-Caldera-Forms
-=============
-<a href="https://calderaforms.com/"><img src="https://calderaforms.com/wp-content/uploads/2015/02/catdeta-caldera-forms-banner.png" /></a>
-Drag & Drop WordPress Responsive Form Builder
+# Caldera Forms Community
 
+A community fork of [Caldera Forms](https://github.com/CalderaWP/Caldera-Forms) 1.9.x, the drag-and-drop responsive form builder for WordPress. It is maintained so existing Caldera Forms sites keep working on **PHP 8.4+** and current WordPress (6.0 – 7.1).
 
-## 🌋👀 Docs, Add-ons & More Information:
-* [Getting Started](https://calderaforms.com/getting-started)
-* [Documentation](https://calderaforms.com/documentation/caldera-forms-documentation/)
-* [Caldera Forms Pro](https://calderaforms.com/pro)
+> **Not affiliated with, nor endorsed by, CalderaWP LLC or the current owners of the Caldera Forms brand.**
+> The original plugin is no longer developed. "Caldera Forms" is used here only to describe what this fork is based on.
 
-## 🌋👀 Development
-* [Contributor Guidelines](https://github.com/CalderaWP/Caldera-Forms/blob/master/CONTRIBUTING.md)
-    * [Setup Test Environment](./contributing/local-dev.md)
-    * [Testing A Bug](./contributing/test-bug.md)
-    * [Automated Testing](./contributing/testing.md)
-    * [Making Changes To Codebase - Pull Request Workflow](./contributing/pull-request-workflow.md)
+## Status
 
-### Install for development
-Requires: git, yarn, Grunt.
-- Clone repo to plugin directory
-    - `git clone git@github.com:CalderaWP/Caldera-Forms.git`
-- Switch directory
-    - `cd Caldera-Forms.git`
-- If you are using your own local development environment:
-    - `yarn i && composer install`
-- If you are wish to use [the provided local development environment](./contributing/local-dev.md)
-    - `composer dev:install`
-    
-### Build For Release
-To create a build to ship to WordPress.org:
-`yarn package`
+- Drop-in replacement for the original plugin. It uses the same database tables, forms, entries, shortcodes (`[caldera_form]`, `[caldera_form_modal]`…) and text domain (`caldera-forms`).
+- It requires **PHP 8.4** and **WordPress 6.0** or later.
+- `Update URI: false` is set in the plugin header, so WordPress never overwrites this fork with a plugin of the same slug from WordPress.org.
+- Caldera Forms Pro (the hosted service) and its remote logging are not maintained here.
 
-This creates `/build/<version>` where `<version>` is the current version set in `package.json`. This creates a directory you can ZIP up for testing or whatever.
+## Installation
 
-See "Release To WordPress.org" section below for more details on pushing this build to WordPress.org. 
+1. Back up the site (files and database).
+2. Download a release archive, or `git archive` this repository. Release archives leave out `tools/` and the git files, as set in `.gitattributes`.
+3. Replace the contents of `wp-content/plugins/caldera-forms/` with the archive contents. Keep the folder name `caldera-forms`, so the active plugin and the add-ons still find it.
 
-### JavaScript Development
-[See automated testing docs for more information on directory structure, in regards to JavaScript test files]()
+**Do not upload `tools/` to a site.** It holds maintenance scripts only.
 
-Run watcher for development to auto-compile JavaScript and CSS.
+## What changed
 
-#### `/clients/`
-This is the new stuff, built with webpack. Eventually everything UI will be here.
+See [CHANGES.md](CHANGES.md). The first commit of this repository is the untouched upstream Caldera Forms 1.9.7, so `git diff <first-commit> HEAD` shows every change.
 
-* Clients:
-    * pro - The Caldera Forms Pro admin page and tab in the editor.
-    * blocks - The Gutenberg block(s).
-    * admin - The main admin page. Work in progress, not used in plugin.
-    * viewer - The entry viewer. Work not in progress, not used in plugin.
-    * editor - Theoretical.
+## Maintenance
 
+The bundled Composer packages are abandoned upstream and patched in `vendor/`. To reapply the patches after `composer install`, see [tools/patches/README.md](tools/patches/README.md).
 
+## License
 
-#### `/assets/`
-This is the old stuff, built with grunt.
+GPL-2.0-or-later, the same as the original. See [LICENSE](LICENSE).
 
-* Build for development and start watcher.
-    - `yarn dev:grunt`
-* Build for production
-    -  `yarn build:legacy`    
-
-#### CLI Commands
-##### Composer
-* `composer test:php` - Run PHP tests -- isolated unit tests and the WordPress integration tests.
-* `composer dev:install` - Installs dependencies, Docker-based test environment and sets up test forms.
-* `composer dev:destroy` - Deletes dependencies and the Docker-based test environment.
-* `composer wp:install` - Installs Docker-based test environment.
-* `composer wp:start` - Starts Docker-based test environment and echos the server's url.
-* `composer wp:server-start` - Starts Docker-based test environment.
-* `composer wp:server-url` - Echos the Docker-based test environment's server url.
-* `composer wp:activate` - Activate plugins in Docker-based environment.
-* `composer wp:tests` - Runs the PHP integration tests using phpunit inside Docker-based environment.
-* `composer wp:stop` - Stops Docker-based test environment, without destroying containers.
-* `composer wp:destroy` - Removes (including the database) the test environment and destroys containers.
-* `composer test:unit` - Run php unit tests.
-* `composer test:setup` - Adds test forms and puts them on pages.
-* `composer test:delete` - Delete test forms and pages the are on.
-* `composer nuke` - Deletes dependencies, including lock files --yarn and Composer.
-
-##### yarn
-* `yarn test` - Run JavaScript test watcher
-* `yarn build` - Build all JavaScript and CSS for production
-* `yarn build:blocks` - Build blocks JavaScript and CSS for production
-* `yarn build:clients` - Build other JavaScript and CSS for production.
-* `yarn start` - Start dev server for clients that are not blocks and run watcher.
-* `yarn start:blocks` - Start dev server for blocks and run watcher.
-* `yarn start:clients` - Start dev server for other clients and run watcher.
-* `yarn test:once` - Run JavaScript unit tests once
-* `yarn test:e2e` - Start Cypress e2e test runner.
-* `yarn test:e2e:ci` - Trigger Cypress.io test record.
-
-##### wp-cli
-Probably don't use these directly. They will change. Must be prefaced with `docker-compose run --rm cli`
-* `wp cf import-test-forms` - Import test forms
-* `wp cf delete-test-forms` - Delete test forms
-* `wp cf create-test-pages` - Import test pages
-* `wp cf delete-test-pages` - Delete test pages
-
-### Release To WordPress.org
-##### Requires
-* [svn](https://subversion.apache.org/quick-start#installing-the-client)
-* [yarn](https://yarnpkg.com/en/) - Please use Yarn, not npm.
-* Grunt `npm install -g grunt-cli`
-* [Have commit access to Caldera Forms svn](https://wordpress.org/plugins/caldera-forms/advanced/#committer-list)
-
-#### Steps
-* Build release file
-    - `yarn package`
-* Push Tag to WordPress.org
-    - `cd bin`
-    - `bash deploy-wp-org-tag.sh 12345 christiechirinos`
-* Install tag using WP Rollback on QA site and re-run Ghost Inspector tests.
-* Copy tag to trunk
-    - `bash deploy-wp-org-trunk.sh 12345 christiechirinos`
-
-#### Notes
-* This assumes your WordPress.org username is `christiechirinos`, and your password is `12345`.
-* The first argument is password, which is required. The second argument is username, which defaults to `Shelob9`, which is Josh's username.
+- Original code: Copyright CalderaWP LLC and the Caldera Forms contributors.
+- Changes in this fork: Copyright their respective contributors, under the same license.
+- Bundled libraries keep their own licenses (MIT, GPL-2.0, LGPL-3.0). All of them are compatible with GPL-2.0-or-later distribution.

@@ -42,9 +42,12 @@ class Caldera_Forms_Entry_Shortcode {
 	 */
 	public static function shortcode_callback( $atts ){
 		$atts = shortcode_atts( array(
-			'form_id' => strip_tags( ! isset( $_GET[ 'cf_id' ] ) ? null : $_GET[ 'cf_id' ] ),
-			'id' => strip_tags( ! isset( $_GET[ 'cf_id' ] ) ? null : $_GET[ 'cf_id' ] ),
-			'ID' => strip_tags( ! isset( $_GET[ 'cf_id' ] ) ? null : $_GET[ 'cf_id' ] ),
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+			'form_id' => wp_strip_all_tags( ! isset( $_GET[ 'cf_id' ] ) ? null : sanitize_text_field( wp_unslash( $_GET[ 'cf_id' ] ) ) ),
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+			'id' => wp_strip_all_tags( ! isset( $_GET[ 'cf_id' ] ) ? null : sanitize_text_field( wp_unslash( $_GET[ 'cf_id' ] ) ) ),
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+			'ID' => wp_strip_all_tags( ! isset( $_GET[ 'cf_id' ] ) ? null : sanitize_text_field( wp_unslash( $_GET[ 'cf_id' ] ) ) ),
 			'type' => '2',
 			'with_toolbar' => false,
 			'role' => 'admin'

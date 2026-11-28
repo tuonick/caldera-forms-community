@@ -1,16 +1,24 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms_Admin::render_admin(); variables are local to that scope except $field_type_list and $field_type_templates, which are shared on purpose through "global".
 //php_cs::disable
 
 global $field_type_list, $field_type_templates;
 
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 if( ! isset( $_GET[  Caldera_Forms_Admin::EDIT_KEY  ] ) || ! is_string(  Caldera_Forms_Admin::EDIT_KEY  ) ){
 	wp_die( esc_html__( 'Invalid form ID', 'caldera-forms'  ) );
 }
 
 if( Caldera_Forms_Admin::is_revision_edit() ){
-	$element = $form = Caldera_Forms_Forms::get_revision( $_GET[ Caldera_Forms_Admin::REVISION_KEY ]  );
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Admin screen routing/display only; no state change. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+	$element = $form = Caldera_Forms_Forms::get_revision( sanitize_text_field( wp_unslash( $_GET[ Caldera_Forms_Admin::REVISION_KEY ] ) )  );
 } else{
-	$element = $form = Caldera_Forms_Forms::get_form( $_GET[ Caldera_Forms_Admin::EDIT_KEY ] );
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
+	$element = $form = Caldera_Forms_Forms::get_form( sanitize_text_field( wp_unslash( $_GET[ Caldera_Forms_Admin::EDIT_KEY ] ) ) );
 
 }
 
@@ -99,8 +107,9 @@ $element['conditional_groups']['fields'] = $element['fields'];
 wp_nonce_field( 'cf_edit_element', 'cf_edit_nonce' );
 
 // Init check
-echo "<input id=\"last_updated_field\" name=\"config[_last_updated]\" value=\"" . esc_attr( date( 'r' ) ) . "\" type=\"hidden\">";
-echo "<input id=\"form_id_field\" name=\"config[ID]\" value=\"" . esc_attr( $_GET[ 'edit' ] ) . "\" type=\"hidden\">";
+echo "<input id=\"last_updated_field\" name=\"config[_last_updated]\" value=\"" . esc_attr( gmdate( 'r' ) ) . "\" type=\"hidden\">";
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Admin screen routing/display only; no state change. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+echo "<input id=\"form_id_field\" name=\"config[ID]\" value=\"" . esc_attr( sanitize_text_field( wp_unslash( $_GET[ 'edit' ] ) ) ) . "\" type=\"hidden\">";
 echo "<input id=\"form_db_id_field\" name=\"config[db_id]\" value=\"" . esc_attr( $element[ 'db_id' ] ) . "\" type=\"hidden\">";
 
 do_action('caldera_forms_edit_start', $element);
@@ -542,9 +551,9 @@ $form = [];
             <div class="caldera-config-group">
 				<label for="<?php echo esc_attr($field_id); ?>_type"><?php echo esc_html__( 'Field Type', 'caldera-forms' ); ?></label>
 				<div class="caldera-config-field">
-					<select class="block-input caldera-select-field-type" data-field="<?php echo esc_attr($field_id); ?>" id="<?php echo esc_attr($field_id); ?>_type" name="config[fields][<?php echo esc_attr($field_id); ?>][type]" data-type="<?php echo $type; ?>">
+					<select class="block-input caldera-select-field-type" data-field="<?php echo esc_attr($field_id); ?>" id="<?php echo esc_attr($field_id); ?>_type" name="config[fields][<?php echo esc_attr($field_id); ?>][type]" data-type="<?php echo esc_attr( $type ); ?>">
 						<?php
-						echo build_field_types($type);
+						echo build_field_types($type); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML options built by build_field_types() in this file with escaped values.
 						?>
 					</select>
 				</div>
@@ -561,7 +570,7 @@ $form = [];
 			<div class="caldera-config-group">
 				<label for="<?php echo esc_attr($field_id); ?>_lable"><?php echo esc_html__( 'Name', 'caldera-forms' ); ?></label>
 				<div class="caldera-config-field">
-					<input type="text" class="block-input field-config field-label required" id="<?php echo esc_attr($field_id); ?>_lable" name="config[fields][<?php echo esc_attr($field_id); ?>][label]" value="<?php echo sanitize_text_field( $label ); ?>">
+					<input type="text" class="block-input field-config field-label required" id="<?php echo esc_attr($field_id); ?>_lable" name="config[fields][<?php echo esc_attr($field_id); ?>][label]" value="<?php echo esc_attr( sanitize_text_field( $label ) ); ?>">
 				</div>
 			</div>
 
@@ -575,7 +584,7 @@ $form = [];
 			<div class="caldera-config-group">
 				<label for="<?php echo esc_attr($field_id); ?>_slug"><?php echo esc_html__( 'Slug', 'caldera-forms' ); ?></label>
 				<div class="caldera-config-field">
-					<input type="text" class="block-input field-config field-slug required" id="<?php echo esc_attr($field_id); ?>_slug" name="config[fields][<?php echo esc_attr($field_id); ?>][slug]" value="<?php echo $slug; ?>">
+					<input type="text" class="block-input field-config field-slug required" id="<?php echo esc_attr($field_id); ?>_slug" name="config[fields][<?php echo esc_attr($field_id); ?>][slug]" value="<?php echo esc_attr( $slug ); ?>">
 				</div>
 			</div>
 			<div id="field-condition-type-<?php echo esc_attr($field_id); ?>"></div>
@@ -630,7 +639,7 @@ $form = [];
 			do_action( 'caldera_forms_field_wrapper_after_field_setup', $config, $type, $field_id );
 			?>
 
-			<input type="hidden" class="field_config_string block-input" value="<?php echo htmlentities( $config_str ); ?>">
+			<input type="hidden" class="field_config_string block-input" value="<?php echo htmlentities( $config_str ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value escaped with htmlentities() (double-encoding preserved on purpose for the JS config round trip). ?>">
             <br>
 			<?php
 			/**
@@ -665,7 +674,7 @@ $form = [];
 	<?php
 }
 
-function build_field_types($default = null){
+function build_field_types($default = null){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	global $field_type_list;
 	
 
@@ -697,18 +706,18 @@ function build_field_types($default = null){
 }
 
 
-function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{group}}'){
+function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{group}}'){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	
 	ob_start();
 
 	?>
-	<li data-field="<?php echo $id; ?>" class="caldera-field-line">
-		<a href="#<?php echo $id; ?>">
+	<li data-field="<?php echo esc_attr( $id ); ?>" class="caldera-field-line">
+		<a href="#<?php echo esc_attr( $id ); ?>">
 			<i class="icn-right pull-right"></i>
 			<i class="icn-field"></i>
-			<?php echo htmlentities( $label ); ?>
+			<?php echo htmlentities( $label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Label escaped with htmlentities(). ?>
 		</a>
-		<input type="hidden" class="caldera-config-field-group" value="<?php echo $group; ?>" name="config[fields][<?php echo $id; ?>][group]" autocomplete="off">
+		<input type="hidden" class="caldera-config-field-group" value="<?php echo esc_attr( $group ); ?>" name="config[fields][<?php echo esc_attr( $id ); ?>][group]" autocomplete="off">
 	</li>
 	<?php
 
@@ -724,7 +733,7 @@ function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{g
 			<span class="caldera-forms-name">Caldera Forms</span>
 		</li>
 		<li class="caldera-element-type-label">
-			<?php echo $element['name']; ?>
+			<?php echo esc_html( $element['name'] ); ?>
 		</li>
 		<li>
 			<a href="#settings-panel">
@@ -789,7 +798,7 @@ function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{g
 	<a class="button caldera-header-email-preview-button" target="_blank" href="<?php echo esc_url( add_query_arg( array(
 			'cf-email-preview' => wp_create_nonce( $element[ 'ID' ] ),
 			'cf-email-preview-form' => $element[ 'ID' ]
-	),  get_home_url() ) ); ?>" <?php echo $has_email_preview; ?>>
+	),  get_home_url() ) ); ?>" <?php echo $has_email_preview; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute string set above (aria-hidden/style). ?>>
 		<?php esc_html_e( 'Preview Last Email', 'caldera-forms' ); ?>
 	</a>
 </div>
@@ -820,7 +829,7 @@ function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{g
 							if(!empty($tab_setup['active'])){
 								$active = " class=\"active\"";
 							}
-							echo "<li".$active." id=\"tab_".$group_slug."\"><a href=\"#" . $group_slug . "-config-panel\">" . $tab_setup['name'] . "</a></li>\r\n";
+							echo "<li".$active." id=\"tab_".esc_attr( $group_slug )."\"><a href=\"#" . esc_attr( $group_slug ) . "-config-panel\">" . esc_html( $tab_setup['name'] ) . "</a></li>\r\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $active is a static class attribute set above.
 						}
 
 						// CODE BASED TABS
@@ -830,7 +839,7 @@ function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{g
 								if(!empty($tab_setup['active'])){
 									$active = " class=\"active\"";
 								}
-								echo "<li".$active."><a href=\"#" . $code_slug . "-code-panel\" data-editor=\"" . $code_slug . "-editor\">" . $tab_setup['name'] . "</a></li>\r\n";
+								echo "<li".$active."><a href=\"#" . esc_attr( $code_slug ) . "-code-panel\" data-editor=\"" . esc_attr( $code_slug ) . "-editor\">" . esc_html( $tab_setup['name'] ) . "</a></li>\r\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $active is a static class attribute set above.
 							}
 						}
 
@@ -856,21 +865,21 @@ foreach($panel_extensions as $panel){
 		if(!empty($tab_setup['active'])){
 			$active = null;
 		}
-		echo "<div id=\"" . $panel_slug . "-config-panel\" class=\"caldera-editor-body caldera-config-editor-panel " . ( !empty($tab_setup['side_panel']) ? "caldera-config-has-side" : "" ) . "\"".$active.">\r\n";
+		echo "<div id=\"" . esc_attr( $panel_slug ) . "-config-panel\" class=\"caldera-editor-body caldera-config-editor-panel " . ( !empty($tab_setup['side_panel']) ? "caldera-config-has-side" : "" ) . "\"".$active.">\r\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $active is a static class attribute set above.
 			if( !empty($tab_setup['side_panel']) ){
-				echo "<div id=\"" . $panel_slug . "-config-panel-main\" class=\"caldera-config-editor-main-panel\">\r\n";
+				echo "<div id=\"" . esc_attr( $panel_slug ) . "-config-panel-main\" class=\"caldera-config-editor-main-panel\">\r\n";
 			}
-			echo '<h3>'.$tab_setup['label'];
+			echo '<h3>'.esc_html( $tab_setup['label'] );
 				if( isset( $tab_setup[ 'tip' ] ) && is_array( $tab_setup[ 'tip' ] ) ) {
 					printf( '<a href="%s" target="_blank" class="dashicons dashicons-editor-help caldera-forms-tab-help-bubble" data-toggle="tooltip" data-placement="top"  title="%s"><span class="screen-reader-text">%s</span></a>',
 						esc_url( $tab_setup[ 'tip' ][ 'link' ] ),
 						esc_attr( $tab_setup[ 'tip' ][ 'text'] ),
-						esc_html__( 'Click to view help doc on CalderaForms.com' )
+						esc_html__( 'Click to view help doc on CalderaForms.com', 'caldera-forms' )
 					);
 				}
 				if( !empty( $tab_setup['repeat'] ) ){
 					// add a repeater button
-					echo " <a href=\"#" . $panel_slug . "_tag\" class=\"add-new-h2 caldera-add-group\" data-group=\"" . $panel_slug . "\">" . esc_html__( 'Add New', 'caldera-forms' ) . "</a>\r\n";
+					echo " <a href=\"#" . esc_attr( $panel_slug ) . "_tag\" class=\"add-new-h2 caldera-add-group\" data-group=\"" . esc_attr( $panel_slug ) . "\">" . esc_html__( 'Add New', 'caldera-forms' ) . "</a>\r\n";
 				}
 				// ADD ACTIONS
 				if(!empty($tab_setup['actions'])){
@@ -935,7 +944,7 @@ foreach($panel_extensions as $panel){
 
 					}
 					if( !empty( $tab_setup['repeat'] ) ){
-						echo "<a href=\"#remove_" . $panel_slug . "\" class=\"caldera-config-group-remove\">" . esc_html__( 'Remove', 'caldera-forms' ) . "</a>\r\n";
+						echo "<a href=\"#remove_" . esc_attr( $panel_slug ) . "\" class=\"caldera-config-group-remove\">" . esc_html__( 'Remove', 'caldera-forms' ) . "</a>\r\n";
 						echo "</div>\r\n";
 					}
 				}
@@ -984,7 +993,7 @@ foreach($panel_extensions as $panel){
 
 			if(!empty($tab_setup['side_panel'])){
 				echo "</div>\r\n";
-				echo "<div id=\"" . $panel_slug . "-config-panel-side\" class=\"caldera-config-editor-side-panel\">\r\n";
+				echo "<div id=\"" . esc_attr( $panel_slug ) . "-config-panel-side\" class=\"caldera-config-editor-side-panel\">\r\n";
 
 					include $tab_setup['side_panel'];
 
@@ -993,7 +1002,7 @@ foreach($panel_extensions as $panel){
 
 		echo "</div>\r\n";
 	}
-	echo "<a name=\"" . $panel_slug . "_tag\"></a>";
+	echo "<a name=\"" . esc_attr( $panel_slug ) . "_tag\"></a>";
 }
 
 // PROCESSORS
@@ -1001,7 +1010,7 @@ do_action('caldera_forms_edit_end', $element);
 ?>
 <script type="text/html" id="field-options-cofnig-tmpl">
 <?php
-	echo $field_options_template;
+	echo $field_options_template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Handlebars/HTML templates captured from the field config templates (ob_get_clean) and printed as is.
 ?>
 </script>
 
@@ -1052,7 +1061,7 @@ do_action('caldera_forms_edit_end', $element);
 					}
 					$template .= '<img src="'. $icon .'" class="' . $class . '" width="45" height="45">';
 					$template .= '<strong>' . $config['field'] . '</strong>';
-					$template .= '<p class="description">' . (!empty($config['description']) ? esc_html__( $config[ 'description' ] ) : esc_html__( 'No description given', 'caldera-forms' ) ) . '</p>';
+					$template .= '<p class="description">' . (!empty($config['description']) ? esc_html( $config[ 'description' ] ) : esc_html__( 'No description given', 'caldera-forms' ) ) . '</p>';
 				$template .= '</div>';
 				if(!isset($sorted_field_types[$cat])){
 					$cat = __( 'Special', 'caldera-forms' );
@@ -1067,8 +1076,8 @@ do_action('caldera_forms_edit_end', $element);
 			if(!empty($cat_show)){
 				$cat_show = 'style="display: none;"';
 			}
-			echo '<div id="modal-category-'. sanitize_key( $cat ) .'" data-tab="' . esc_attr( $cat ) . '" class="tab-detail-panel" '.$cat_show.'>';
-				echo $template;
+			echo '<div id="modal-category-'. sanitize_key( $cat ) .'" data-tab="' . esc_attr( $cat ) . '" class="tab-detail-panel" '.$cat_show.'>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cat_show is a static style attribute set above.
+				echo $template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Handlebars/HTML templates captured from the field config templates (ob_get_clean) and printed as is.
 			echo '</div>';
 			$cat_show = true;
 		}
@@ -1146,7 +1155,7 @@ do_action('caldera_forms_edit_end', $element);
 </script>
 <script type="text/html" id="noconfig_field_templ" class="cf-editor-template">
 <div class="caldera-config-group">
-	<label><?php _e( 'Default', 'caldera-forms' ); ?></label>
+	<label><?php esc_html_e( 'Default', 'caldera-forms' ); ?></label>
 	<div class="caldera-config-field">
 		<input type="text" class="block-input field-config" name="{{_name}}[default]" value="{{default}}">
 	</div>
@@ -1157,8 +1166,8 @@ do_action('caldera_forms_edit_end', $element);
 
 /// Output the field templates
 foreach($field_type_templates as $key=>$template){
-	echo "<script type=\"text/html\" class=\"cf-editor-template\" id=\"" . $key . "\">\r\n";
-		echo $template;
+	echo "<script type=\"text/html\" class=\"cf-editor-template\" id=\"" . esc_attr( $key ) . "\">\r\n";
+		echo $template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Handlebars/HTML templates captured from the field config templates (ob_get_clean) and printed as is.
 	echo "\r\n</script>\r\n";
 }
 ?>
@@ -1196,7 +1205,7 @@ foreach($magic_tags as $magic_set_key=>$magic_tags_set){
 
 <?php
 // output fieldtype defaults
-echo implode("\r\n", $field_type_defaults);
+echo implode("\r\n", $field_type_defaults); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Handlebars/HTML templates captured from the field config templates (ob_get_clean) and printed as is.
 ?>
 var system_values = <?php echo json_encode( $magic_script ); ?>;
 var preset_options = <?php echo json_encode( $option_presets ); ?>;

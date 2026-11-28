@@ -79,7 +79,7 @@ class mail
 		container::get_instance()->get_logger()->send(
 			$message,
 			$data,
-			Logger::INFO
+			200
 		);
 	}
 

@@ -1,5 +1,10 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from ui/edit.php (inside Caldera_Forms_Admin::render_admin()) or Caldera_Forms_Admin_Panel::panel_html(); variables are local except $field_config_panels, shared on purpose through "global".
+
 global $field_config_panels;
 
 // TAKE IN THE GRID
@@ -10,8 +15,8 @@ if(!isset($element['layout_grid']['structure'])){
 //dump($element);
 $element['layout_grid']['structure'] = explode("#", $element['layout_grid']['structure']);
 
-echo "<span id=\"row-remove-fields-message\" class=\"hidden\">" . __('This will remove all the fields in this row. Are you sure?', 'caldera-forms') . "</span>";
-echo '<div class="toggle_option_tab" data-title="'.__('Page', 'caldera-forms').'" style="float:none;' . ( count($element['layout_grid']['structure']) === 1 ? ' display:none;' : '' ) . '" id="page-toggles">';
+echo "<span id=\"row-remove-fields-message\" class=\"hidden\">" . esc_html__('This will remove all the fields in this row. Are you sure?', 'caldera-forms') . "</span>";
+echo '<div class="toggle_option_tab" data-title="'.esc_attr__('Page', 'caldera-forms').'" style="float:none;' . ( count($element['layout_grid']['structure']) === 1 ? ' display:none;' : '' ) . '" id="page-toggles">';
 $pgid = uniqid('pg');
 if(count($element['layout_grid']['structure']) >= 1){
 	for($i = 1; $i<=count($element['layout_grid']['structure']) ; $i++){
@@ -19,7 +24,7 @@ if(count($element['layout_grid']['structure']) >= 1){
 		if(isset($element['page_names'][($i-1)])){
 			$name = htmlspecialchars($element['page_names'][($i-1)]);
 		}
-		echo '<button type="button" data-page="' . $pgid . $i .'" data-name="' . $name . '" class="page-toggle button' . ( $i === 1 ? ' button-primary' : '' ) . '">' . __('Page', 'caldera-forms') . ' ' . $i . '</button> ';
+		echo '<button type="button" data-page="' . esc_attr( $pgid . $i ) .'" data-name="' . esc_attr( $name ) . '" class="page-toggle button' . ( $i === 1 ? ' button-primary' : '' ) . '">' . esc_html__('Page', 'caldera-forms') . ' ' . absint( $i ) . '</button> ';
 	
 	}	
 }
@@ -60,7 +65,7 @@ foreach( (array) $element['layout_grid']['structure'] as $page_key=>$page_struct
 		$rows = array('12');
 	}
 	?>
-	<div class="layout-grid-panel layout-grid <?php echo ( $page_key === 0 ? 'page-active' : null ); ?>" id="<?php echo $pgid.($page_key+1); ?>" data-page="<?php echo $page_key; ?>" <?php echo ( $page_key > 0 ? ' style="display:none;"' : null ); ?>>
+	<div class="layout-grid-panel layout-grid <?php echo ( $page_key === 0 ? 'page-active' : null ); ?>" id="<?php echo esc_attr( $pgid.($page_key+1) ); ?>" data-page="<?php echo esc_attr( $page_key ); ?>" <?php echo ( $page_key > 0 ? ' style="display:none;"' : null ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static class/style attribute strings chosen by the page index. ?>>
 		<?php
 		if(!empty($rows)){
 		foreach($rows as $row_in=>$columns){ ?>
@@ -73,7 +78,7 @@ foreach( (array) $element['layout_grid']['structure'] as $page_key=>$page_struct
 			foreach($columns as $column=>$span){
 				$column += 1;
 			?>
-			<div class="col-xs-<?php echo $span; ?>">
+			<div class="col-xs-<?php echo esc_attr( $span ); ?>">
 				<div class="layout-column column-container">
 				<?php
 
@@ -81,13 +86,13 @@ foreach( (array) $element['layout_grid']['structure'] as $page_key=>$page_struct
 					if(isset($fields[$row][$column])){
 						foreach($fields[$row][$column] as $field){
 						?>
-						<div class="layout-form-field" data-config="<?php echo $field['ID']; ?>">
+						<div class="layout-form-field" data-config="<?php echo esc_attr( $field['ID'] ); ?>">
 							<i style="display:none;" class="icon-edit"></i>
 							<i style="display:none;" class="dashicons dashicons-admin-page"></i>
 							<div class="drag-handle">
 								<div class="field_preview"><span class="spinner" style="display: block; float: left;"></span></div>
 							</div>
-							<input type="hidden" class="field-location" value="<?php echo $row.':'.$column; ?>" name="config[layout_grid][fields][<?php echo $field['ID']; ?>]">
+							<input type="hidden" class="field-location" value="<?php echo esc_attr( $row.':'.$column ); ?>" name="config[layout_grid][fields][<?php echo esc_attr( $field['ID'] ); ?>]">
 						</div>
 						<?php
 						}
@@ -100,14 +105,14 @@ foreach( (array) $element['layout_grid']['structure'] as $page_key=>$page_struct
 		</div>
 		<?php }} ?>
 		<!-- Build the grid -->
-		<input type="hidden" id="page_structure_<?php echo $page_key; ?>" name="config[layout_grid][structure][]" class="layout-structure" value="">
+		<input type="hidden" id="page_structure_<?php echo esc_attr( $page_key ); ?>" name="config[layout_grid][structure][]" class="layout-structure" value="">
 	</div>	
 <?php } ?>
 </div>
 <div class="add-new-item caldera-add-group caldera-add-row"><span class="dashicons dashicons-plus" data-toggle="tooltip" data-placement="bottom" title="<?php esc_attr_e( 'Click to add a new row to layout.', 'caldera-forms' ); ?>"></span></div>
 <?php do_action( 'caldera_forms_layout_config', $element ); ?>
 <script type="text/html" id="grid-page-tmpl">
-	<div class="layout-grid-panel layout-grid" data-page="{{page_no}}" data-name="<?php echo __('Page', 'caldera-forms'); ?> {{count}}" style="display:none;" id="{{page_no}}">
+	<div class="layout-grid-panel layout-grid" data-page="{{page_no}}" data-name="<?php echo esc_attr__('Page', 'caldera-forms'); ?> {{count}}" style="display:none;" id="{{page_no}}">
 		<div class="first-row-level row">
 			<div class="col-xs-12">
 				<div class="layout-column column-container">

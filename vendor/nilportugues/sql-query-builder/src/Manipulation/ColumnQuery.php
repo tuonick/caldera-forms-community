@@ -59,7 +59,7 @@ class ColumnQuery
      * @param JoinQuery $joinQuery
      * @param array     $columns
      */
-    public function __construct(Select $select, JoinQuery $joinQuery, array $columns = null)
+    public function __construct(Select $select, JoinQuery $joinQuery, ?array $columns = null)
     {
         $this->select = $select;
         $this->joinQuery = $joinQuery;

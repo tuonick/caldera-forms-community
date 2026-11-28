@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms::render_field() (and Caldera_Forms_Admin::render_admin() through ui/edit.php for the builder).
 $has_lang = '';
 
 $attrs = array(
@@ -9,7 +14,7 @@ $attrs = array(
 	'id' => Caldera_Forms_Field_Util::get_base_id( $field ),
 	'data-field' => $field_base_id,
 	'class' => $field_class . ' cfdatepicker is-cfdatepicker',
-	'data-date-format' => $field['config']['format']
+	'data-date-format' => isset( $field['config']['format'] ) ? $field['config']['format'] : ''
 );
 
 $required = '';
@@ -34,7 +39,7 @@ if( !empty( $field['config']['end_date'] ) ){
 if( !empty( $field['config']['language'] ) ){
 	if( file_exists( CFCORE_PATH . 'fields/date_picker/js/locales/bootstrap-datepicker.' . $field['config']['language'] . '.js' ) ){
 		$attrs[ 'data-date-language' ] = $field['config']['language'];
-		wp_enqueue_script( 'cf-frontend-date-picker-lang', CFCORE_URL . 'fields/date_picker/js/locales/bootstrap-datepicker.' . $field['config']['language'] . '.js', array( Caldera_Forms_Render_Assets::field_script_to_localize_slug() ), null, true);
+		wp_enqueue_script( 'cf-frontend-date-picker-lang', CFCORE_URL . 'fields/date_picker/js/locales/bootstrap-datepicker.' . $field['config']['language'] . '.js', array( Caldera_Forms_Render_Assets::field_script_to_localize_slug() ), CFCORE_VER, true);
 	}
 }
 
@@ -58,10 +63,10 @@ if( !empty( $field['config']['autoclose'] ) ){
 $attr_string =  caldera_forms_field_attributes( $attrs, $field, $form );
 ?>
 
-<?php echo $wrapper_before; ?>
-	<?php echo $field_label; ?>
-	<?php echo $field_before; ?>
-		<input  <?php echo  $attr_string . ' ' . $field_structure['aria'] . ' ' . $required; ?>  />
-		<?php echo $field_caption; ?>
-	<?php echo $field_after; ?>
-<?php echo $wrapper_after; ?>
+<?php echo $wrapper_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+		<input  <?php echo  $attr_string . ' ' . $field_structure['aria'] . ' ' . $required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>  />
+		<?php echo $field_caption; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+<?php echo $wrapper_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>

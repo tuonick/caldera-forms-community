@@ -38,7 +38,7 @@ class Caldera_Forms_Admin_APEasyQueries extends Caldera_Forms_Admin_APSetup {
 					<?php
 					foreach( $easy_queries as $easy_query ){
 						printf(  '<option value="%s" {{#is easy-query value="%s"}}selected="selected"{{/is}}>%s</option>',
-							esc_attr( $easy_query[ 'id' ] ), esc_attr( $easy_query[ 'id' ] ), esc_html__( $easy_query[ 'name' ] ));
+							esc_attr( $easy_query[ 'id' ] ), esc_attr( $easy_query[ 'id' ] ), esc_html( $easy_query[ 'name' ] ));
 					}
 
 					?></select>

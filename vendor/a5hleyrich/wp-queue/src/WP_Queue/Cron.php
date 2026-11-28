@@ -62,11 +62,11 @@ class Cron {
 			return false;
 		}
 
-		add_filter( 'cron_schedules', array( $this, 'schedule_cron' ) );
-		add_action( $this->id, array( $this, 'cron_worker' ) );
+		add_filter( 'cron_schedules', [ $this, 'schedule_cron' ] );
+		add_action( $this->id, [ $this, 'cron_worker' ] );
 
 		if ( ! wp_next_scheduled( $this->id ) ) {
-			// Schedule health check
+			// Schedule health check.
 			wp_schedule_event( time(), $this->id, $this->id );
 		}
 
@@ -81,10 +81,10 @@ class Cron {
 	 * @return array
 	 */
 	public function schedule_cron( $schedules ) {
-		$schedules[ $this->id ] = array(
+		$schedules[ $this->id ] = [
 			'interval' => MINUTE_IN_SECONDS * $this->interval,
 			'display'  => sprintf( __( 'Every %d Minutes' ), $this->interval ),
-		);
+		];
 
 		return $schedules;
 	}
@@ -101,19 +101,13 @@ class Cron {
 
 		$this->lock_worker();
 
-		try {
-			while ( ! $this->time_exceeded() && ! $this->memory_exceeded() ) {
-				if ( ! $this->worker->process() ) {
-					break;
-				}
+		while ( ! $this->time_exceeded() && ! $this->memory_exceeded() ) {
+			if ( ! $this->worker->process() ) {
+				break;
 			}
-		} catch ( \Throwable $exception ) {
-			if ( function_exists( 'error_log' ) ) {
-				error_log( sprintf( 'Caldera Forms queue worker error: %s in %s:%d', $exception->getMessage(), $exception->getFile(), $exception->getLine() ) );
-			}
-		} finally {
-			$this->unlock_worker();
 		}
+
+		$this->unlock_worker();
 	}
 
 	/**
@@ -148,7 +142,8 @@ class Cron {
 	 * @return bool
 	 */
 	protected function memory_exceeded() {
-		$memory_limit   = $this->get_memory_limit() * 0.8; // 80% of max memory
+		// 80% of max memory.
+		$memory_limit   = $this->get_memory_limit() * 0.8;
 		$current_memory = memory_get_usage( true );
 		$return         = false;
 
@@ -171,12 +166,13 @@ class Cron {
 			$memory_limit = '256M';
 		}
 
-		if ( ! $memory_limit || - 1 == $memory_limit ) {
-			// Unlimited, set to 1GB
+		// phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual
+		if ( ! $memory_limit || -1 == $memory_limit ) {
+			// Unlimited, set to 1GB.
 			$memory_limit = '1000M';
 		}
 
-		return intval( $memory_limit ) * 1024 * 1024;
+		return wp_convert_hr_to_bytes( $memory_limit );
 	}
 
 	/**
@@ -188,7 +184,8 @@ class Cron {
 	 * @return bool
 	 */
 	protected function time_exceeded() {
-		$finish = $this->start_time + apply_filters( 'wp_queue_cron_time_limit', 20 ); // 20 seconds
+		// Default to 20 seconds.
+		$finish = $this->start_time + apply_filters( 'wp_queue_cron_time_limit', 20 );
 		$return = false;
 
 		if ( time() >= $finish ) {

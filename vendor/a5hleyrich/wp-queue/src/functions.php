@@ -8,15 +8,17 @@ if ( ! function_exists( 'wp_queue' ) ) {
 	 * Return Queue instance.
 	 *
 	 * @param string $connection
+	 * @param array  $allowed_job_classes Job classes that may be handled. Default, any Job subclass.
 	 *
 	 * @return Queue
+	 * @throws Exception
 	 */
-	function wp_queue( $connection = '' ) {
-		if( empty( $connection ) ) {
+	function wp_queue( $connection = '', array $allowed_job_classes = [] ) {
+		if ( empty( $connection ) ) {
 			$connection = apply_filters( 'wp_queue_default_connection', 'database' );
 		}
-		
-		return QueueManager::resolve( $connection );
+
+		return QueueManager::resolve( $connection, $allowed_job_classes );
 	}
 }
 
@@ -27,7 +29,7 @@ if ( ! function_exists( 'wp_queue_install_tables' ) ) {
 	function wp_queue_install_tables() {
 		global $wpdb;
 
-		require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		$wpdb->hide_errors();
 		$charset_collate = $wpdb->get_charset_collate();
@@ -54,4 +56,4 @@ if ( ! function_exists( 'wp_queue_install_tables' ) ) {
 
 		dbDelta( $sql );
 	}
-}
+}//end if

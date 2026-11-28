@@ -112,7 +112,7 @@ class Caldera_Forms_Entry_Fields implements \calderawp\CalderaContainers\Interfa
         if( $this->has_field( $field_id ) ){
             return $this->fields[ $field_id ];
         }
-        throw new Exception( __( 'Field Not Found', 'caldera-forms' ) );
+        throw new Exception( esc_html__( 'Field Not Found', 'caldera-forms' ) );
     }
 
 

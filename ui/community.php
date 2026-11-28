@@ -1,17 +1,18 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-editor-header">
 	<ul class="caldera-editor-header-nav">
 		<li class="caldera-editor-logo">
 			<span class="dashicons-cf-logo"></span>
-			<?php echo __('Caldera Forms', 'caldera-forms'); ?>
+			<?php echo esc_html__('Caldera Forms', 'caldera-forms'); ?>
 		</li>
 		<li class="caldera-element-type-label">
-			<?php echo __('Community', 'caldera-forms'); ?>
+			<?php echo esc_html__('Community', 'caldera-forms'); ?>
 		</li>
 	</ul>
 </div>
 
 <div class="caldera-editor-header caldera-editor-subnav">
-	<ul class="caldera-editor-header-nav ajax-trigger" data-load-class="spinner" data-request="<?php echo CFCORE_EXTEND_URL . 'channels/community/?version=' . CFCORE_VER; ?>" data-target="#main-cat-nav" data-target-insert="append" data-template="#nav-items-tmpl" data-event="loadchannels" data-autoload="true" id="main-cat-nav" >
+	<ul class="caldera-editor-header-nav ajax-trigger" data-load-class="spinner" data-request="<?php echo esc_attr( CFCORE_EXTEND_URL . 'channels/community/?version=' . CFCORE_VER ); ?>" data-target="#main-cat-nav" data-target-insert="append" data-template="#nav-items-tmpl" data-event="loadchannels" data-autoload="true" id="main-cat-nav" >
 	</ul>
 </div>
 <div class="form-extend-page-wrap" id="form-extend-viewer" style="visibility:visible;"></div>

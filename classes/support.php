@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Support page for admin
  *
@@ -166,11 +169,11 @@ class Caldera_Forms_Support {
 			'WordPress Version'           => $wp,
 			'PHP Version'                 => $php,
 			'MySQL Version'               => $mysql,
-			'Server Software'             => $_SERVER[ 'SERVER_SOFTWARE' ],
-			'Your User Agent'             => $_SERVER[ 'HTTP_USER_AGENT' ],
+			'Server Software'             => ( isset( $_SERVER[ 'SERVER_SOFTWARE' ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ 'SERVER_SOFTWARE' ] ) ) : '' ),
+			'Your User Agent'             => ( isset( $_SERVER[ 'HTTP_USER_AGENT' ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ 'HTTP_USER_AGENT' ] ) ) : '' ),
 			'Session Save Path'           => session_save_path(),
 			'Session Save Path Exists'    => ( file_exists( session_save_path() ) ? 'Yes' : 'No' ),
-			'Session Save Path Writeable' => ( is_writable( session_save_path() ) ? 'Yes' : 'No' ),
+			'Session Save Path Writeable' => ( is_writable( session_save_path() ) ? 'Yes' : 'No' ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- Support page diagnostic of the PHP session save path (outside WP_Filesystem scope).
 			'Session Max Lifetime'        => ini_get( 'session.gc_maxlifetime' ),
 			'Opcode Cache'                => $opcode_cache,
 			'Object Cache'                => $object_cache,
@@ -183,7 +186,7 @@ class Caldera_Forms_Support {
 		if ( $html ) {
 			$debug = '';
 			foreach ( $versions as $what => $version ) {
-				$debug .= '<p><strong>' . $what . '</strong>: ';
+				$debug .= '<p><strong>' . esc_html( $what ) . '</strong>: ';
 				if ( is_array( $version ) ) {
 					$debug .= '</p><ul class="ul-disc">';
 					foreach ( $version as $what_v => $v ) {
@@ -202,7 +205,7 @@ class Caldera_Forms_Support {
 					}
 					$debug .= '</ul>';
 				} else {
-					$debug .= $version . '</p>';
+					$debug .= esc_html( $version ) . '</p>';
 				}
 			}
 
@@ -225,7 +228,7 @@ class Caldera_Forms_Support {
 		if( $html ){
 			$html = '';
 			foreach ( $data as $what_v => $v ) {
-				$html .= '<li style="display: inline;"><strong>' . $what_v . '</strong>: ' . $v . '</li>';
+				$html .= '<li style="display: inline;"><strong>' . esc_html( $what_v ) . '</strong>: ' . esc_html( $v ) . '</li>';
 			}
 
 			return '<ul>' . $html . '</ul>';

@@ -105,7 +105,7 @@ class Caldera_Forms_Field_JS implements JsonSerializable {
 			}
 
 			foreach( $this->fields[ 'defaults' ] as &$default ){
-				if( !is_array( $default ) && 0 === strpos( $default, '%' ) ){
+				if( !is_array( $default ) && is_string( $default ) && 0 === strpos( $default, '%' ) ){
 					$default = $this->get_field_default(
 						Caldera_Forms_Field_Util::get_field_by_slug( str_replace( '%', '', $default ), $this->form )
 					);
@@ -125,7 +125,7 @@ class Caldera_Forms_Field_JS implements JsonSerializable {
 	/**
 	 * @inheritdoc
 	 */
-	public function jsonSerialize() {
+	public function jsonSerialize(): mixed {
 		return $this->to_array();
 	}
 
@@ -200,7 +200,7 @@ class Caldera_Forms_Field_JS implements JsonSerializable {
 		$field = $this->form[ 'fields' ][ $field_id ];
 		$options = array();
 		if( ! empty( $field[ 'config' ]['language' ] ) ){
-			$options[ 'lang' ] = strip_tags( $field[ 'config' ]['language' ] );
+			$options[ 'lang' ] = wp_strip_all_tags( $field[ 'config' ]['language' ] );
 		}
 
 		/**
@@ -360,7 +360,7 @@ class Caldera_Forms_Field_JS implements JsonSerializable {
 			$this->data[ $field_id ][ $setting ] = $value;
 		}
 
-		if( false !== strpos( $field['config']['step'], '.' ) ) {
+		if( false !== strpos( ( $field['config']['step'] ?? '' ), '.' ) ) {
 			$part = explode( '.', $field[ 'config' ][ 'step' ] );
 			$this->data[ $field_id ][ 'value' ] = strlen( $part[1] );
 		}

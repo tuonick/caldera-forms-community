@@ -54,7 +54,7 @@ class scripts
 		\Caldera_Forms_Render_Assets::maybe_register();
 		if ( $enqueue_admin ) {
 			wp_enqueue_style(\Caldera_Forms_Admin_Assets::slug('admin', false),
-				\Caldera_Forms_Render_Assets::make_url('admin', false));
+				\Caldera_Forms_Render_Assets::make_url('admin', false), array(), CFCORE_VER);
 			\Caldera_Forms_Admin_Assets::set_cf_admin(\Caldera_Forms_Render_Assets::make_slug('pro'));
 		}
 		\Caldera_Forms_Render_Assets::enqueue_style('pro');
@@ -125,7 +125,8 @@ class scripts
 			'logLevels' => container::get_instance()->get_settings()->log_levels(),
 		];
 
-		$data[ 'formScreen' ] = \Caldera_Forms_Admin::is_edit() ? esc_attr($_GET[ \Caldera_Forms_Admin::EDIT_KEY ]) : false;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Admin screen routing/display only; no state change. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+		$data[ 'formScreen' ] = \Caldera_Forms_Admin::is_edit() ? esc_attr( sanitize_text_field( wp_unslash( $_GET[ \Caldera_Forms_Admin::EDIT_KEY ] ) ) ) : false;
 
 		return $data;
 	}

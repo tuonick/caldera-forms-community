@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /*
  * Ajax Submissions 
  */
@@ -13,11 +17,13 @@ add_action( 'wp_ajax_cf_process_ajax_submit', 'cf_form_process_ajax' );
 add_action( 'wp_ajax_nopriv_cf_process_ajax_submit', 'cf_form_process_ajax' );
 
 
-function cf_form_process_ajax(){
+function cf_form_process_ajax(){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	// hook into submision
 	//_cf_cr_pst
 	global $post;
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by Caldera_Forms::process_form_via_post() called right after.
 	if( !empty( $_POST['_cf_cr_pst'] ) ){
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by Caldera_Forms::process_form_via_post() called right after.
 		$post = get_post( (int) $_POST['_cf_cr_pst'] );
 	}
 
@@ -25,7 +31,7 @@ function cf_form_process_ajax(){
 }
 
 
-function cf_form_ajaxsetup($form){
+function cf_form_ajaxsetup($form){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	if( !isset( $form['custom_callback'] ) ){
 		$form['custom_callback'] = null;
 	}
@@ -71,11 +77,11 @@ function cf_form_ajaxsetup($form){
 				<?php esc_html_e( 'Callback Function', 'caldera-forms'); ?>
 			</legend>
 			<div class="caldera-config-field">
-				<input id="caldera-forms-custom_callback" type="text" value="<?php echo $form['custom_callback']; ?>" name="config[custom_callback]" class="field-config block-input" aria-describedby="caldera-forms-custom_callback-desc">
+				<input id="caldera-forms-custom_callback" type="text" value="<?php echo esc_attr( $form['custom_callback'] ); ?>" name="config[custom_callback]" class="field-config block-input" aria-describedby="caldera-forms-custom_callback-desc">
 				<p class="description" id="caldera-forms-custom_callback-desc">
 					<?php esc_html_e('Javascript function to call on submission. Passed an object containing form submission result.', 'caldera-forms' ); ?> <a href="#" onclick="jQuery('#json_callback_example').toggle();return false;"><?php esc_html_e( 'See Example', 'caldera-forms' ); ?></a>
 				</p>
-					<pre id="json_callback_example" style="display:none;"><?php echo htmlentities('
+					<pre id="json_callback_example" style="display:none;"><?php echo esc_html('
 {    
     "data": {
         "cf_id"		: "200", // Form Entry ID
@@ -117,12 +123,13 @@ function cf_form_ajaxsetup($form){
 
 
 
-function cf_ajax_redirect($type, $url, $form){
+function cf_ajax_redirect($type, $url, $form){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 
 	if(empty($form['form_ajax'])){
 		return;
 	}
 
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 	if( empty( $_POST['cfajax'] ) || empty( $_POST['action'] ) || $_POST['action'] != 'cf_process_ajax_submit' ){
 		return;
 	}
@@ -130,7 +137,7 @@ function cf_ajax_redirect($type, $url, $form){
 	$data = Caldera_Forms::get_submission_data($form);
 	
 	// setup notcies
-	$urlparts = parse_url($url);
+	$urlparts = wp_parse_url($url);
 	$query = array();
 
 	if(!empty($urlparts['query'])){
@@ -209,6 +216,7 @@ function cf_ajax_redirect($type, $url, $form){
 	$out['status'] = $type;
 
 	if( ! empty( $form[ 'scroll_top' ] ) ){
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
 		$out[ 'scroll' ] = Caldera_Forms_Render_Util::notice_element_id( $form, absint( $_POST[ '_cf_frm_ct' ]  ) );
 	}
 
@@ -218,7 +226,7 @@ function cf_ajax_redirect($type, $url, $form){
 
 }
 
-function cf_ajax_register_scripts($classes, $form){
+function cf_ajax_register_scripts($classes, $form){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	if(empty($form['form_ajax'])){
 		return $classes;
 	}
@@ -233,7 +241,7 @@ function cf_ajax_register_scripts($classes, $form){
 	return $classes;
 }
 
-function cf_ajax_setatts($atts, $form){
+function cf_ajax_setatts($atts, $form){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	global $current_form_count;
 
 	$post_disable = 0;
@@ -276,7 +284,7 @@ function cf_ajax_setatts($atts, $form){
  *
  * @return string
  */
-function cf_ajax_api_url( $form_id ) {
+function cf_ajax_api_url( $form_id ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	
 	return Caldera_Forms::get_submit_url( $form_id );
 
@@ -295,13 +303,13 @@ function cf_ajax_api_url( $form_id ) {
  *
  * @since 1.3.4
  */
-function cf_redirect( $location, $status = 302 ) {
+function cf_redirect( $location, $status = 302 ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	if ( !headers_sent() ) {
-		wp_redirect( $location, $status );
+		wp_redirect( $location, $status ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- Redirect target is a processor-configured URL that may legitimately be external; kept for backward compatibility.
 		die();
 	}else {
 		die( '<script type="text/javascript">'
-		     . 'document.location = "' . str_replace( '&amp;', '&', esc_js( $location ) ) . '";'
+		     . 'document.location = "' . str_replace( '&amp;', '&', esc_js( $location ) ) . '";' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Redirect URL is escaped with esc_js() and the entity decode only restores ampersands inside the JS string.
 		     . '</script>' );
 	}
 

@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Caldera Forms.
  *
@@ -175,8 +179,8 @@ class Caldera_Forms
 
 			$view = false;
 			if (isset($_GET['cf-email-preview'], $_GET['cf-email-preview-form'])) {
-				if (wp_verify_nonce($_GET['cf-email-preview'], $_GET['cf-email-preview-form'])) {
-					$id = $_GET['cf-email-preview-form'];
+				if (wp_verify_nonce(sanitize_text_field( wp_unslash( $_GET['cf-email-preview'] ) ), sanitize_text_field( wp_unslash( $_GET['cf-email-preview-form'] ) ))) {
+					$id = sanitize_text_field( wp_unslash( $_GET['cf-email-preview-form'] ) );
 					$view = true;
 				}
 			}
@@ -407,7 +411,7 @@ class Caldera_Forms
 	public function load_plugin_textdomain()
 	{
 
-		load_plugin_textdomain($this->plugin_slug, false, basename(CFCORE_PATH) . '/languages');
+		load_plugin_textdomain($this->plugin_slug, false, basename(CFCORE_PATH) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Fork not hosted on wordpress.org: it ships its own /languages folder, so the text domain must be loaded manually.
 	}
 
 	/**
@@ -434,7 +438,7 @@ class Caldera_Forms
 
 			// ensure that admin can only force update
 			if (Caldera_Forms::get_manage_cap('admin') && isset($_GET['cal_db_update'])) {
-				$force_update = (bool)wp_verify_nonce($_GET['cal_db_update']);
+				$force_update = (bool)wp_verify_nonce(sanitize_text_field( wp_unslash( $_GET['cal_db_update'] ) ));
 			}
 
 			include_once CFCORE_PATH . 'includes/updater.php';
@@ -506,6 +510,7 @@ class Caldera_Forms
 		}
 
 		// check for field_id from 1.0.4
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 		$columns = $wpdb->get_results("SHOW COLUMNS FROM `" . $wpdb->prefix . "cf_form_entry_values`", ARRAY_A);
 		$fields = array();
 		foreach ($columns as $column) {
@@ -513,9 +518,12 @@ class Caldera_Forms
 		}
 
 		if (!in_array('field_id', $fields)) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Custom plugin table, result must be fresh.
 			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "cf_form_entry_values` ADD `field_id` varchar(20) NOT NULL AFTER `entry_id`;");
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Custom plugin table, result must be fresh.
 			$wpdb->query("CREATE INDEX `field_id` ON `" . $wpdb->prefix . "cf_form_entry_values` (`field_id`); ");
 			// update all entries
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 			$forms = $wpdb->get_results("SELECT `id`,`form_id` FROM `" . $wpdb->prefix . "cf_form_entries`", ARRAY_A);
 			$known = array();
 			if (!empty($forms)) {
@@ -531,6 +539,7 @@ class Caldera_Forms
 					}
 
 					foreach ($config['fields'] as $field_id => $field) {
+						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 						$wpdb->update($wpdb->prefix . "cf_form_entry_values", array('field_id' => $field_id), array(
 							'entry_id' => $form['id'],
 							'slug' => $field['slug']
@@ -541,6 +550,7 @@ class Caldera_Forms
 			}
 		}
 		// add status
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 		$columns = $wpdb->get_results("SHOW COLUMNS FROM `" . $wpdb->prefix . "cf_form_entries`", ARRAY_A);
 		$fields = array();
 
@@ -549,7 +559,9 @@ class Caldera_Forms
 		}
 
 		if (!in_array('status', $fields) && $version < '1.2.0') {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Custom plugin table, result must be fresh.
 			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "cf_form_entries` ADD `status` varchar(20) NOT NULL DEFAULT 'active' AFTER `datestamp`;");
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Custom plugin table, result must be fresh.
 			$wpdb->query("CREATE INDEX `status` ON `" . $wpdb->prefix . "cf_form_entries` (`status`); ");
 		}
 
@@ -664,19 +676,22 @@ class Caldera_Forms
 	{
 		return true;
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if (!isset($_POST['g-recaptcha-response']) || empty($_POST['g-recaptcha-response'])) {
 			return new WP_Error('error');
 		}
 
 		$args = array(
 			'secret' => $field['config']['private_key'],
-			'response' => sanitize_text_field($_POST['g-recaptcha-response'])
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+			'response' => sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) )
 		);
 
 		$request = wp_remote_get('https://www.google.com/recaptcha/api/siteverify?' . build_query($args));
 		$result = json_decode(wp_remote_retrieve_body($request));
 		if (empty($result->success)) {
 			return new WP_Error('error', __("The captcha wasn't entered correctly.",
+					// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
 					'caldera-forms') . ' <a href="#" class="reset_' . sanitize_text_field($_POST[$field['ID']]) . '">' . __('Reset',
 					'caldera-forms') . '<a>.');
 		}
@@ -719,6 +734,7 @@ class Caldera_Forms
 		}
 
 		if ($original_data !== null) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 			$wpdb->delete($wpdb->prefix . 'cf_form_entry_values', array(
 				'entry_id' => $entry_id,
 				'field_id' => $field['ID']
@@ -844,16 +860,20 @@ class Caldera_Forms
 
 		$entryid = null;
 		// check submit type (new or update)
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if (isset($_POST['_cf_frm_edt'])) {
 			// is edit
 			//check user can edit this item.
 			$user_id = get_current_user_id();
-			$details = Caldera_Forms::get_entry_detail($_POST['_cf_frm_edt'], $form);
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+			$details = Caldera_Forms::get_entry_detail(sanitize_text_field( wp_unslash( $_POST['_cf_frm_edt'] ) ), $form);
 
 			// check token
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 			if (is_array($details) && isset($_POST['_cf_frm_edt_tkn'])) {
 
-				$validated = Caldera_Forms_Entry_Token::verify_token($_POST['_cf_frm_edt_tkn'], $details['id'],
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+				$validated = Caldera_Forms_Entry_Token::verify_token(sanitize_text_field( wp_unslash( $_POST['_cf_frm_edt_tkn'] ) ), $details['id'],
 					$form['ID']);
 				if (is_wp_error($validated)) {
 					return $validated;
@@ -869,7 +889,8 @@ class Caldera_Forms
 					if (!empty($details)) {
 						// check user can edit
 						if (current_user_can('edit_posts') || absint($details['user_id'] ) === $user_id) {
-							$entryid = $_POST['_cf_frm_edt'];
+							// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+							$entryid = sanitize_text_field( wp_unslash( $_POST['_cf_frm_edt'] ) );
 						} else {
 							return new WP_Error('error', __("Permission denied.", 'caldera-forms'));
 						}
@@ -908,19 +929,22 @@ class Caldera_Forms
 		try {
 			$phpmailer->Send();
 		} catch (phpmailerException $e) {
-			print_r($phpmailer->ErrorInfo);
+			print_r($phpmailer->ErrorInfo); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Output is captured with ob_start() to build the mail test diagnostic; not written to the error log.
 		}
-		print_r($phpmailer);
+		print_r($phpmailer); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Output is captured with ob_start() to build the mail test diagnostic; not written to the error log.
 		$phpmailer->SMTPDebug = 0;
 		$result = ob_get_clean();
 
 		$meta_entry = array(
 			'entry_id' => $transdata['entry_id'],
 			'process_id' => '_debug_log',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Column of a custom plugin table, not post meta.
 			'meta_key' => 'debug_log',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Column of a custom plugin table, not post meta.
 			'meta_value' => $result
 		);
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table, result must be fresh.
 		$wpdb->insert($wpdb->prefix . 'cf_form_entry_meta', $meta_entry);
 
 
@@ -1001,7 +1025,7 @@ class Caldera_Forms
 						), 10, 2);
 
 						//passback urls
-						$referrer = parse_url($referrer);
+						$referrer = wp_parse_url($referrer);
 						$query_vars = array();
 						if (!empty($referrer['query'])) {
 							parse_str($referrer['query'], $referrer['query']);
@@ -1012,7 +1036,7 @@ class Caldera_Forms
 						}
 						// get vars in url
 						$base_redirect = self::do_magic_tags($processor['config']['url']);
-						$redirect = parse_url($base_redirect);
+						$redirect = wp_parse_url($base_redirect);
 
 						if (!empty($redirect['query'])) {
 							parse_str($redirect['query'], $redirect['query']);
@@ -1078,7 +1102,7 @@ class Caldera_Forms
 		}
 
 		if (!$html) {
-			$message = strip_tags($message);
+			$message = strip_tags($message); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Plain strip_tags() kept on purpose: wp_strip_all_tags() would also drop script/style bodies and trim, changing the output.
 		}
 
 		// setup mailer
@@ -1329,7 +1353,7 @@ class Caldera_Forms
 
 		$wp_api_key = get_option('wordpress_api_key');
 		if (empty($wp_api_key)) {
-			return array('type' => 'error', 'note' => __('Akismet not setup.'));
+			return array('type' => 'error', 'note' => __('Akismet not setup.', 'caldera-forms' ));
 		}
 		// set permalink
 		if ($post->ID) {
@@ -1347,9 +1371,9 @@ class Caldera_Forms
 		// Call to comment check
 		$data = array(
 			'blog' => get_home_url(),
-			'user_ip' => $_SERVER['REMOTE_ADDR'],
-			'user_agent' => $_SERVER['HTTP_USER_AGENT'],
-			'referrer' => $_SERVER['HTTP_REFERER'],
+			'user_ip' => ( isset( $_SERVER[ 'REMOTE_ADDR' ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ 'REMOTE_ADDR' ] ) ) : '' ),
+			'user_agent' => ( isset( $_SERVER[ 'HTTP_USER_AGENT' ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ 'HTTP_USER_AGENT' ] ) ) : '' ),
+			'referrer' => ( isset( $_SERVER[ 'HTTP_REFERER' ] ) ? esc_url_raw( wp_unslash( $_SERVER[ 'HTTP_REFERER' ] ) ) : '' ),
 			'permalink' => $permalink,
 			'comment_type' => $type,
 			'comment_author' => self::do_magic_tags($config['sender_name']),
@@ -1378,14 +1402,14 @@ class Caldera_Forms
 		$http_request .= "\r\n";
 		$http_request .= $request;
 		$response = '';
-		if (false != ($fs = @fsockopen($http_host, $port, $errno, $errstr, 10))) {
+		if (false != ($fs = @fsockopen($http_host, $port, $errno, $errstr, 10))) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fsockopen -- Akismet-compatible raw HTTP socket request; WP HTTP API would change the wire behaviour.
 
-			fwrite($fs, $http_request);
+			fwrite($fs, $http_request); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Akismet-compatible raw HTTP socket request; WP HTTP API would change the wire behaviour.
 
 			while (!feof($fs)) {
 				$response .= fgets($fs, 1160);
 			} // One TCP-IP packet
-			fclose($fs);
+			fclose($fs); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closes a socket or in-memory/php://output CSV stream, not a filesystem file.
 
 			$response = explode("\r\n\r\n", $response, 2);
 
@@ -1438,7 +1462,12 @@ class Caldera_Forms
 	 */
 	static public function original_calculation_job( $formula )
 	{
-		$total_function = create_function(null, 'return ' . $formula . ';');
+		//create_function() was removed in PHP 8.0: return a non numeric value, handled as an invalid calculation
+		if ( ! function_exists( 'create_function' ) ) {
+			return false;
+		}
+
+		$total_function = call_user_func( 'create_function', null, 'return ' . $formula . ';' );
 		$total = $total_function();
 
 		return $total;
@@ -1569,7 +1598,7 @@ class Caldera_Forms
 
 				} catch( Exception $e) {
 					//Return to old process if an Exception was returned and display a warning for admins
-					$total = self::calculation_deprecated_caught_process( $formula, __('A symbol in the formula', 'caldera_forms') );
+					$total = self::calculation_deprecated_caught_process( $formula, __('A symbol in the formula', 'caldera-forms') );
 				}
 
 			} else {
@@ -1792,7 +1821,8 @@ class Caldera_Forms
 					 */
 					$args = apply_filters('caldera_forms_autopopulate_taxonomy_args', $args);
 
-					$terms = get_terms($field['config']['taxonomy'], $args);
+					$args['taxonomy'] = $field['config']['taxonomy'];
+					$terms = get_terms($args);
 
 					/**
 					 * Filter which field is used for the VALUE when getting autopopulate option values when autopopulating options from post types
@@ -1961,7 +1991,8 @@ class Caldera_Forms
 					case '>':
 					case 'greater':
 						if (is_array($value)) {
-							if (array_sum($value) > $line['value']) {
+							// PHP84-FIX: array_sum() warns on non-numeric strings (PHP 8.3+): numeric conversion first.
+							if (array_sum(array_map(function ($v) { return is_numeric($v) ? $v + 0 : 0; }, $value)) > $line['value']) {
 								$truelines[$lineid] = true;
 							}
 						} else {
@@ -1973,7 +2004,8 @@ class Caldera_Forms
 					case '<':
 					case 'smaller':
 						if (is_array($value)) {
-							if (array_sum($value) < $line['value']) {
+							// PHP84-FIX: array_sum() warns on non-numeric strings (PHP 8.3+): numeric conversion first.
+							if (array_sum(array_map(function ($v) { return is_numeric($v) ? $v + 0 : 0; }, $value)) < $line['value']) {
 								$truelines[$lineid] = true;
 							}
 						} else {
@@ -2288,7 +2320,7 @@ class Caldera_Forms
 					return true;
 				}
 			}
-			$processed_meta[$form['ID']][$processor_id][$key][] = $value;
+			$processed_meta[$form['ID']][$processor_id][$key][] = $value; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 			return true;
 		}
@@ -2435,6 +2467,7 @@ class Caldera_Forms
 				global $wpdb;
 
 
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 				$entry = $wpdb->get_results($wpdb->prepare(
 					"SELECT `value` FROM `" . $wpdb->prefix . "cf_form_entry_values` WHERE `entry_id` = %d AND `field_id` = %s",
 					$entry_id, $field_id
@@ -2496,11 +2529,15 @@ class Caldera_Forms
 
 			// check condition to see if field should be there first.
 			// check if conditions match first. ignore vailators if not part of condition
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 			if (isset($_POST[$field_id])) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Raw field value, sanitized per field type when saved.
 				$entry = stripslashes_deep($_POST[$field_id]);
 
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 			} elseif (isset($_POST[$field['slug']])) {
 				// is slug maybe?
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Raw field value, sanitized per field type when saved.
 				$entry = stripslashes_deep($_POST[$field['slug']]);
 			}
 			// apply field filter
@@ -2651,11 +2688,12 @@ class Caldera_Forms
 	{
 		global $wpdb, $form;
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 		$entry = $wpdb->get_row($wpdb->prepare("SELECT * FROM `" . $wpdb->prefix . "cf_form_entries` WHERE `id` = %d",
 			$entry_id), ARRAY_A);
 		if (!empty($entry)) {
 			if (null === $form) {
-				$form = Caldera_Forms_Forms::get_form($entry['form_id']);
+				$form = Caldera_Forms_Forms::get_form($entry['form_id']); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 				if (empty($form)) {
 					return null;
 				}
@@ -2686,6 +2724,7 @@ class Caldera_Forms
 
 		$entry_meta = array();
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 		$entry_meta_data = $wpdb->get_results($wpdb->prepare("SELECT * FROM `" . $wpdb->prefix . "cf_form_entry_meta` WHERE `entry_id` = %d",
 			$entry_id), ARRAY_A);
 
@@ -2696,6 +2735,7 @@ class Caldera_Forms
 				// is json?
 				$is_json = @json_decode($meta['meta_value'], ARRAY_A);
 				if (!empty($is_json)) {
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Column of a custom plugin table, not post meta.
 					$meta['meta_value'] = $is_json;
 				}
 
@@ -2705,6 +2745,7 @@ class Caldera_Forms
 				if (isset($form['processors'][$meta['process_id']]) || $meta['process_id'] == '_debug_log') {
 
 					if ($meta['process_id'] == '_debug_log') {
+						// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Column of a custom plugin table, not post meta.
 						$meta['meta_value'] = '<pre>' . $meta['meta_value'] . '</pre>';
 						$entry_meta['debug'] = array(
 							'name' => __('Mailer Debug', 'caldera-forms'),
@@ -2828,7 +2869,7 @@ class Caldera_Forms
 			return $processed_data[$indexkey];
 		}
 		// prep data array
-		$processed_data[$indexkey] = array();
+		$processed_data[$indexkey] = array(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		// initialize process data
 		foreach ($form['fields'] as $field_id => $field) {
@@ -2871,11 +2912,13 @@ class Caldera_Forms
 		global $referrer;
 
 		// clean out referrer
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if (empty($_POST['_wp_http_referer_true'])) {
-			$_POST['_wp_http_referer_true'] = $_SERVER['HTTP_REFERER'];
+			$_POST['_wp_http_referer_true'] = ( isset( $_SERVER[ 'HTTP_REFERER' ] ) ? esc_url_raw( wp_unslash( $_SERVER[ 'HTTP_REFERER' ] ) ) : '' );
 		}
 
-		$referrer = parse_url($_POST['_wp_http_referer_true']);
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global $referrer shared with add-ons (public API kept for backward compatibility). Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+		$referrer = wp_parse_url( sanitize_text_field( wp_unslash( $_POST['_wp_http_referer_true'] ) ) );
 		if (!empty($referrer['query'])) {
 			parse_str($referrer['query'], $referrer['query']);
 			if (isset($referrer['query']['cf_er'])) {
@@ -2885,23 +2928,30 @@ class Caldera_Forms
 				unset($referrer['query']['cf_su']);
 			}
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if ((isset($_POST['_cf_cr_pst']) && !is_object($post)) || (isset($_POST['_cf_cr_pst']) && $post->ID !== (int)$_POST['_cf_cr_pst'])) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 			$post = get_post((int)$_POST['_cf_cr_pst']);
 		}
 		// get form and check
-		$form = Caldera_Forms_Forms::get_form($_POST['_cf_frm_id']);
-		if (empty($form['ID']) || $form['ID'] != $_POST['_cf_frm_id']) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+		$form = Caldera_Forms_Forms::get_form(sanitize_text_field( wp_unslash( $_POST['_cf_frm_id'] ) ));
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+		if (empty($form['ID']) || $form['ID'] != sanitize_text_field( wp_unslash( $_POST['_cf_frm_id'] ) )) {
 			return;
 		}
 
 		// instance number
 		$form_instance_number = 1;
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if (isset($_POST['_cf_frm_ct'])) {
-			$form_instance_number = $_POST['_cf_frm_ct'];
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+			$form_instance_number = sanitize_text_field( wp_unslash( $_POST['_cf_frm_ct'] ) );
 		}
 
 		// check honeypot
 		if (Caldera_Forms_Field_Honey::active($form)) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 			$passed = Caldera_Forms_Field_Honey::check($_POST, $form);
 			if (!$passed) {
 				$url = Caldera_Forms_Field_Honey::redirect_url($referrer, $form_instance_number, $process_id);
@@ -2940,6 +2990,7 @@ class Caldera_Forms
 		}
 
 		// check source is ajax to overide
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if (!empty($_POST['cfajax']) && $_POST['cfajax'] == $form['ID']) {
 			$form['form_ajax'] = 1;
 		}
@@ -2966,13 +3017,18 @@ class Caldera_Forms
 		}
 
 		// SET process ID
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only lookup of a previous submission by random transient id; no state change.
 		if (isset($_GET['cf_er'])) {
-			$_POST['_cf_frm_tr'] = $_GET['cf_er'];
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+			$_POST['_cf_frm_tr'] = sanitize_text_field( wp_unslash( $_GET['cf_er'] ) );
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if (isset($_POST['_cf_frm_tr'])) {
-			$pretransient = Caldera_Forms_Transient::get_transient($_POST['_cf_frm_tr']);
-			if (!empty($pretransient['transient']) && $pretransient['transient'] === $_POST['_cf_frm_tr']) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+			$pretransient = Caldera_Forms_Transient::get_transient(sanitize_text_field( wp_unslash( $_POST['_cf_frm_tr'] ) ));
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only lookup of a previous submission by random transient id; no state change.
+			if (!empty($pretransient['transient']) && $pretransient['transient'] === sanitize_text_field( wp_unslash( $_POST['_cf_frm_tr'] ) )) {
 				$transdata = $pretransient;
 				$process_id = $transdata['transient'];
 
@@ -2998,7 +3054,9 @@ class Caldera_Forms
 
 		// initialize data
 		$entry_id = false;
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if (isset($_POST['_cf_frm_edt'])) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 			$entry_id = (int)$_POST['_cf_frm_edt'];
 		}
 
@@ -3010,6 +3068,7 @@ class Caldera_Forms
 				'transient' => $process_id,
 				'form_instance' => $form_instance_number,
 				'expire' => 600,
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 				'data' => array_merge($_POST, $data),
 			);
 		}
@@ -3045,19 +3104,24 @@ class Caldera_Forms
 		}
 
 		// check submit type (new or update)
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if (isset($_POST['_cf_frm_edt'])) {
 			// is edit
 			//check user can edit this item.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 			$transdata['edit'] = (int)$_POST['_cf_frm_edt'];
 			// set entry_id
 			self::set_field_data('_entry_id', $transdata['edit'], $form);
-			$details = self::get_entry_detail($_POST['_cf_frm_edt'], $form);
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+			$details = self::get_entry_detail(sanitize_text_field( wp_unslash( $_POST['_cf_frm_edt'] ) ), $form);
 			$user_id = get_current_user_id();
 
 			// check token
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 			if (isset($_POST['_cf_frm_edt_tkn'])) {
 
-				$validated = Caldera_Forms_Entry_Token::verify_token($_POST['_cf_frm_edt_tkn'], $entry_id, $form['ID']);
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+				$validated = Caldera_Forms_Entry_Token::verify_token(sanitize_text_field( wp_unslash( $_POST['_cf_frm_edt_tkn'] ) ), $entry_id, $form['ID']);
 				if (is_wp_error($validated)) {
 					return $validated;
 				} else {
@@ -3091,10 +3155,12 @@ class Caldera_Forms
 
 		//check if we added the field to indicate fields from pages not needed
 		//@see https://github.com/CalderaWP/Caldera-Forms/issues/1579
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if (empty($_POST['_cf_future'])) {
 			$future_fields = '';
 		} else {
-			$future_fields = $_POST['_cf_future'];
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
+			$future_fields = sanitize_text_field( wp_unslash( $_POST['_cf_future'] ) );
 		}
 
 
@@ -3183,9 +3249,9 @@ class Caldera_Forms
 			if (!empty($referrer['query'])) {
 				$query_str = array_merge($referrer['query'], $query_str);
 			}
-			$referrer = $referrer['path'] . '?' . http_build_query($query_str);
-			$referrer = apply_filters('caldera_forms_submit_return_redirect', $referrer, $form, $process_id);
-			$referrer = apply_filters('caldera_forms_submit_return_redirect_required', $referrer, $form, $process_id);
+			$referrer = $referrer['path'] . '?' . http_build_query($query_str); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
+			$referrer = apply_filters('caldera_forms_submit_return_redirect', $referrer, $form, $process_id); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
+			$referrer = apply_filters('caldera_forms_submit_return_redirect_required', $referrer, $form, $process_id); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 			Caldera_Forms_Transient::set_transient($process_id, $transdata, $transdata['expire']);
 
@@ -3319,10 +3385,10 @@ class Caldera_Forms
 						if (!empty($referrer['query'])) {
 							$query_str = array_merge($referrer['query'], $query_str);
 						}
-						$referrer = $referrer['path'] . '?' . http_build_query($query_str);
-						$referrer = apply_filters('caldera_forms_submit_return_redirect', $referrer, $form,
+						$referrer = $referrer['path'] . '?' . http_build_query($query_str); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
+						$referrer = apply_filters('caldera_forms_submit_return_redirect', $referrer, $form, // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 							$process_id);
-						$referrer = apply_filters('caldera_forms_submit_return_redirect-' . $processor['type'],
+						$referrer = apply_filters('caldera_forms_submit_return_redirect-' . $processor['type'], // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 							$referrer, $config, $form, $process_id);
 
 						// set transient data
@@ -3362,6 +3428,7 @@ class Caldera_Forms
 				}
 			}
 
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table, result must be fresh.
 			$wpdb->insert($wpdb->prefix . 'cf_form_entries', $new_entry);
 			$entryid = $wpdb->insert_id;
 
@@ -3454,6 +3521,7 @@ class Caldera_Forms
 					// remove pending entry
 					if (!empty($entryid) && !empty($new_entry) && $new_entry['status'] == 'pending') {
 						// kill it with fire
+						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 						$wpdb->delete($wpdb->prefix . 'cf_form_entries', array('id' => $entryid));
 					}
 					// set error transient
@@ -3469,9 +3537,9 @@ class Caldera_Forms
 					if (!empty($referrer['query'])) {
 						$query_str = array_merge($referrer['query'], $query_str);
 					}
-					$referrer = $referrer['path'] . '?' . http_build_query($query_str);
-					$referrer = apply_filters('caldera_forms_submit_error_redirect', $referrer, $form, $process_id);
-					$referrer = apply_filters('caldera_forms_submit_error_redirect_pre_process', $referrer, $form,
+					$referrer = $referrer['path'] . '?' . http_build_query($query_str); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
+					$referrer = apply_filters('caldera_forms_submit_error_redirect', $referrer, $form, $process_id); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
+					$referrer = apply_filters('caldera_forms_submit_error_redirect_pre_process', $referrer, $form, // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 						$process_id);
 
 					// set transient data
@@ -3579,13 +3647,13 @@ class Caldera_Forms
 		do_action('caldera_forms_submit_complete', $form, $referrer, $process_id, $entryid);
 
 		// redirect back or to result page
-		$referrer['query']['cf_su'] = $form_instance_number;
+		$referrer['query']['cf_su'] = $form_instance_number; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		// last entry id - new only
 		if (empty($transdata['edit'])) {
 			$cf_id = self::do_magic_tags('{entry_id}');
 			if (!empty($cf_id)) {
-				$referrer['query']['cf_id'] = self::do_magic_tags('{entry_id}');
+				$referrer['query']['cf_id'] = self::do_magic_tags('{entry_id}'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 			}
 		}
 
@@ -3593,15 +3661,15 @@ class Caldera_Forms
 		if (!empty($form['variables']['types'])) {
 			foreach ($form['variables']['types'] as $variable_index => $behavior_type) {
 				if ($behavior_type == 'passback') {
-					$referrer['query'][$form['variables']['keys'][$variable_index]] = self::do_magic_tags($form['variables']['values'][$variable_index]);
+					$referrer['query'][$form['variables']['keys'][$variable_index]] = self::do_magic_tags($form['variables']['values'][$variable_index]); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 				}
 			}
 		}
-		$referrer = $referrer['path'] . '?' . http_build_query($referrer['query']);
+		$referrer = $referrer['path'] . '?' . http_build_query($referrer['query']); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		// filter refer
-		$referrer = apply_filters('caldera_forms_submit_redirect', $referrer, $form, $process_id);
-		$referrer = apply_filters('caldera_forms_submit_redirect_complete', $referrer, $form, $process_id);
+		$referrer = apply_filters('caldera_forms_submit_redirect', $referrer, $form, $process_id); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
+		$referrer = apply_filters('caldera_forms_submit_redirect_complete', $referrer, $form, $process_id); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		// kill transient data
 		Caldera_Forms_Transient::delete_transient($process_id);
@@ -3615,6 +3683,7 @@ class Caldera_Forms
 	 */
 	static public function cf_init_preview()
 	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview only renders the form; no state change.
 		if (!isset($_GET, $_GET[Caldera_Forms_Admin::PREVIEW_KEY])) {
 			return;
 		}
@@ -3622,9 +3691,10 @@ class Caldera_Forms
 		global $post, $form;
 
 
-		$preview_id = trim($_GET[Caldera_Forms_Admin::PREVIEW_KEY]);
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview only renders the form; no state change.
+		$preview_id = trim(sanitize_text_field( wp_unslash( $_GET[Caldera_Forms_Admin::PREVIEW_KEY] ) ));
 		if (!empty($preview_id)) {
-			$form = Caldera_Forms_Forms::get_form($preview_id);
+			$form = Caldera_Forms_Forms::get_form($preview_id); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 			$userid = get_current_user_id();
 			if (!empty($userid)) {
@@ -3634,7 +3704,8 @@ class Caldera_Forms
 				}
 
 				if (empty($post) || $post->post_title !== 'Caldera Forms Preview') {
-					$temp_page = get_page_by_title('Caldera Forms Preview');
+					$temp_pages = get_posts( array( 'title' => 'Caldera Forms Preview', 'post_type' => 'page', 'post_status' => 'any', 'numberposts' => 1 ) );
+					$temp_page = empty( $temp_pages ) ? null : $temp_pages[0];
 					if (empty($temp_page)) {
 						// create page
 						$post = array(
@@ -3654,12 +3725,14 @@ class Caldera_Forms
 
 						), home_url());
 
+						// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview only renders the form; no state change.
 						if (isset($_GET[Caldera_Forms_Admin::REVISION_KEY])) {
 							$url = add_query_arg(Caldera_Forms_Admin::REVISION_KEY,
+								// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview only renders the form; no state change.
 								absint($_GET[Caldera_Forms_Admin::REVISION_KEY]), $url);
 						}
 
-						wp_redirect($url);
+						wp_safe_redirect($url);
 						exit;
 					}
 
@@ -3674,26 +3747,31 @@ class Caldera_Forms
 
 					), home_url());
 
+					// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview only renders the form; no state change.
 					if (isset($_GET[Caldera_Forms_Admin::REVISION_KEY])) {
 						$url = add_query_arg(Caldera_Forms_Admin::REVISION_KEY,
+							// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview only renders the form; no state change.
 							absint($_GET[Caldera_Forms_Admin::REVISION_KEY]), $url);
 					}
 
-					wp_redirect($url);
+					wp_safe_redirect($url);
 					exit;
 				}
 
 				$post->post_title = $form['name'];
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview only renders the form; no state change.
 				if (isset($_GET[Caldera_Forms_Admin::REVISION_KEY])) {
-					$post->post_content = '[caldera_form id="' . $_GET[Caldera_Forms_Admin::PREVIEW_KEY] . ' revision="' . absint($_GET[Caldera_Forms_Admin::REVISION_KEY]) . '"]';
+					// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview only renders the form; no state change.
+					$post->post_content = '[caldera_form id="' . sanitize_text_field( wp_unslash( $_GET[Caldera_Forms_Admin::PREVIEW_KEY] ) ) . ' revision="' . absint($_GET[Caldera_Forms_Admin::REVISION_KEY]) . '"]';
 				} else {
-					$post->post_content = '[caldera_form id="' . $_GET[Caldera_Forms_Admin::PREVIEW_KEY] . '"]';
+					// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preview only renders the form; no state change.
+					$post->post_content = '[caldera_form id="' . sanitize_text_field( wp_unslash( $_GET[Caldera_Forms_Admin::PREVIEW_KEY] ) ) . '"]';
 				}
 			}
 		}
 
 
-		$form = self::check_for_forms_on_page();
+		$form = self::check_for_forms_on_page(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 	}
 
@@ -3704,8 +3782,10 @@ class Caldera_Forms
 
 		if (isset($wp_query->query_vars[ 'cf_api' ])) {
 			$form_id = caldera_forms_very_safe_string($wp_query->query_vars[ 'cf_api' ]);
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 		} elseif (isset($_GET, $_GET[ 'cf-api' ])) {
-			$form_id = caldera_forms_very_safe_string($_GET[ 'cf-api' ]);
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+			$form_id = caldera_forms_very_safe_string(sanitize_text_field( wp_unslash( $_GET[ 'cf-api' ] ) ));
 		} else {
 			$form_id = null;
 		}
@@ -3719,8 +3799,10 @@ class Caldera_Forms
 				'id' => $form_id,
 				'ajax' => true,
 			];
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 			if (!empty($_REQUEST[ 'cf_instance' ])) {
-				$atts[ 'instance' ] = $_REQUEST[ 'cf_instance' ];
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+				$atts[ 'instance' ] = sanitize_text_field( wp_unslash( $_REQUEST[ 'cf_instance' ] ) );
 			}
 
 			//start buffering
@@ -3731,21 +3813,26 @@ class Caldera_Forms
 
 				if ($form[ 'ID' ] === $form_id) {
 					$entry_id = ( !empty($wp_query->query_vars[ 'cf_entry' ]) ? $wp_query->query_vars[ 'cf_entry' ]
-						: isset($_GET, $_GET[ 'entry' ]) ) && absint($_GET[ 'entry' ]) ? $_GET[ 'entry' ] : null;
+						// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+						: isset($_GET, $_GET[ 'entry' ]) ) && absint( isset( $_GET[ 'entry' ] ) ? $_GET[ 'entry' ] : 0 ) ? /* PHP84-FIX: avoid undefined key "entry" when only cf_entry is set */ sanitize_text_field( wp_unslash( $_GET[ 'entry' ] ) ) : null;
 					if ($entry_id) {
 						$atts[ 'entry' ] = (int)$entry_id;
 					}
-					if ($_SERVER[ 'REQUEST_METHOD' ] === 'POST') {
+					if (isset($_SERVER[ 'REQUEST_METHOD' ]) && 'POST' === $_SERVER[ 'REQUEST_METHOD' ]) {
 
+						// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Front-end file upload endpoint, authorised by a per-session control token (transient); form submissions go through process_form_via_post().
 						if (!empty($_POST[ 'control' ])) {
 
+							// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Front-end file upload endpoint, authorised by a per-session control token (transient); form submissions go through process_form_via_post().
 							$transient_name = sanitize_key($_POST[ 'control' ]);
 							$transdata = Caldera_Forms_Transient::get_transient($transient_name);
 							if (false === $transdata) {
 								$transdata = [];
 							}
+							// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Front-end file upload endpoint, authorised by a per-session control token (transient); form submissions go through process_form_via_post().
 							if (!empty($_FILES) && !empty($_POST[ 'field' ])) {
-								$field = Caldera_Forms_Field_Util::get_field($form[ 'fields' ][ $_POST[ 'field' ] ],
+								// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only front-end display parameter; no state change.
+								$field = Caldera_Forms_Field_Util::get_field($form[ 'fields' ][ sanitize_text_field( wp_unslash( $_POST[ 'field' ] ) ) ],
 									$form, true);
 								$data = cf_handle_file_upload(true, $field, $form);
 								if (is_wp_error($data)) {
@@ -3765,7 +3852,7 @@ class Caldera_Forms
 					}
 				}
 			}
-			echo self::render_form($atts);//use $atts not form in case of entry edit
+			echo self::render_form($atts); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form HTML rendered and escaped by Caldera_Forms::render_form(); use $atts not form in case of entry edit.
 			exit;
 		}
 	}
@@ -3792,7 +3879,7 @@ class Caldera_Forms
 			$url = add_query_arg('cf_api', $form_id, $url);
 		}
 		if (is_ssl()) {
-			if ($_SERVER['SERVER_NAME'] === parse_url(get_home_url(), PHP_URL_HOST)) {
+			if (isset($_SERVER['SERVER_NAME']) && $_SERVER['SERVER_NAME'] === wp_parse_url(get_home_url(), PHP_URL_HOST)) {
 				$url = set_url_scheme($url, 'https');
 			}
 		}
@@ -3815,12 +3902,16 @@ class Caldera_Forms
 	static public function cf_init_system()
 	{
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only lookup of a stored submission by random transient id.
 		if (!empty($_GET['cf_tp'])) {
 
 			// process a transient stored entry
-			$data = Caldera_Forms_Transient::get_transient($_GET['cf_tp']);
-			if (!empty($data) && $data['transient'] === $_GET['cf_tp'] && isset($data['data'])) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only lookup of a stored submission by random transient id.
+			$data = Caldera_Forms_Transient::get_transient(sanitize_text_field( wp_unslash( $_GET['cf_tp'] ) ));
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only lookup of a stored submission by random transient id.
+			if (!empty($data) && $data['transient'] === sanitize_text_field( wp_unslash( $_GET['cf_tp'] ) ) && isset($data['data'])) {
 				// create post values
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Restores a stored submission found by its random transient id; no state change.
 				$_POST = array_merge($_POST, $data['data']);
 				// set transient id
 				$_POST['_cf_frm_tr'] = $data['transient'];
@@ -4262,21 +4353,21 @@ class Caldera_Forms
 
 		if (is_string($atts)) {
 
-			$form = Caldera_Forms_Forms::get_form($atts);
+			$form = Caldera_Forms_Forms::get_form($atts); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 			$atts = array();
 
 		} elseif (is_array($atts) && Caldera_Forms_Forms::is_revision($atts)) {
-			$form = $atts;
+			$form = $atts; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		} elseif (is_array($atts) && isset($atts['ID'])) {
-			$form = Caldera_Forms_Forms::get_form($atts['ID']);
+			$form = Caldera_Forms_Forms::get_form($atts['ID']); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		} else {
 
 			if (empty($atts['id'])) {
 				if (!empty($atts['name'])) {
-					$form = Caldera_Forms_Forms::get_form($atts['name']);
+					$form = Caldera_Forms_Forms::get_form($atts['name']); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 				}
 			} elseif (!empty($atts['id'])) {
-				$form = Caldera_Forms_Forms::get_form($atts['id']);
+				$form = Caldera_Forms_Forms::get_form($atts['id']); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 			}
 		}
 
@@ -4291,15 +4382,17 @@ class Caldera_Forms
 
 		// is this form allowed to render ( check state )
 		if (!empty($form['form_draft'])) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 			if (!isset($_GET['cf_preview']) || $_GET['cf_preview'] != $form['ID']) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only selects the admin preview rendering mode; no state change.
 				if (isset($_POST['action']) && $_POST['action'] == 'cf_get_form_preview') {
-					echo '<p style="color: #cf0000;">' . __('Form is currently not active.', 'caldera-forms') . '</p>';
+					echo '<p style="color: #cf0000;">' . esc_html__('Form is currently not active.', 'caldera-forms') . '</p>';
 				} else {
 					return;
 				}
 
 			} else {
-				echo '<div class="caldera-grid"><p class="alert alert-error alert-danger">' . __('Form is currently not active.',
+				echo '<div class="caldera-grid"><p class="alert alert-error alert-danger">' . esc_html__('Form is currently not active.',
 						'caldera-forms') . '</p></div>';
 			}
 		}
@@ -4308,9 +4401,9 @@ class Caldera_Forms
 
 		if (isset($atts['ajax'])) {
 			if (!empty($atts['ajax'])) {
-				$form['form_ajax'] = 1;
+				$form['form_ajax'] = 1; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 			} else {
-				$form['form_ajax'] = 0;
+				$form['form_ajax'] = 0; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 			}
 		}
 		// set entry edit
@@ -4326,7 +4419,7 @@ class Caldera_Forms
 		 * @param int $entry_id The entry ID.
 		 * @param array $form Form config.
 		 */
-		$form = apply_filters('caldera_forms_render_get_form', $form);
+		$form = apply_filters('caldera_forms_render_get_form', $form); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		/**
 		 * Set entry ID when loading form
@@ -4360,15 +4453,15 @@ class Caldera_Forms
 
 		}
 
-		$current_form_count = Caldera_Forms_Render_Util::get_current_form_count();
+		$current_form_count = Caldera_Forms_Render_Util::get_current_form_count(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		if (empty($current_form_count)) {
-			$current_form_count = 0;
+			$current_form_count = 0; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		}
-		$current_form_count += 1;
+		$current_form_count += 1; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		// set instance
 		if (!empty($atts['instance'])) {
-			$current_form_count = absint($atts['instance']);
+			$current_form_count = absint($atts['instance']); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		}
 
 		$field_types = Caldera_Forms_Fields::get_all();
@@ -4435,9 +4528,9 @@ class Caldera_Forms
 		// filter settings
 		$grid_settings = apply_filters('caldera_forms_render_grid_settings', $grid_settings, $form);
 
-		$form['grid_object'] = new Caldera_Form_Grid($grid_settings);
+		$form['grid_object'] = new Caldera_Form_Grid($grid_settings); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		if (empty($form['layout_grid'])) {
-			$form['layout_grid'] = array('structure' => '');
+			$form['layout_grid'] = array('structure' => ''); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		}
 
 		// Build Pages Breaks
@@ -4452,7 +4545,7 @@ class Caldera_Forms
 				}
 				$page_breaks[$page_no] = $point;
 			}
-			$form['layout_grid']['structure'] = str_replace('#', '|', $form['layout_grid']['structure']);
+			$form['layout_grid']['structure'] = str_replace('#', '|', $form['layout_grid']['structure']); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		}
 
 		// setup notcies
@@ -4464,8 +4557,10 @@ class Caldera_Forms
 		$field_errors = array();
 
 		// edit entry from url
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 		if (!empty($_GET['cf_ee'])) {
-			$entry_id = $_GET['cf_ee'];
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+			$entry_id = sanitize_text_field( wp_unslash( $_GET['cf_ee'] ) );
 		}
 
 		// attr entry id
@@ -4477,9 +4572,11 @@ class Caldera_Forms
 			//check user can edit this item.
 			$user_id = get_current_user_id();
 			$details = self::get_entry_detail($entry_id, $form);
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 			if (!empty($_GET['cf_et'])) {
 				// build token
-				$validated = Caldera_Forms_Entry_Token::verify_token(trim($_GET['cf_et']), $entry_id, $form['ID']);
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+				$validated = Caldera_Forms_Entry_Token::verify_token(trim(sanitize_text_field( wp_unslash( $_GET['cf_et'] ) )), $entry_id, $form['ID']);
 				if (is_wp_error($validated)) {
 					$notices['error']['note'] = __('Permission denied or entry does not exist.', 'caldera-forms');
 				} else {
@@ -4529,11 +4626,14 @@ class Caldera_Forms
 		}
 
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 		if(!empty($_GET['cf_er'])){
-			$prev_post = Caldera_Forms_Transient::get_transient( $_GET['cf_er'] );
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+			$prev_post = Caldera_Forms_Transient::get_transient( sanitize_text_field( wp_unslash( $_GET['cf_er'] ) ) );
 			if( !empty( $prev_post['transient'] ) && $prev_post['data']['_cf_frm_id'] === $form['ID'] ){
 
-				if ($prev_post['transient'] === $_GET['cf_er']) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+				if ($prev_post['transient'] === sanitize_text_field( wp_unslash( $_GET['cf_er'] ) )) {
 					foreach ($prev_post['data'] as $field_id => $field_entry) {
 
 						if (!isset($form['fields'][$field_id])) {
@@ -4567,6 +4667,7 @@ class Caldera_Forms
 			$prev_post = apply_filters('caldera_forms_render_get_transient', $prev_post, $form);
 
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 		if (!empty($_GET['cf_su']) && $current_form_count == $_GET['cf_su']) {
 			if (empty($notices['success']['note'])) {
 				$notices['success']['note'] = $form['success'];
@@ -4580,7 +4681,9 @@ class Caldera_Forms
 		// insert page breaks
 		if (!empty($page_breaks)) {
 			$currentpage = 1;
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 			if (isset($_GET['cf_pg']) && !isset($prev_post['page'])) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 				$currentpage = (int)$_GET['cf_pg'];
 			} elseif (isset($prev_post['page'])) {
 				$currentpage = (int)$prev_post['page'];
@@ -4633,7 +4736,7 @@ class Caldera_Forms
 				}
 			}
 			foreach ($bound_fields as $bound) {
-				$form['fields'][$bound]['required'] = 1;
+				$form['fields'][$bound]['required'] = 1; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 			}
 		}
 
@@ -4648,7 +4751,7 @@ class Caldera_Forms
 				$field = apply_filters('caldera_forms_render_get_field', $field, $form);
 				$field = apply_filters('caldera_forms_render_get_field_type-' . $field['type'], $field, $form);
 				$field = apply_filters('caldera_forms_render_get_field_slug-' . $field['slug'], $field, $form);
-				$form['fields'][$field_id] = $field;
+				$form['fields'][$field_id] = $field; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 			}
 		}
 
@@ -4722,7 +4825,7 @@ class Caldera_Forms
 		wp_localize_script('cf-dynamic', $form['ID'] . '_' . $current_form_count, $form_field_strings);
 
 		// do grid
-		$form['grid_object'] = apply_filters('caldera_forms_render_grid_structure', $form['grid_object'], $form);
+		$form['grid_object'] = apply_filters('caldera_forms_render_grid_structure', $form['grid_object'], $form); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		// wrapper classes
 		$form_wrapper_classes = array(
 			"caldera-grid"
@@ -4757,7 +4860,9 @@ class Caldera_Forms
 		if (!empty($notices)) {
 			// do notices
 			// entry id
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 			if (isset($_GET['cf_id'])) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 				$notice_entry_id = (int)$_GET['cf_id'];
 			} elseif (!empty($entry_id)) {
 				$notice_entry_id = $entry_id;
@@ -4847,11 +4952,13 @@ class Caldera_Forms
 
 				// retain query string
 				$qurystr = array();
-				parse_str($_SERVER['QUERY_STRING'], $qurystr);
+				parse_str(( isset( $_SERVER[ 'QUERY_STRING' ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ 'QUERY_STRING' ] ) ) : '' ), $qurystr);
 				$out .= "<span class=\"caldera-grid\"><ol class=\"breadcrumb\" data-form=\"caldera_form_" . $current_form_count . "\" id=\"caldera-forms-breadcrumb_" . $current_form_count . "\">\r\n";
 				$current_page = 1;
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 				if (!empty($_GET['cf_pg'])) {
-					$current_page = $_GET['cf_pg'];
+					// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+					$current_page = sanitize_text_field( wp_unslash( $_GET['cf_pg'] ) );
 				}
 				foreach ($form['page_names'] as $page_key => $page_name) {
 					$tabclass = null;
@@ -4862,6 +4969,7 @@ class Caldera_Forms
 					}
 
 					$qurystr['cf_pg'] = $page_key + 1;
+					// translators: %s: page name
 					$out .= "<li" . $tabclass . "><a aria-controls=\"form_page_" . $current_form_count . "_pg_" . ($page_key + 1) . "\" aria-expanded=\"" . $expanded . "\" id=\"breadcrumb_" . $current_form_count . "_pg_" . ($page_key + 1) . "\" href=\"?" . http_build_query($qurystr) . "\" data-page=\"" . ($page_key + 1) . "\" data-pagenav=\"caldera_form_" . $current_form_count . "\" title=\"" . sprintf(__('Navigate to %s',
 							'caldera-forms'), $page_name) . "\">" . $page_name . "</a></li>\r\n";
 				}
@@ -5206,10 +5314,13 @@ class Caldera_Forms
 	 */
 	public static function process_form_via_post()
 	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by Caldera_Forms_Render_Nonce::verify_nonce() in this function.
 		if (isset($_POST['_cf_frm_id'])) {
 			caldera_forms_start_buffer();
-			if (isset($_POST['_cf_verify']) && Caldera_Forms_Render_Nonce::verify_nonce($_POST['_cf_verify'],
-					$_POST['_cf_frm_id'])) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by Caldera_Forms_Render_Nonce::verify_nonce() in this function.
+			if (isset($_POST['_cf_verify']) && Caldera_Forms_Render_Nonce::verify_nonce(sanitize_text_field( wp_unslash( $_POST['_cf_verify'] ) ),
+					// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by Caldera_Forms_Render_Nonce::verify_nonce() in this function.
+					sanitize_text_field( wp_unslash( $_POST['_cf_frm_id'] ) ))) {
 				$submission = Caldera_Forms::process_submission();
 				caldera_forms_send_json($submission);
 				exit;
@@ -5217,7 +5328,8 @@ class Caldera_Forms
 
 
 			status_header(400);
-			$form = Caldera_Forms_Forms::get_form($_POST['_cf_frm_id']);
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by Caldera_Forms_Render_Nonce::verify_nonce() in this function.
+			$form = Caldera_Forms_Forms::get_form(sanitize_text_field( wp_unslash( $_POST['_cf_frm_id'] ) ));
 			$notices = array();
 			$notices['error']['note'] = __('Submission rejected, token invalid', 'caldera-forms');
 

@@ -155,7 +155,7 @@ class Caldera_Forms_Processor_Load {
 		$pattern = '%1 requires %2s version %3s or later. Current version is %4s.';
 		if ( false != $processor[ 'cf_ver' ] ) {
 			if ( ! version_compare( CFCORE_VER, $processor[ 'cf_ver' ], '>=' ) ) {
-				$this->add_notice(  __( sprintf( $pattern, $processor[ 'name'], 'Caldera Forms', $processor[ 'cf_ver' ], CFCORE_VER  ) ) );
+				$this->add_notice(  __( sprintf( $pattern, $processor[ 'name'], 'Caldera Forms', $processor[ 'cf_ver' ], CFCORE_VER  ), 'caldera-forms' ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Message pattern is built at runtime from the processor dependency data; kept as is.
 				$fail = true;
 			}
 
@@ -163,7 +163,7 @@ class Caldera_Forms_Processor_Load {
 
 		if ( false != $processor[ 'php_ver' ] ) {
 			if ( ! version_compare( PHP_VERSION, $processor[ 'php_ver' ], '>=' ) ) {
-				$this->add_notice(  __( sprintf( $pattern, $processor[ 'name'], 'PHP', $processor[ 'php_ver' ], CFCORE_VER  ) ) );
+				$this->add_notice(  __( sprintf( $pattern, $processor[ 'name'], 'PHP', $processor[ 'php_ver' ], CFCORE_VER  ), 'caldera-forms' ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Message pattern is built at runtime from the processor dependency data; kept as is.
 				$fail = true;
 			}
 
@@ -172,7 +172,7 @@ class Caldera_Forms_Processor_Load {
 		if ( false != $processor[ 'wp_ver' ] ) {
 			global $wp_version;
 			if ( ! version_compare( $wp_version, $processor[ 'wp_ver' ], '>=' ) ) {
-				$this->add_notice( __( sprintf( $pattern, $processor[ 'name' ], 'WordPress ', $processor[ 'wp_ver' ], CFCORE_VER  ) ) );
+				$this->add_notice( __( sprintf( $pattern, $processor[ 'name' ], 'WordPress ', $processor[ 'wp_ver' ], CFCORE_VER  ), 'caldera-forms' ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Message pattern is built at runtime from the processor dependency data; kept as is.
 				$fail = true;
 
 			}
@@ -180,7 +180,7 @@ class Caldera_Forms_Processor_Load {
 		}
 
 		if ( isset( $processor[ 'icon' ] ) ) {
-			$works = (@fopen($processor[ 'icon' ],"r")==true);
+			$works = (@fopen($processor[ 'icon' ],"r")==true); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Probes whether the processor icon (path or URL) can be opened; WP_Filesystem cannot open remote streams.
 			if ( ! $works ) {
 				unset( $processor[ 'icon' ] );
 			}

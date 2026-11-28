@@ -42,7 +42,8 @@ class Caldera_Forms_Field_Util {
 			return false;
 		}
 
-		return $field[ 'type' ];
+		// PHP84-FIX: $field can be false (field not found) => null, as before, without the warning.
+		return isset( $field[ 'type' ] ) ? $field[ 'type' ] : null;
 
 	}
 
@@ -508,11 +509,7 @@ class Caldera_Forms_Field_Util {
 		}
 
 		if ( $money ) {
-			if ( function_exists( 'money_format' ) ) {
-				$value = money_format( '%i', $value );
-			} else {
-				$value = sprintf( '%01.2f', $value );
-			}
+			$value = sprintf( '%01.2f', $value );
 
 		}
 

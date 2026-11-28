@@ -1,3 +1,7 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
+<?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from ui/edit.php (itself included inside Caldera_Forms_Admin::render_admin()).
+?>
 <div class="caldera-config-group">
 	<label>
         <?php esc_html_e('Email Field', 'caldera-forms'); ?>
@@ -27,7 +31,7 @@ $avatar_defaults = array(
 
 		<select class="field-config block-input" name="{{_name}}[generator]" id="{{_id}}_fallback">
 		<?php foreach($avatar_defaults as $av_type=>$av_name){
-			echo "<option value=\"".$av_type."\" {{#is generator value=\"".$av_type."\"}}selected=\"selected\"{{/is}}>".$av_name."</option>\r\n";
+			echo "<option value=\"".esc_attr( $av_type )."\" {{#is generator value=\"".esc_attr( $av_type )."\"}}selected=\"selected\"{{/is}}>".esc_html( $av_name )."</option>\r\n";
 		}
 		?>
 		</select> 
@@ -46,7 +50,7 @@ $avatar_defaults = array(
 
 <div class="caldera-config-group">
 	<label for="{{_id}}_border_color">
-		<?php esc_html_e('Border Color'); ?>
+		<?php esc_html_e('Border Color', 'caldera-forms' ); ?>
 	</label>
 	<div class="caldera-config-field">
 		<input type="text" class="color-field field-config" id="{{_id}}_border_color" name="{{_name}}[border_color]" value="{{#if config/border_color}}{{config/border_color}}{{else}}#efefef{{/if}}">

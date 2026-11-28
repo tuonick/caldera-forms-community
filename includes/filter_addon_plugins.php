@@ -1,23 +1,28 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 // Simple Filter for plugins page to help filter caldera forms addons into its own lost.
 
 	add_filter( 'views_plugins', 'cf_filter_addons_filter_addons' );
 	add_filter( 'show_advanced_plugins', 'cf_filter_addons_do_filter_addons' );
 	add_action( 'check_admin_referer', 'cf_filter_addons_prepare_filter_addons_referer', 10, 2 );
 
-	function cf_filter_addons_prepare_filter_addons_referer($a, $b){
+	function cf_filter_addons_prepare_filter_addons_referer($a, $b){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 		global $status;
 		if( !function_exists('get_current_screen')){
 			return;
 		}
 		$screen = get_current_screen();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Plugins list status filter; no state change.
 		if( is_object($screen) && $screen->base === 'plugins' && !empty($_REQUEST['plugin_status']) && $_REQUEST['plugin_status'] === 'caldera_forms'){
 			$status = 'caldera_forms';
 		}
 
 	}
-	function cf_filter_addons_do_filter_addons($a){
+	function cf_filter_addons_do_filter_addons($a){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 		global $plugins, $status;
 
 		foreach($plugins['all'] as $plugin_slug=>$plugin_data){
@@ -39,7 +44,7 @@
 	}
 
 
-	function cf_filter_addons_filter_addons($views){
+	function cf_filter_addons_filter_addons($views){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 		global $status, $plugins;
 
 		if( !empty( $plugins['caldera_forms'] ) ){

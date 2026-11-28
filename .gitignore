@@ -1,0 +1,17 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Backups, logs, local config
+*.bak
+*.orig
+*.log
+.env
+.env.*
+
+# JS tooling (build output in assets/build, clients/, dist/ is committed)
+node_modules/

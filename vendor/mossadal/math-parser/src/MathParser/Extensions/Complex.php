@@ -678,12 +678,12 @@ class Complex
             if ($this->y == 1) return 'i';
             if ($this->y == -1) return '-i';
             if ($imag[0] == '+') $imag = substr($imag, 1);
-            return "${imag}i";
+            return "{$imag}i";
         }
 
         if ($this->y == 1) $imag = '+';
         if ($this->y == -1) $imag = '-';
-        return "$real${imag}i";
+        return "{$real}{$imag}i";
     }
 
     public function signed()

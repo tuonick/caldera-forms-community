@@ -99,7 +99,7 @@ class GenericBuilder implements BuilderInterface
      *
      * @return \NilPortugues\Sql\QueryBuilder\Manipulation\Select
      */
-    public function select($table = null, array $columns = null)
+    public function select($table = null, ?array $columns = null)
     {
         return $this->injectBuilder(QueryFactory::createSelect($table, $columns));
     }
@@ -120,7 +120,7 @@ class GenericBuilder implements BuilderInterface
      *
      *@return AbstractBaseQuery
      */
-    public function insert($table = null, array $values = null)
+    public function insert($table = null, ?array $values = null)
     {
         return $this->injectBuilder(QueryFactory::createInsert($table, $values));
     }
@@ -131,7 +131,7 @@ class GenericBuilder implements BuilderInterface
      *
      *@return AbstractBaseQuery
      */
-    public function update($table = null, array $values = null)
+    public function update($table = null, ?array $values = null)
     {
         return $this->injectBuilder(QueryFactory::createUpdate($table, $values));
     }

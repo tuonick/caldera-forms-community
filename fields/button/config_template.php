@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
 	<label for="buttontype_{{_id}}">
         <?php esc_html_e('Type', 'caldera-forms'); ?>
@@ -46,7 +47,7 @@
         </label>
 		<div class="caldera-config-field">
 			<input id="{{_id}}_target" type="text" class="block-input field-config" name="{{_name}}[target]" value="{{target}}" />
-			<p class="description"><?php _e('Selector or callback function to push form values on click.', 'caldera-forms'); ?></p>
+			<p class="description"><?php esc_html_e('Selector or callback function to push form values on click.', 'caldera-forms'); ?></p>
 		</div>
 	</div>
 

@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms::render_field() (and Caldera_Forms_Admin::render_admin() through ui/edit.php for the builder).
 	$is_multiple = null;
 	if( !empty( $field['config']['multi_upload'] ) ){
 		$is_multiple .= ' multiple="multiple"';
@@ -67,9 +72,9 @@
 		'invalid_filetype' => esc_html__( 'This file type is not allowed. Please try another.', 'caldera-forms' ),
 	);
 
-?><?php echo $wrapper_before; ?>
-	<?php echo $field_label; ?>
-		<?php echo $field_before; ?>
+?><?php echo $wrapper_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+		<?php echo $field_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
 			<div
 					id="<?php echo esc_attr($field_id); ?>_file_list"
 					data-id="<?php echo esc_attr($field_id); ?>"
@@ -87,26 +92,26 @@
 			</button>
 
 			<input
-					style="display:none;" <?php echo $accept_tag; ?>
+					style="display:none;" <?php echo $accept_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute fragment built and escaped earlier in this template. ?>
 					class="cf-multi-uploader"
 					data-config="<?php echo esc_attr(json_encode($field['config'])); ?>"
-					data-controlid="<?php echo esc_attr($uniqu_code); ?>" <?php echo $field_placeholder; ?> <?php echo $is_multiple; ?>
+					data-controlid="<?php echo esc_attr($uniqu_code); ?>" <?php echo $field_placeholder; ?> <?php echo $is_multiple; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure); Attribute fragment built and escaped earlier in this template. ?>
 					type="file"
 					data-field="<?php echo esc_attr($field_base_id); ?>"
 					id="<?php echo esc_attr($field_id); ?>"
-					name="<?php echo esc_attr($field_name); ?>" <?php echo $field_required; ?>>
+					name="<?php echo esc_attr($field_name); ?>" <?php echo $field_required; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>>
 			<input
 					style="display:none;"
 					type="text"
 					id="<?php echo esc_attr($field_id); ?>_validator"
 					data-field="<?php echo esc_attr($field_base_id); ?>"
-					data-parsley-file-type="true" <?php echo $required_check;
+					data-parsley-file-type="true" <?php echo $required_check; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute fragment built and escaped earlier in this template.
 			if ($required_check) : echo 'data-required="true"'; endif; ?> >
 			<input
 					type="hidden"
 					name="<?php echo esc_attr($field_name); ?>"
 					value="<?php echo esc_attr($uniqu_code); ?>"
 			>
-			<?php echo $field_caption; ?>
-	<?php echo $field_after; ?>
-<?php echo $wrapper_after; ?>
+			<?php echo $field_caption; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+<?php echo $wrapper_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>

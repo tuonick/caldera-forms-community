@@ -23,7 +23,7 @@ final class QueryFactory
      *
      * @return Select
      */
-    public static function createSelect($table = null, array $columns = null)
+    public static function createSelect($table = null, ?array $columns = null)
     {
         return new Select($table, $columns);
     }
@@ -34,7 +34,7 @@ final class QueryFactory
      *
      * @return Insert
      */
-    public static function createInsert($table = null, array $values = null)
+    public static function createInsert($table = null, ?array $values = null)
     {
         return new Insert($table, $values);
     }
@@ -45,7 +45,7 @@ final class QueryFactory
      *
      * @return Update
      */
-    public static function createUpdate($table = null, array $values = null)
+    public static function createUpdate($table = null, ?array $values = null)
     {
         return new Update($table, $values);
     }

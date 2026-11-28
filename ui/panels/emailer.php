@@ -1,5 +1,10 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from ui/edit.php (inside Caldera_Forms_Admin::render_admin()) or Caldera_Forms_Admin_Panel::panel_html().
+
 if(!isset($element['mailer']['sender_name'])){
 	$element['mailer']['sender_name'] = __('Caldera Forms Notification', 'caldera-forms');
 }
@@ -42,7 +47,7 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
 	</div>
 
 	<div class="mailer_config_panel caldera-config-processor-notice" style="display:<?php if( empty( $element['mailer']['on_insert'] ) && empty( $element['mailer']['on_insert'] ) ){ ?> block;<?php }else{ ?>none;<?php }?>clear: both; padding: 20px 0px 0px;width:550px;">
-		<p style="padding:12px; text-align:center;background:#e7e7e7;" class="description"><?php _e('Mailer is currently disabled', 'caldera-forms'); ?></p>
+		<p style="padding:12px; text-align:center;background:#e7e7e7;" class="description"><?php esc_html_e('Mailer is currently disabled', 'caldera-forms'); ?></p>
 	</div>
 
 	<div class="mailer_config_panel caldera-config-processor-setup" <?php if( empty( $element['mailer']['on_insert'] ) && empty( $element['mailer']['on_insert'] ) ){ echo 'style="display:none;"'; } ?>>
@@ -51,7 +56,7 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
 				<?php  esc_html_e( 'From Name', 'caldera-forms' ); ?> 
 			</label>
 			<div class="caldera-config-field">
-				<input type="text" class="field-config magic-tag-enabled" name="config[mailer][sender_name]" value="<?php echo $element['mailer']['sender_name']; ?>" style="width:400px;" id="cf-email-from-name" aria-describedby="cf-email-from-name-description" >
+				<input type="text" class="field-config magic-tag-enabled" name="config[mailer][sender_name]" value="<?php echo esc_attr( $element['mailer']['sender_name'] ); ?>" style="width:400px;" id="cf-email-from-name" aria-describedby="cf-email-from-name-description" >
 				<p class="description" id="cf-email-from-name-description">
 					<?php esc_html_e( 'Name for email sender', 'caldera-forms'); ?>
 				</p>
@@ -68,7 +73,7 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
             </label>
 
             <div class="caldera-config-field">
-                <input type="email" class="field-config" name="config[mailer][sender_email]" value="<?php echo $element['mailer']['sender_email']; ?>" style="width:400px;" id="cf-email-from-email" aria-describedby="cf-email-from-email-description">
+                <input type="email" class="field-config" name="config[mailer][sender_email]" value="<?php echo esc_attr( $element['mailer']['sender_email'] ); ?>" style="width:400px;" id="cf-email-from-email" aria-describedby="cf-email-from-email-description">
                 <p class="description no-pro-enhanced" id="cf-email-from-email-description">
                     <?php esc_html_e( 'Email Address for sender. If you want to use a form field use the "Reply To Email" setting below.', 'caldera-forms'); ?>
                     <strong><?php esc_html_e( 'Do Not Use A Magic Tag', 'caldera-forms' ); ?>.</strong>
@@ -84,7 +89,7 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
                 <?php esc_html_e('Reply To Email', 'caldera-forms'); ?>
             </label>
             <div class="caldera-config-field">
-                <input type="text" class="field-config magic-tag-enabled" name="config[mailer][reply_to]" value="<?php if(isset( $element['mailer']['reply_to'] ) ){ echo $element['mailer']['reply_to']; } ?>" style="width:400px;" id="cf-email-from-replyto" aria-describedby="cf-email-from-replyto-description">
+                <input type="text" class="field-config magic-tag-enabled" name="config[mailer][reply_to]" value="<?php if(isset( $element['mailer']['reply_to'] ) ){ echo esc_attr( $element['mailer']['reply_to'] ); } ?>" style="width:400px;" id="cf-email-from-replyto" aria-describedby="cf-email-from-replyto-description">
                 <p class="description" id="cf-email-from-replyto-description">
                     <?php esc_html_e('The email address of the person filling in the form. This will allow replies to the email to go to the sender.', 'caldera-forms'); ?>
                 </p>
@@ -119,7 +124,7 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
 			<label for="cf-email-recipients">
 				<?php esc_html_e('Email Recipients', 'caldera-forms'); ?> </label>
 			<div class="caldera-config-field">
-				<input type="text" class="field-config magic-tag-enabled" name="config[mailer][recipients]" value="<?php echo $element['mailer']['recipients']; ?>" style="width:400px;" id="cf-email-recipients" aria-describedby="cf-email-recipients-description" />
+				<input type="text" class="field-config magic-tag-enabled" name="config[mailer][recipients]" value="<?php echo esc_attr( $element['mailer']['recipients'] ); ?>" style="width:400px;" id="cf-email-recipients" aria-describedby="cf-email-recipients-description" />
 				<p class="description" id="cf-email-recipients-description">
 					<?php esc_html_e( 'Who to send email to? Use a comma separated list of email addresses to send to more than one address.', 'caldera-forms'); ?>
 				</p>
@@ -131,7 +136,7 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
 				<?php esc_html_e('BCC', 'caldera-forms'); ?>
 			</label>
 			<div class="caldera-config-field">
-				<input type="text" class="field-config magic-tag-enabled" name="config[mailer][bcc_to]" value="<?php if(isset( $element['mailer']['bcc_to'] ) ){ echo $element['mailer']['bcc_to']; } ?>" style="width:400px;" id="cf-email-bcc" aria-describedby="cf-email-bcc-description" />
+				<input type="text" class="field-config magic-tag-enabled" name="config[mailer][bcc_to]" value="<?php if(isset( $element['mailer']['bcc_to'] ) ){ echo esc_attr( $element['mailer']['bcc_to'] ); } ?>" style="width:400px;" id="cf-email-bcc" aria-describedby="cf-email-bcc-description" />
 				<p class="description" id="cf-email-bcc-description">
 					<?php esc_html_e('Comma separated list of email addresses to send a BCC to.', 'caldera-forms'); ?>
 				</p>
@@ -143,9 +148,12 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
 				<?php esc_html_e('Email Subject', 'caldera-forms'); ?>
 			</label>
 			<div class="caldera-config-field">
-				<input type="text" class="field-config magic-tag-enabled" name="config[mailer][email_subject]" value="<?php echo $element['mailer']['email_subject']; ?>" style="width:400px;" id="cf-email-subject" aria-describedby="cf-email-subject-description">
+				<input type="text" class="field-config magic-tag-enabled" name="config[mailer][email_subject]" value="<?php echo esc_attr( $element['mailer']['email_subject'] ); ?>" style="width:400px;" id="cf-email-subject" aria-describedby="cf-email-subject-description">
 				<p class="description" id="cf-email-subject-description">
-					<?php esc_html_e('Use %field_slug% to use a value from the form', 'caldera-forms'); ?>
+					<?php
+					/* translators: %field_slug% is a literal tag replaced by the field slug at runtime, do not translate it. */
+					esc_html_e('Use %field_slug% to use a value from the form', 'caldera-forms');
+					?>
 				</p>
 			</div>
 		</div>
@@ -157,7 +165,10 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
 					'textarea_name' => 'config[mailer][email_message]') );
 				?>
 				<p class="description">
-					<?php esc_html_e('Magic tags, %field_slug% are replaced with submitted data. Use {summary} to build an automatic mail based on form content. Leaving the mailer blank, will create an automatic summary.', 'caldera-forms'); ?>
+					<?php
+					/* translators: %field_slug% is a literal tag replaced by the field slug at runtime, do not translate it. */
+					esc_html_e('Magic tags, %field_slug% are replaced with submitted data. Use {summary} to build an automatic mail based on form content. Leaving the mailer blank, will create an automatic summary.', 'caldera-forms');
+					?>
 				</p>
 			</div>
 		</div>
@@ -203,7 +214,10 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
 				<a href="https://sendwp.com?utm_source=Caldera+Forms+Plugin&utm_medium=Forms_Edit+Forms_Email&utm_campaign=SendWP+banner+ad" target="_blank" rel="nofollow" style="text-decoration:none;">
 					<div class="mailer_config_panel caldera-config-processor-notice" style="clear: both; padding: 20px 0px 0px;width:550px;">
 						<p style="padding:12px;text-align:center;color:white;background:#21394a;" class="description">
-							<?php echo sprintf( esc_html__('%sSendWP%s - Fix Your WordPress Email%sThe easy solution to transactional email in WordPress', 'caldera-forms'), '<strong>', '</strong>', '<br />' ); ?>
+							<?php
+							/* translators: 1: opening strong tag, 2: closing strong tag, 3: line break tag */
+							echo sprintf( esc_html__('%1$sSendWP%2$s - Fix Your WordPress Email%3$sThe easy solution to transactional email in WordPress', 'caldera-forms'), '<strong>', '</strong>', '<br />' );
+							?>
 						</p>
 					</div>
 				</a>
@@ -224,7 +238,7 @@ if ( ! empty( $element['mailer']['enable_mailer'] ) ) {
             $send_local = \calderawp\calderaforms\pro\container::get_instance()->get_settings()->get_form( $element['ID'] )->get_send_local();
             ?>
             <script type="text/javascript">
-              var cfId = "<?php echo $element['ID'] ?>";
+              var cfId = "<?php echo esc_html( $element['ID'] ) ?>";
               var $check = jQuery("<input id='cf-pro-send-local-" + cfId + "' type='checkbox'/>" );
             </script>
             <?php

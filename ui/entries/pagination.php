@@ -2,6 +2,7 @@
 if( ! defined( 'ABSPATH' ) ){
 	exit;
 }
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from ui/entries/viewer.php and ui/entries.php (both included from method scope).
 $entry_perpage = Caldera_Forms_Entry_Viewer::entries_per_page();
 ?>
 <div class="tablenav caldera-table-nav" style="display:none;">
@@ -14,7 +15,7 @@ $entry_perpage = Caldera_Forms_Entry_Viewer::entries_per_page();
 		<span class="pagination-links">
 				<a href="#first" title="<?php esc_attr_e( 'Go to the first page', 'caldera-forms' ); ?>" data-page="first" class="first-page">«</a>
 				<a href="#prev" title="<?php esc_attr_e( 'Go to the previous page', 'caldera-forms' ); ?>" data-page="prev" class="prev-page">‹</a>
-				<span class="paging-input"><input type="text" size="1" name="paged" title="Current page" class="current-page"> <?php esc_html_e( 'of'); ?> <span class="total-pages"></span></span>
+				<span class="paging-input"><input type="text" size="1" name="paged" title="Current page" class="current-page"> <?php esc_html_e( 'of', 'caldera-forms' ); ?> <span class="total-pages"></span></span>
 				<a href="#next" title="<?php esc_attr_e( 'Go to the next page', 'caldera-forms' ); ?>" data-page="next" class="next-page">›</a>
 				<a href="#last" title="<?php esc_attr_e( 'Go to the last page', 'caldera-forms' ); ?>" data-page="last" class="last-page">»</a>
 			</span>

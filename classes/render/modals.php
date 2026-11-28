@@ -52,12 +52,16 @@ class Caldera_Forms_Render_Modals {
 
 		$out = self::modal_button( $atts, $content, $form, $modal_id );
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 		if(!empty($_GET['cf_er'])){
-			$transdata = Caldera_Forms_Transient::get_transient( $_GET[ 'cf_er' ] );
-			if($transdata['transient'] == $_GET['cf_er']){
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+			$transdata = Caldera_Forms_Transient::get_transient( sanitize_text_field( wp_unslash( $_GET[ 'cf_er' ] ) ) );
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
+			if($transdata['transient'] == sanitize_text_field( wp_unslash( $_GET['cf_er'] ) )){
 				$current_state = 'style="display:block;"';
 			}
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 		if ( ! empty( $_GET[ 'cf_su' ] ) ) {
 			// disable notices
 			unset( $_GET[ 'cf_su' ] );
@@ -91,8 +95,8 @@ class Caldera_Forms_Render_Modals {
 		?>
 		<div data-remodal-id="<?php echo esc_attr( $modal_id ); ?>" id="<?php echo esc_attr( $modal_id ); ?>" class="<?php echo esc_attr( $class_attr ); ?>" data-form-id="<?php echo esc_attr( $form_id ); ?>"  data-remodal-options="hashTracking: true, closeOnOutsideClick: false">
 			<button data-remodal-action="close" class="remodal-close"></button>
-			<div class="caldera-modal-body caldera-front-modal-body" id="<?php echo $modal_id; ?>_modal_body">
-				<?php echo $form_html ?>
+			<div class="caldera-modal-body caldera-front-modal-body" id="<?php echo esc_attr( $modal_id ); ?>_modal_body">
+				<?php echo $form_html // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form HTML rendered and escaped by Caldera_Forms_Render_Modals / Caldera_Forms::render_form(). ?>
 			</div>
 		</div>
 
@@ -124,7 +128,7 @@ class Caldera_Forms_Render_Modals {
 	public static function render_footer_modals() {
 		$footer_modals = self::$footer_modals;
 		if ( ! empty( $footer_modals ) && is_string( $footer_modals ) ) {
-			echo $footer_modals;
+			echo $footer_modals; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Modal HTML rendered earlier by Caldera_Forms_Render_Modals::modal_form_template(), escaped when built.
 		}
 
 	}
@@ -161,6 +165,7 @@ class Caldera_Forms_Render_Modals {
 		}
 
 
+		// translators: %s: form name
 		$title = sprintf( __( 'Click to open the form %s in a modal', 'caldera-forms' ), $form[ 'name' ] );
 		if ( ! empty( $atts[ 'type' ] ) && $atts[ 'type' ] == 'button' ) {
 			$tag_atts .= sprintf( 'data-remodal-target="%1s"', $modal_id );

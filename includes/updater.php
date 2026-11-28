@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Updaters for DB structure/etc.
  *
@@ -25,6 +29,7 @@ function caldera_forms_db_v2_update(){
 
 		global $wpdb;
 		$sql = sprintf( "UPDATE `%s` SET `autoload`='no' WHERE %s", $wpdb->options, $where );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- One-off migration of options to non-autoloaded; option names come from the stored forms registry.
 		$wpdb->get_results( $sql  );
 
 		//Create new registry that is just ID and not autoloaded
@@ -37,7 +42,7 @@ function caldera_forms_db_v2_update(){
 
 		}
 
-		add_option( '_caldera_forms_forms', $new_registry, false );
+		add_option( '_caldera_forms_forms', $new_registry, '', 'no' );
 
 		caldera_forms_write_db_flag( 2 );
 

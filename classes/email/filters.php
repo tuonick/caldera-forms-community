@@ -80,7 +80,9 @@ class Caldera_Forms_Email_Filters{
 						} else {
 							if ( isset( $data[ $field_id ] ) && filter_var( $data[ $field_id ], FILTER_VALIDATE_URL ) ) {
 								$mail[ 'attachments' ][] = $data[ $field_id ];
+							// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Only accepted when it is a valid URL inside the uploads URL.
 							} elseif ( isset( $_POST[ $field_id ] ) && filter_var( $_POST[ $field_id ], FILTER_VALIDATE_URL ) && 0 === strpos( $_POST[ $field_id ], $dir[ 'url' ] ) ) {
+								// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Only accepted when it is a valid URL inside the uploads URL.
 								$mail[ 'attachments' ][] = $_POST[ $field_id ];
 							} else {
 								continue;

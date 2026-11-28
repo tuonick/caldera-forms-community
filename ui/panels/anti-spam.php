@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from ui/edit.php (inside Caldera_Forms_Admin::render_admin()) or Caldera_Forms_Admin_Panel::panel_html().
 /**
  * Anti-spam settings panel
  *
@@ -8,7 +13,8 @@
  * @link
  * @copyright 2017 CalderaWP LLC
  */
-$element = $form = Caldera_Forms_Forms::get_form( esc_attr( $_GET[ 'edit' ] ) );
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Admin screen routing/display only; no state change. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
+$element = $form = Caldera_Forms_Forms::get_form( esc_attr( sanitize_text_field( wp_unslash( $_GET[ 'edit' ] ) ) ) );
 if (empty($element['antispam'])) {
     $element['antispam'] = array();
 }
@@ -68,7 +74,7 @@ $cf_pro_active = caldera_forms_pro_is_active();
                         <?php if (!$cf_pro_active) { ?>disabled<?php } ?>
                 />
                 <label for="cf-pro-anti-spam">
-                    <?php esc_html_e('Enable'); ?>
+                    <?php esc_html_e('Enable', 'caldera-forms' ); ?>
                 </label>
                 <p class="description" id="cf-pro-anti-spam-desc">
                     <?php
@@ -87,7 +93,7 @@ $cf_pro_active = caldera_forms_pro_is_active();
     <div class="caldera-config-group" id="caldera-anti-spam-settings-wrap">
         <div class="caldera-config-group">
             <label for="cf-pro-anti-spam-sender-name">
-                <?php echo __('Sender Name', 'caldera-forms'); ?>
+                <?php echo esc_html__('Sender Name', 'caldera-forms'); ?>
             </label>
             <div class="caldera-config-field">
                 <input
@@ -109,7 +115,7 @@ $cf_pro_active = caldera_forms_pro_is_active();
         </div>
         <div class="caldera-config-group">
             <label for="cf-pro-anti-spam-sender-name-email">
-                <?php echo __('Email', 'caldera-forms'); ?>
+                <?php echo esc_html__('Email', 'caldera-forms'); ?>
             </label>
             <div class="caldera-config-field">
                 <input

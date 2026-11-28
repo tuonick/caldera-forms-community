@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Prepares field sync and sets in $this->binds the array to be serialized in data-binds attribute of inputs for field sync.
  *

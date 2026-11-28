@@ -165,6 +165,7 @@ class Caldera_Forms_Transient  {
 		$like = '%' . $wpdb->esc_like( 'cftransdata' ) . '%';
 		$query = $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s ", $like );
 		$return = [];
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Options table; $query is prepared on the previous line and the result must be fresh.
 		$results = $wpdb->get_results($query,ARRAY_A);
 		if( ! empty( $results) ){
 			foreach ($results as $result ){

@@ -45,7 +45,7 @@ abstract class QueryBuilder implements CreatesSqlQueries
 	}
 
 	/** @inheritdoc */
-	public function resetBuilder(MySqlBuilder $builder = null)
+	public function resetBuilder(?MySqlBuilder $builder = null)
 	{
 		if (! $builder) {
 			$builder = new MySqlBuilder();

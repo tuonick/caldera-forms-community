@@ -121,7 +121,7 @@ class Caldera_Forms_Admin_Page
         if (is_callable($this->render)) {
             call_user_func($this->render);
         } else {
-            echo $this->render;
+            echo $this->render; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Admin page HTML string supplied by the page definition when no render callback is set.
         }
 
         /**

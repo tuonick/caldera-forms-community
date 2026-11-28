@@ -83,7 +83,9 @@ abstract  class Caldera_Forms_Field_HTML   {
 	 * @return mixed
 	 */
 	public static function find_default( array $field, array $form ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only prefill of a default value from the query string.
 		if ( isset( $field[ 'slug' ] ) && isset( $_GET[ $field[ 'slug' ] ] ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only prefill of a default value from the query string. Value is sanitized by Caldera_Forms_Sanitize::sanitize().
 			$default = Caldera_Forms_Sanitize::sanitize( $_GET[ $field[ 'slug' ] ] );
 		}elseif ( isset( $field[ 'config' ][ 'default' ] ) ){
 			$default = Caldera_Forms::do_magic_tags( $field[ 'config' ][ 'default' ], null, $form );

@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Manages an email preview
  *
@@ -29,7 +33,12 @@ class Caldera_Forms_Email_Previews {
 	public function __construct( $id = null, $view = false ) {
 		if( $view && null != $id ){
 			$this->id = $id;
-			$this->view();
+			//view() renders translated strings: wait for "init" (WordPress 6.7+ just-in-time textdomain notice)
+			if ( did_action( 'init' ) || doing_action( 'init' ) ) {
+				$this->view();
+			} else {
+				add_action( 'init', array( $this, 'view' ) );
+			}
 		}else{
 			add_filter( 'caldera_forms_mailer', array( $this, 'maybe_create_preview' ), 99, 3 );
 		}
@@ -138,7 +147,7 @@ class Caldera_Forms_Email_Previews {
 	 */
 	protected function record( Caldera_Forms_Email_Preview $preview ){
 		if ( false == get_option( $this->key( ) ) ){
-			add_option( $this->key(), wp_json_encode( $preview ), false );
+			add_option( $this->key(), wp_json_encode( $preview ), '', 'no' );
 		}else{
 			update_option( $this->key(), wp_json_encode( $preview ), false );
 		}

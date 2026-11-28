@@ -19,6 +19,31 @@ class settings extends repository
 {
 
 	/**
+	 * Log level constant (same value as Monolog\Logger::NOTICE, Monolog is no longer bundled)
+	 */
+	const LOG_LEVEL_NOTICE = 250;
+
+	/**
+	 * Log levels (same values as Monolog\Logger::getLevels(), Monolog is no longer bundled)
+	 *
+	 * @return array
+	 */
+	protected static function monolog_levels()
+	{
+		return [
+			'DEBUG' => 100,
+			'INFO' => 200,
+			'NOTICE' => 250,
+			'WARNING' => 300,
+			'ERROR' => 400,
+			'CRITICAL' => 500,
+			'ALERT' => 550,
+			'EMERGENCY' => 600,
+		];
+	}
+
+
+	/**
 	 * ID of default layout
 	 *
 	 * @since 0.0.1
@@ -80,7 +105,7 @@ class settings extends repository
 		if ( !empty($saved[ 'logLevel' ]) ) {
 			$settings->set_log_level($saved[ 'logLevel' ]);
 		} else {
-			$settings->set_log_level(Monolog::NOTICE);
+			$settings->set_log_level(self::LOG_LEVEL_NOTICE);
 		}
 
 		if ( !empty($saved[ 'plan' ]) ) {
@@ -319,7 +344,7 @@ class settings extends repository
 	 */
 	public function log_levels()
 	{
-		$levels = Monolog::getLevels();
+		$levels = self::monolog_levels();
 		$all_levels = [];
 		$i = 0;
 		foreach ( $levels as $name => $number ) {
@@ -361,7 +386,7 @@ class settings extends repository
 	 */
 	public function get_log_level()
 	{
-		return $this->get('logLevel', Monolog::NOTICE);
+		return $this->get('logLevel', self::LOG_LEVEL_NOTICE);
 	}
 
 	/**

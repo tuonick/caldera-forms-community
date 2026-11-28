@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
 	<label for="cf-autoresponder-send-name-{{_id}}">
 		<?php esc_html_e('From Name', 'caldera-forms'); ?>

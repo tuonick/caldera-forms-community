@@ -1,3 +1,7 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
+<?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms_Admin::render_admin().
+?>
 <style>
 	.caldera-editor-header-nav {
 		height: 48px;

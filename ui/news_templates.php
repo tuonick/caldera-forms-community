@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <script type="text/html" id="extensions-modal-tmpl">
 {{#if extensions}}
 	{{#each extensions}}
@@ -18,7 +19,7 @@
 {{#if message}}
 	<div class="alert updated"><p>{{{message}}}</p></div>
 {{else}}
-	<div class="alert error"><p><?php echo __('Unable to connect or no extensions available.', 'caldera-forms'); ?></p></div>
+	<div class="alert error"><p><?php echo esc_html__('Unable to connect or no extensions available.', 'caldera-forms'); ?></p></div>
 {{/if}}
 {{/if}}
 </script>
@@ -38,7 +39,7 @@
 			{{#if url}}
 				data-request="{{url}}"
 			{{else}}
-				data-request="<?php echo CFCORE_EXTEND_URL . '{{location}}/?version=' . CFCORE_VER; ?>"
+				data-request="<?php echo esc_attr( CFCORE_EXTEND_URL . '{{location}}/?version=' . CFCORE_VER ); ?>"
 			{{/if}}
 			{{#if template}}
 				data-template-url="{{template}}"

@@ -43,6 +43,7 @@ class Caldera_Forms_Entry_Update {
 	public static function update_field( Caldera_Forms_Entry_Field $field ){
 		global $wpdb;
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 		$wpdb->update( $wpdb->prefix . 'cf_form_entry_values', $field->to_array(), array(
 			'id' => $field->id
 		) );
@@ -62,6 +63,7 @@ class Caldera_Forms_Entry_Update {
 	public static function update_field_value( $field_id, $entry_id, $value ){
 		global $wpdb;
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 		$wpdb->update( $wpdb->prefix . 'cf_form_entry_values', array(
 			'value' => $value
 		), array(

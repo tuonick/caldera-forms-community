@@ -38,7 +38,7 @@ class Caldera_Forms_Admin_APEasyPods extends Caldera_Forms_Admin_APSetup {
 					<?php
 					foreach($easy_pods as $easy_pod ){
 						printf(  '<option value="%s" {{#is easy-pod value="%s"}}selected="selected"{{/is}}>%s</option>',
-							esc_attr( $easy_pod[ 'id' ] ), esc_attr( $easy_pod[ 'id' ] ), esc_html__( $easy_pod[ 'name' ] ));
+							esc_attr( $easy_pod[ 'id' ] ), esc_attr( $easy_pod[ 'id' ] ), esc_html( $easy_pod[ 'name' ] ));
 					}
 
 					?></select>

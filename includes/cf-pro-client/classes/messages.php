@@ -86,7 +86,7 @@ class messages
 			return message::from_array($data);
 		}
 
-		throw New Exception(__('Could not store message', 'caldera-forms'));
+		throw new Exception( esc_html__( 'Could not store message', 'caldera-forms' ) );
 
 	}
 
@@ -197,12 +197,13 @@ class messages
 		if ( $type ) {
 			$sql .= sprintf(" AND `type` = '%s'", $this->validate_type($type));
 		}
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table; field name is internal and value is cast with absint().
 		$results = $this->wpdb->get_results($sql, ARRAY_A);
 		if ( $results ) {
 			return message::from_array($results);
 		}
 
-		throw new Exception(__('Could not find message.', 'caldera-forms'));
+		throw new Exception( esc_html__( 'Could not find message.', 'caldera-forms' ) );
 
 	}
 

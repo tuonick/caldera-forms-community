@@ -299,7 +299,7 @@
                  $el.val( val );
 				 $el.rangeslider('destroy');
 				 $el.rangeslider(rangeSliders[field.id].init);
-                 $el.val( val ).change();
+                 $el.val( val ).trigger('change');
                  setCss($el);
 
                  state.mutateState(field.id, val );
@@ -397,7 +397,7 @@
              var $field = $( document.getElementById( fieldId ) );
              reset();
              var valid;
-             var value = $.trim($field.val());
+             var value = String($field.val() || '').trim();
              if (value) {
                  if ($field.intlTelInput("isValidNumber")) {
                      valid = true;
@@ -437,7 +437,7 @@
 
              $field.intlTelInput( field.options );
              $field.on( 'keyup change', reset );
-             $field.blur(function() {
+             $field.on('blur', function() {
                  reset();
                  validation();
              });
@@ -456,7 +456,7 @@
          });
 
         //Run Phone_better field validation when a submit or next page button is clicked
-       $('#' + field.form_id_attr + ' [data-page="next"], #' + field.form_id_attr + ' form.caldera_forms_form [type="submit"]').click( function(e){
+       $('#' + field.form_id_attr + ' [data-page="next"], #' + field.form_id_attr + ' form.caldera_forms_form [type="submit"]').on('click', function(e){
          var valid = validation();
          if( valid === false ){
            e.preventDefault();
@@ -494,7 +494,7 @@
              var $editor = $field.parent().find( '.trumbowyg-editor');
 
              $editor.html( $field.val() );
-             $editor.bind('input propertychange', function(){
+             $editor.on('input propertychange', function(){
                  $field.val( $editor.html() );
              });
          }
@@ -517,7 +517,7 @@
 
          if( $field.length ){
              $field.payment('formatCardNumber');
-             $field.blur( function(){
+             $field.on('blur', function(){
                  var val =  $field.val();
                  var valid = $.payment.validateCardNumber( val );
                  var type = $.payment.cardType(val);
@@ -538,7 +538,7 @@
              disableAdvance($field);
              var $cvcField = $( document.getElementById( fieldConfig.cvc ) ),
                  $expField = $( document.getElementById( fieldConfig.exp ) );
-             $cvcField.blur( function(){
+             $cvcField.on('blur', function(){
                  if ( $cvcField.val() ) {
                      self.creditCardUtil.validateCVC($field, $cvcField);
                  }
@@ -588,7 +588,7 @@
          var $field = $( document.getElementById( fieldConfig.id ) );
          if( $field.length ){
              $field.payment('formatCardExpiry');
-             $field.blur( function () {
+             $field.on('blur', function () {
                  var valid = self.creditCardUtil.validateExp( $field );
                  handleValidationMarkup( valid, $field, fieldConfig.invalid, 'help-block-credit_card_exp help-block-credit_card' );
              });
@@ -608,7 +608,7 @@
              $field.payment('formatCardCVC');
              if( false !== fieldConfig.ccField ) {
                  var $ccField = $( document.getElementById( fieldConfig.ccField ) );
-                 $field.blur( function () {
+                 $field.on('blur', function () {
                      var valid = self.creditCardUtil.validateExp( $ccField, $field);
                      handleValidationMarkup(valid, $field, fieldConfig.invalid, 'help-block-credit_card_cvc help-block-credit_card');
                  });

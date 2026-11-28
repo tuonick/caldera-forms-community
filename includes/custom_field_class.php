@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 
 
 
@@ -7,7 +11,7 @@ add_action('caldera_forms_field_settings_template', 'cf_custom_field_classes');
 add_filter('caldera_forms_render_field_classes', 'cf_apply_field_classes', 10, 3);
 
 
-function cf_apply_field_classes($classes, $field, $form){
+function cf_apply_field_classes($classes, $field, $form){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	
 	if(!empty($field['config']['custom_class'])){
 		$classes['control_wrapper'][] = $field['config']['custom_class'];
@@ -15,10 +19,10 @@ function cf_apply_field_classes($classes, $field, $form){
 	return $classes;
 }
 
-function cf_custom_field_classes(){
+function cf_custom_field_classes(){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 ?>
 <div class="caldera-config-group customclass-field">
-	<label><?php echo __('Custom Class', 'caldera-forms'); ?> </label>
+	<label><?php echo esc_html__('Custom Class', 'caldera-forms'); ?> </label>
 	<div class="caldera-config-field">
 		<input type="text" class="block-input field-config" name="{{_name}}[custom_class]" value="{{custom_class}}">
 	</div>
@@ -29,7 +33,7 @@ function cf_custom_field_classes(){
 
 add_filter('caldera_forms_get_field_types', 'cf_live_gravatar_field');
 
-function cf_live_gravatar_field($fieldtypes){
+function cf_live_gravatar_field($fieldtypes){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 
 	$fieldtypes['live_gravatar'] = array(
 		"field"			=>	"Gravatar",
@@ -54,12 +58,13 @@ add_action( 'wp_ajax_cf_live_gravatar_get_gravatar', 		'cf_live_gravatar_get_gra
 add_action( 'wp_ajax_nopriv_cf_live_gravatar_get_gravatar', 'cf_live_gravatar_get_gravatar' );
 
 
-function cf_live_gravatar_get_gravatar(){
+function cf_live_gravatar_get_gravatar(){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	$defaults = array(
 		'email'	=> '',
 		'generator' => 'mystery',
 		'size' => 100
 	);
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public read-only avatar preview; nothing is stored.
 	$defaults = array_merge( $defaults, $_POST );
 	echo get_avatar( Caldera_Forms::do_magic_tags( $defaults['email'] ), (int) $defaults['size'], $defaults['generator']);
 	exit;

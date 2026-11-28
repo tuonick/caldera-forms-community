@@ -3,7 +3,6 @@
 namespace WP_Queue;
 
 use Carbon\Carbon;
-use Exception;
 
 abstract class Job {
 
@@ -141,6 +140,7 @@ abstract class Job {
 	 * Flag job as released.
 	 */
 	public function release() {
+		// phpcs:ignore Generic.Formatting.MultipleStatementAlignment.NotSameWarning
 		$this->released = true;
 		$this->attempts += 1;
 	}
@@ -177,7 +177,7 @@ abstract class Job {
 	 */
 	public function __sleep() {
 		$object_props   = get_object_vars( $this );
-		$excluded_props = array(
+		$excluded_props = [
 			'id',
 			'attempts',
 			'reserved_at',
@@ -185,7 +185,7 @@ abstract class Job {
 			'created_at',
 			'released',
 			'failed',
-		);
+		];
 
 		foreach ( $excluded_props as $prop ) {
 			unset( $object_props[ $prop ] );
@@ -193,5 +193,4 @@ abstract class Job {
 
 		return array_keys( $object_props );
 	}
-
 }

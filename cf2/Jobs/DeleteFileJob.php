@@ -39,11 +39,11 @@ class DeleteFileJob extends Job
 	public function handle()
 	{
 		if ( file_exists($this->path) ) {
-			unlink($this->path);
+			wp_delete_file($this->path);
 		}
 
 		if( file_exists( $this->dirName() ) && $this->isEmptyDir() ){
-			rmdir(dirname($this->path));
+			rmdir(dirname($this->path)); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Removes an empty directory created by the plugin inside uploads; behaviour kept identical, WP_Filesystem needs initialised credentials.
 		}
 
 	}

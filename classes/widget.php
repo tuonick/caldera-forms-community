@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 
 class Caldera_Forms_Widget extends WP_Widget {
 
@@ -36,13 +40,13 @@ class Caldera_Forms_Widget extends WP_Widget {
 
 
 
-			echo $before_widget;
+			echo $before_widget; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Wrapper markup supplied by the theme sidebar registration (register_sidebar), as in core widgets.
 			$title = empty($instance['title']) ? ' ' : apply_filters( 'widget_title', $instance['title']);
-			if ( !empty( $title ) ) { echo $before_title . $title . $after_title; };
+			if ( !empty( $title ) ) { echo $before_title . esc_html( $title ) . $after_title; }; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Wrapper markup supplied by the theme sidebar registration (register_sidebar), as in core widgets.
 
-				echo Caldera_Forms::render_form( $instance[ 'form' ] );
+				echo Caldera_Forms::render_form( $instance[ 'form' ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Form HTML rendered and escaped by Caldera_Forms::render_form().
 			
-			echo $after_widget;
+			echo $after_widget; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Wrapper markup supplied by the theme sidebar registration (register_sidebar), as in core widgets.
 
 				
 		}
@@ -73,15 +77,15 @@ class Caldera_Forms_Widget extends WP_Widget {
 	function form( $instance ) {
 
 		$instance = wp_parse_args( (array) $instance, array( 'title' => '' ) );
-		$title = strip_tags($instance['title']);
+		$title = wp_strip_all_tags($instance['title']);
 		
 		do_action( 'caldera_forms_widget_form_start', $instance );
 
-		echo "<p><label for=\" " . $this->get_field_id('title') . "\">" . __('Title', 'caldera-forms') . ": <input class=\"widefat\" id=\"" . $this->get_field_id('title') . "\" name=\"" . $this->get_field_name('title') . "\" type=\"text\" value=\"" . esc_attr($title). "\" /></label></p>\r\n";
+		echo "<p><label for=\" " . esc_attr( $this->get_field_id('title') ) . "\">" . esc_html__('Title', 'caldera-forms') . ": <input class=\"widefat\" id=\"" . esc_attr( $this->get_field_id('title') ) . "\" name=\"" . esc_attr( $this->get_field_name('title') ) . "\" type=\"text\" value=\"" . esc_attr($title). "\" /></label></p>\r\n";
 		// get forms
 		$forms = Caldera_Forms_Forms::get_forms( true );
 
-		echo "<p><label for=\" " . $this->get_field_id('title') . "\">" . __('Form', 'caldera-forms') . ": </label><select style=\"width:100%;\" name=\"" . $this->get_field_name('form') . "\">\r\n";
+		echo "<p><label for=\" " . esc_attr( $this->get_field_id('title') ) . "\">" . esc_html__('Form', 'caldera-forms') . ": </label><select style=\"width:100%;\" name=\"" . esc_attr( $this->get_field_name('form') ) . "\">\r\n";
 		echo "<option value=\"\"></option>\r\n";
 		if(!empty($forms)){
 
@@ -92,7 +96,7 @@ class Caldera_Forms_Widget extends WP_Widget {
 						$sel = ' selected="selected"';
 					}
 				}
-				echo "<option value=\"" . $formid . "\"".$sel.">" . $form['name'] ."</option>\r\n";
+				echo "<option value=\"" . esc_attr( $formid ) . "\"".$sel.">" . esc_html( $form['name'] ) ."</option>\r\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $sel is a static selected attribute set above.
 			}
 		}
 

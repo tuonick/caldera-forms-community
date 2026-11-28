@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 
 /**
  * Class Caldera_Forms_Field_Utm
@@ -117,6 +121,7 @@ class Caldera_Forms_Field_Utm {
 		$utm_field_config[ 'slug' ] = $field[ 'slug' ] . '_' . $tag;
 		$utm_field_config[ 'ID' ] = $field[ 'ID' ] . '_' . $tag;
 		$utm_field_config[ 'label' ] = $field[ 'label' ] . ': ' . $tag;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only prefill of a default value from the query string. Value is sanitized by Caldera_Forms_Sanitize::sanitize().
 		$utm_field_config[ 'config' ][ 'default' ] = ( isset( $_GET[ $tag ] ) ?  Caldera_Forms_Sanitize::sanitize( $_GET[ $tag ] ) : '' );
 
 		return $utm_field_config;
@@ -151,7 +156,9 @@ class Caldera_Forms_Field_Utm {
 	protected static function find_in_post( $utm_field ){
 		$_value = '';
 		$tag_key = $utm_field[ 'ID' ] . '_' . self::get_count();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 		if ( isset( $_POST[ $tag_key ] ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Value is sanitized by Caldera_Forms_Sanitize::sanitize().
 			$_value = Caldera_Forms_Sanitize::sanitize( $_POST[ $tag_key ] );
 		}
 

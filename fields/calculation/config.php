@@ -1,30 +1,31 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
-	<label for="{{_id}}_element"><?php echo __('Element', 'caldera-forms'); ?></label>
+	<label for="{{_id}}_element"><?php echo esc_html__('Element', 'caldera-forms'); ?></label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_element" type="text" class="input-block field-config" name="{{_name}}[element]" value="{{element}}">
 	</div>
 </div>
 <div class="caldera-config-group">
-	<label for="{{_id}}_classes"><?php echo __('Classes', 'caldera-forms'); ?></label>
+	<label for="{{_id}}_classes"><?php echo esc_html__('Classes', 'caldera-forms'); ?></label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_classes" type="text" class="input-block field-config" name="{{_name}}[classes]" value="{{classes}}">
 	</div>
 </div>
 <div class="caldera-config-group">
-	<label for="{{_id}}_before"><?php echo __('Before', 'caldera-forms'); ?></label>
+	<label for="{{_id}}_before"><?php echo esc_html__('Before', 'caldera-forms'); ?></label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_before" type="text" class="input-block field-config" name="{{_name}}[before]" value="{{before}}">
 	</div>
 </div>
 <div class="caldera-config-group">
-	<label for="{{_id}}_after"><?php echo __('After', 'caldera-forms'); ?></label>
+	<label for="{{_id}}_after"><?php echo esc_html__('After', 'caldera-forms'); ?></label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_after" type="text" class="input-block field-config" name="{{_name}}[after]" value="{{after}}">
 	</div>
 </div>
 <div class="caldera-config-group">
 	<div class="caldera-config-field">
-		<label><input id="{{_id}}_fixed" type="checkbox" class="field-config" name="{{_name}}[fixed]" value="1" {{#if fixed}}checked="checked"{{/if}}> <?php echo __('Money Format', 'caldera-forms'); ?></label>
+		<label><input id="{{_id}}_fixed" type="checkbox" class="field-config" name="{{_name}}[fixed]" value="1" {{#if fixed}}checked="checked"{{/if}}> <?php echo esc_html__('Money Format', 'caldera-forms'); ?></label>
 	</div>
 </div>
 
@@ -47,7 +48,7 @@
 
 <div class="caldera-config-group">
 	<div class="caldera-config-field">
-		<label><input id="{{_id}}_manual" type="checkbox" class="field-config" name="{{_name}}[manual]" value="1" {{#if manual}}checked="checked"{{/if}}> <?php echo __('Manual Formula', 'caldera-forms'); ?></label>
+		<label><input id="{{_id}}_manual" type="checkbox" class="field-config" name="{{_name}}[manual]" value="1" {{#if manual}}checked="checked"{{/if}}> <?php echo esc_html__('Manual Formula', 'caldera-forms'); ?></label>
 	</div>
 </div>
 <div id="{{_id}}_autobox">
@@ -60,7 +61,7 @@
 		data-id="{{_id}}"
 		data-request="calc_add_group"
 		data-callback="init_calc_group"
-		><?php echo __('Add Operator Group', 'caldera-forms'); ?></button>
+		><?php echo esc_html__('Add Operator Group', 'caldera-forms'); ?></button>
 	</div>
 	<br>
 	<div id="{{_id}}_operator_groups" class="calculation-groups-wrap"></div>
@@ -69,7 +70,10 @@
 </div>
 <div id="{{_id}}_manualbox" style="display:none;">
 	<textarea name="{{_name}}[manual_formula]" class="field-config block-input">{{manual_formula}}</textarea>
-	<p class="description"><?php echo __('Use %field_slug% as field value variables', 'caldera-forms'); ?></p>
+	<p class="description"><?php
+	/* translators: %field_slug% is a literal tag replaced by the field slug at runtime, do not translate it. */
+	echo esc_html__('Use %field_slug% as field value variables', 'caldera-forms');
+	?></p>
 </div>
 <br><br><br>
 {{#script}}

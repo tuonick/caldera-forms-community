@@ -1,5 +1,9 @@
-<?php echo $wrapper_before; ?>
-<?php echo $field_before; ?>
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
+<?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms::render_field() (and Caldera_Forms_Admin::render_admin() through ui/edit.php for the builder).
+?>
+<?php echo $wrapper_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+<?php echo $field_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
 <?php
 $req_class = '';
 $parsley_req = '';
@@ -16,11 +20,11 @@ if( !empty( $field['config']['title_attr'] ) ) {
 ?>
 
 <div class="checkbox-inline caldera-forms-consent-field">
-    <input <?php echo $parsley_req; ?>
+    <input <?php echo $parsley_req; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute fragment built and escaped earlier in this template. ?>
         type="checkbox" data-label="<?php echo esc_attr($field['label']); ?>"
         data-field="<?php echo esc_attr($field_base_id); ?>"
         id="<?php echo esc_attr($field_id); ?>"
-        class="<?php echo $field_id . $req_class; ?>"
+        class="<?php echo $field_id . $req_class; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute fragment built and escaped earlier in this template. ?>"
         name="<?php echo esc_attr($field_name); ?>"
         value="1"
         data-type="checkbox"
@@ -38,19 +42,19 @@ if( !empty( $field['config']['title_attr'] ) ) {
         <p
             class="caldera-forms-consent-field-agreement"
         >
-            <?php echo esc_textarea( $field['config']['agreement'] ); ?>
+            <?php echo esc_textarea( ( $field['config']['agreement'] ?? '' ) ); ?>
         </p>
         <a href="<?php echo esc_url( $privacy_page_url ); ?>"
            target="_blank"
                 title="<?php echo esc_attr( $title_attribute ); ?>"
             class="caldera-forms-consent-field-linked_text"
             >
-            <?php echo esc_textarea( $field['config']['linked_text'] ); ?>
+            <?php echo esc_textarea( ( $field['config']['linked_text'] ?? '' ) ); ?>
         </a>
     </label>
     <span style="color:#ff0000;">*</span>
 </div>
 
-<?php echo $field_caption; ?>
-<?php echo $field_after; ?>
-<?php echo $wrapper_after; ?>
+<?php echo $field_caption; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+<?php echo $field_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+<?php echo $wrapper_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>

@@ -10,7 +10,7 @@
  */
 abstract class Caldera_Forms_Object {
 
-	public function __construct( stdClass $obj = null ) {
+	public function __construct( ?stdClass $obj = null ) {
 		if( null !== $obj ){
 			$this->set_form_object( $obj );
 		}
@@ -95,7 +95,7 @@ abstract class Caldera_Forms_Object {
 			}
 
 			if( ! $serialize_arrays && is_serialized( $value ) ){
-				$value = unserialize( $value );
+				$value = unserialize( $value, array( 'allowed_classes' => false ) );
 			}
 
 			$vars[ $property ] = $value;
@@ -130,7 +130,7 @@ abstract class Caldera_Forms_Object {
 		 * @param Caldera_Forms_Object $obj Current class object
 		 * @param string $class Name of class
 		 */
-		return apply_filters( $filter_name, $value, $this, get_class( $this ) );
+		return apply_filters( $filter_name, $value, $this, get_class( $this ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Filter name is built from the prefixed Caldera Forms object filter names; public API kept for backward compatibility with add-ons.
 
 	}
 

@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
 	<label for="{{_id}}_default">
         <?php esc_html_e('Default', 'caldera-forms'); ?>
@@ -44,7 +45,7 @@
                 <?php esc_html_e('Decade', 'caldera-forms'); ?>
             </option>
         </select>
-        <p class="description" id="{{_id}}_startview-description"><?php _e('The starting view of the date picker (month, year, decade)', 'caldera-forms'); ?></p>
+        <p class="description" id="{{_id}}_startview-description"><?php esc_html_e('The starting view of the date picker (month, year, decade)', 'caldera-forms'); ?></p>
     </div>
 </div>
 <div class="caldera-config-group">

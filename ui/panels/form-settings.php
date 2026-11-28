@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from ui/edit.php (inside Caldera_Forms_Admin::render_admin()) or Caldera_Forms_Admin_Panel::panel_html().
 /**
  * Form Settings panel
  *
@@ -21,7 +26,7 @@
 			<?php esc_html_e( 'Form Name', 'caldera-forms' ); ?>
 		</label>
 		<div class="caldera-config-field">
-			<input id="cf-form-name"type="text" class="field-config required" name="config[name]" value="<?php esc_attr_e( $element[ 'name' ] ); ?>" style="width:500px;" required="required">
+			<input id="cf-form-name"type="text" class="field-config required" name="config[name]" value="<?php echo esc_attr( $element[ 'name' ] ); ?>" style="width:500px;" required="required">
 		</div>
 	</div>
 
@@ -64,7 +69,7 @@
 		</label>
 		<div class="caldera-config-field">
 			<textarea id="cf-success-message" class="field-config block-input magic-tag-enabled required" name="config[success]" required="required" aria-describedby="cf-success-message-description"><?php if ( ! empty( $element[ 'success' ] ) ) {
-					esc_html_e( $element[ 'success' ] );
+					echo esc_html( $element[ 'success' ] );
 				} else {
 					esc_html_e( 'Form has been successfully submitted. Thank you.', 'caldera-forms' );
 				} ?>
@@ -194,7 +199,7 @@
 						<label for="<?php echo esc_attr( $id ); ?>">
 							<input id="<?php echo esc_attr( $id ); ?>" type="checkbox"
 							       class="field-config form_role_role_check gen_role_check"
-							       data-set="form_role" name="config[pin_roles][access_role][<?php echo $role; ?>]"
+							       data-set="form_role" name="config[pin_roles][access_role][<?php echo esc_attr( $role ); ?>]"
 							       value="1" <?php if ( ! empty( $element[ 'pin_roles' ][ 'access_role' ][ $role ] ) ) {
 								echo 'checked="checked"';
 							} ?>>
@@ -269,11 +274,11 @@
         <div class="caldera-config-field">
             <select id="cf-gravatar-field" aria-describedby="cf-gravatar-field-description" style="width:500px;" class="field-config caldera-field-bind" name="config[avatar_field]"
                     data-exclude="system" data-default="<?php if ( ! empty( $element[ 'avatar_field' ] ) ) {
-                echo $element[ 'avatar_field' ];
+                echo esc_attr( $element[ 'avatar_field' ] );
             } ?>" data-type="email">
                 <?php
                 if ( ! empty( $element[ 'avatar_field' ] ) ) {
-                    echo '<option value="' . $element[ 'avatar_field' ] . '"></option>';
+                    echo '<option value="' . esc_attr( $element[ 'avatar_field' ] ) . '"></option>';
                 }
                 ?>
             </select>

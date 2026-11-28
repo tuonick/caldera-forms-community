@@ -6,7 +6,7 @@ namespace calderawp\calderaforms\cf2\Services;
 
 use calderawp\calderaforms\cf2\CalderaFormsV2Contract;
 use calderawp\calderaforms\cf2\Jobs\DatabaseConnection;
-use WP_Queue\Queue;
+use calderawp\calderaforms\cf2\Jobs\Queue;
 
 class QueueService extends Service
 {

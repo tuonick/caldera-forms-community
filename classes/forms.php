@@ -133,6 +133,7 @@ class Caldera_Forms_Forms
         }
 
         // remove submit on editing
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display option for the entry editor modal; no state change.
         if (!empty($_GET['modal']) && $_GET['modal'] == 'view_entry' && !empty($_GET['group']) && $_GET['group'] == 'editentry') {
             if (!empty($form['fields'])) {
                 foreach ($form['fields'] as $field_id => $field) {
@@ -158,6 +159,7 @@ class Caldera_Forms_Forms
      */
     public static function get_forms($with_details = false, $internal_only = false, $orderby = false)
     {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only clears the plugin form cache; no data is modified.
         if (isset($_GET['cf-cache-clear'])) {
             self::clear_cache();
         }
@@ -513,7 +515,7 @@ class Caldera_Forms_Forms
             }
         }
 
-        $data['_last_updated'] = date('r');
+        $data['_last_updated'] = gmdate('r');
         $data['version'] = CFCORE_VER;
 
         /**

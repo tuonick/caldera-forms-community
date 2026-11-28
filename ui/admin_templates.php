@@ -1,3 +1,7 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
+<?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms_Admin::get_admin_templates().
+?>
 <script type="text/html" id="bulk-actions-active-tmpl">
 	<option selected="selected" value="">
 		<?php esc_html_e( 'Bulk Actions', 'caldera-forms' ); ?>

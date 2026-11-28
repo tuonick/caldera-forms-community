@@ -2,6 +2,7 @@
 if( ! defined( 'ABSPATH' ) ){
 	exit;
 }
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms_Entry_Viewer::full_viewer().
 
 if( ! isset( $with_toolbar ) ){
 	$with_toolbar = true;

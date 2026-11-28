@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
 	<label for="{{_id}}_increment-start">
         <?php esc_html_e( 'Increment Start', 'caldera-forms' ); ?>
@@ -18,7 +19,7 @@
 </div>
 <div class="caldera-config-group">
 	<label for="{{_id}}_increment-field">
-        <?php echo __( 'Increment Field', 'caldera-forms' ); ?>
+        <?php echo esc_html__( 'Increment Field', 'caldera-forms' ); ?>
     </label>
 	<div class="caldera-config-field">
 		{{{_field slug="field" type="hidden" exclude="system,variables" }}}

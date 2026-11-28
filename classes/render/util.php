@@ -58,7 +58,7 @@ class Caldera_Forms_Render_Util {
 	public static function get_current_form_count(){
 		global $current_form_count;
 		if( null === $current_form_count  ){
-			$current_form_count = 0;
+			$current_form_count = 0; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		}
 
 		return absint( $current_form_count );

@@ -32,6 +32,7 @@ class ReplyTo implements \jsonSerializable
         return $this->email;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -68,6 +69,7 @@ class ClickTracking implements \jsonSerializable
         return $this->enable_text;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -105,6 +107,7 @@ class OpenTracking implements \jsonSerializable
         return $this->substitution_tag;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -164,6 +167,7 @@ class SubscriptionTracking implements \jsonSerializable
         return $this->substitution_tag;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -247,6 +251,7 @@ class Ganalytics implements \jsonSerializable
         return $this->utm_campaign;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -310,6 +315,7 @@ class TrackingSettings implements \jsonSerializable
         return $this->ganalytics;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -349,6 +355,7 @@ class BccSettings implements \jsonSerializable
         return $this->email;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -375,6 +382,7 @@ class BypassListManagement implements \jsonSerializable
         return $this->enable;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -422,6 +430,7 @@ class Footer implements \jsonSerializable
         return $this->html;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -448,6 +457,7 @@ class SandBoxMode implements \jsonSerializable
     {
         return $this->enable;
     }
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -495,6 +505,7 @@ class SpamCheck implements \jsonSerializable
         return $this->post_to_url;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -566,6 +577,7 @@ class MailSettings implements \jsonSerializable
         return $this->spam_check;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -606,6 +618,7 @@ class ASM implements \jsonSerializable
         return $this->groups_to_display;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -676,6 +689,7 @@ class Attachment implements \jsonSerializable
         return $this->content_id;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -722,6 +736,7 @@ class Content implements \jsonSerializable
         return $this->value;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -825,6 +840,7 @@ class Personalization implements \jsonSerializable
         return $this->send_at;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -874,6 +890,7 @@ class Email implements \jsonSerializable
         return $this->email;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(
@@ -1098,6 +1115,7 @@ class Mail implements \jsonSerializable
         return $this->reply_to;
     }
 
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return array_filter(

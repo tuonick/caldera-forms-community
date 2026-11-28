@@ -6,10 +6,8 @@ namespace calderawp\calderaforms\cf2\Services;
 
 use calderawp\calderaforms\cf2\CalderaFormsV2Contract;
 use calderawp\calderaforms\cf2\Jobs\DatabaseConnection;
+use calderawp\calderaforms\cf2\Jobs\Queue;
 use calderawp\calderaforms\cf2\Jobs\Scheduler;
-
-use WP_Queue\Queue;
-use WP_Queue\QueueManager;
 
 class QueueSchedulerService extends Service
 {

@@ -46,8 +46,8 @@ class Caldera_Forms_Entry_UI {
 	public function view_entry(){
 		if( isset( $_POST, $_POST[ 'nonce' ], $_POST[ 'entry'], $_POST[ 'form' ] ) ){
 
-			$form = Caldera_Forms_Forms::get_form( strip_tags( $_POST[ 'form' ] ) );
-			if( ! current_user_can( Caldera_Forms::get_manage_cap( 'entry-view', $form )  ) || ! wp_verify_nonce( $_POST[ 'nonce' ], 'cf_view_entry' ) ){
+			$form = Caldera_Forms_Forms::get_form( wp_strip_all_tags( sanitize_text_field( wp_unslash( $_POST[ 'form' ] ) ) ) );
+			if( ! current_user_can( Caldera_Forms::get_manage_cap( 'entry-view', $form )  ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ), 'cf_view_entry' ) ){
 				wp_send_json_error( $_POST );
 			}
 
@@ -81,17 +81,18 @@ class Caldera_Forms_Entry_UI {
 	 */
 	public function view_entries(){
 		if( ! isset( $_POST[ 'page' ], $_POST[ 'form' ], $_POST[ 'nonce' ] ) ){
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Echoes the rejected request in an error response; no state change.
 			wp_send_json_error( $_POST );
 		}
 
-		$form = Caldera_Forms_Forms::get_form( strip_tags( $_POST[ 'form' ] ) );
+		$form = Caldera_Forms_Forms::get_form( wp_strip_all_tags( sanitize_text_field( wp_unslash( $_POST[ 'form' ] ) ) ) );
 
-		if( ! current_user_can( Caldera_Forms::get_manage_cap( 'entry-view', $form ) ) || ! wp_verify_nonce( $_POST['nonce' ], 'view_entries' ) ){
+		if( ! current_user_can( Caldera_Forms::get_manage_cap( 'entry-view', $form ) ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce' ] ) ), 'view_entries' ) ){
 			wp_send_json_error( $_POST );
 		}
 
 
-		if ( isset( $_POST[ 'page' ] ) && 0 < $_POST[ 'page' ] ) {
+		if ( isset( $_POST[ 'page' ] ) && 0 < sanitize_text_field( wp_unslash( $_POST[ 'page' ] ) ) ) {
 			$page = absint( $_POST[ 'page' ] );
 		}else{
 			$page = 1;
@@ -108,7 +109,7 @@ class Caldera_Forms_Entry_UI {
 		}
 
 		if ( isset( $_POST[ 'status' ] ) ) {
-			$status = strip_tags( $_POST[ 'status' ] );
+			$status = wp_strip_all_tags( sanitize_text_field( wp_unslash( $_POST[ 'status' ] ) ) );
 		}else{
 			$status = 'active';
 		}
@@ -193,12 +194,12 @@ class Caldera_Forms_Entry_UI {
 		}
 
 		if( current_user_can( 'edit_others_posts' ) ){
-			echo '{{#if ../../is_active}}<button class="hidden button button-small cfajax-trigger edit-entry-btn" id="edit-entry-{{_entry_id}}" data-active-class="current-edit" data-static="true" data-load-class="spinner" ' . $editor_buttons . ' data-modal-element="div" data-group="editentry" data-entry="{{_entry_id}}" data-form="{{../../form}}" data-request="' . esc_url( Caldera_Forms::get_submit_url() ) . '{{../../form}}/{{_entry_id}}/' . $separator . 'cf-api={{../../form}}" data-method="get" data-modal="view_entry" data-modal-width="700" data-modal-height="auto" data-modal-title="' . esc_attr__( 'Editing Entry ', 'caldera-forms' ) . ' #{{_entry_id}}" type="button" >' . esc_html__( 'Edit', 'caldera-forms' ) . '</button> {{/if}}';
+			echo '{{#if ../../is_active}}<button class="hidden button button-small cfajax-trigger edit-entry-btn" id="edit-entry-{{_entry_id}}" data-active-class="current-edit" data-static="true" data-load-class="spinner" ' . $editor_buttons . ' data-modal-element="div" data-group="editentry" data-entry="{{_entry_id}}" data-form="{{../../form}}" data-request="' . esc_url( Caldera_Forms::get_submit_url() ) . '{{../../form}}/{{_entry_id}}/' . $separator . 'cf-api={{../../form}}" data-method="get" data-modal="view_entry" data-modal-width="700" data-modal-height="auto" data-modal-title="' . esc_attr__( 'Editing Entry ', 'caldera-forms' ) . ' #{{_entry_id}}" type="button" >' . esc_html__( 'Edit', 'caldera-forms' ) . '</button> {{/if}}'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- data-modal-buttons attribute built above from the caldera_forms_entry_editor_buttons filter; $separator is a literal ? or &.
 		}
 		
-		echo '{{#if ../../is_active}}<button class="button button-small ajax-trigger view-entry-btn" onClick="baldrickTriggers()" id="view-entry-{{_entry_id}}" data-active-class="current-view"  data-static="true" data-load-class="spinner" ' . $viewer_buttons . ' data-group="viewentry" data-entry="{{_entry_id}}" data-form="{{../../form}}" data-action="get_entry" data-modal="view_entry" data-modal-width="700" data-modal-height="700" data-modal-title="' . esc_attr__('Entry', 'caldera-forms' ) . ' #{{_entry_id}}" data-template="#view-entry-tmpl" type="button" data-nonce="' .  wp_create_nonce( 'cf_view_entry'  ) . '">' . esc_html__( 'View', 'caldera-forms' ) . '</button> {{/if}}';
+		echo '{{#if ../../is_active}}<button class="button button-small ajax-trigger view-entry-btn" onClick="baldrickTriggers()" id="view-entry-{{_entry_id}}" data-active-class="current-view"  data-static="true" data-load-class="spinner" ' . $viewer_buttons . ' data-group="viewentry" data-entry="{{_entry_id}}" data-form="{{../../form}}" data-action="get_entry" data-modal="view_entry" data-modal-width="700" data-modal-height="700" data-modal-title="' . esc_attr__('Entry', 'caldera-forms' ) . ' #{{_entry_id}}" data-template="#view-entry-tmpl" type="button" data-nonce="' .  esc_attr( wp_create_nonce( 'cf_view_entry'  ) ) . '">' . esc_html__( 'View', 'caldera-forms' ) . '</button> {{/if}}'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- data-modal-buttons attribute built above from the caldera_forms_entry_viewer_buttons filter.
 		if( current_user_can( 'delete_others_posts' ) ){
-			echo '<button type="button" class="button button-small ajax-trigger" data-load-class="active" data-panel="{{#if ../../is_trash}}trash{{/if}}{{#if ../../is_active}}active{{/if}}" data-do="{{#if ../../is_trash}}active{{/if}}{{#if ../../is_active}}trash{{/if}}" data-callback="cf_refresh_view" data-form="{{../../form}}" data-active-class="disabled" data-group="row{{_entry_id}}" data-load-element="#entry_row_{{_entry_id}}" data-action="cf_bulk_action" data-items="{{_entry_id}}">{{#if ../../is_trash}}' . __('Restore', 'caldera-forms' ) . '{{/if}}{{#if ../../is_active}}' . esc_html_x( 'Trash', 'Verb: Action of moving to trash', 'caldera-forms' ) . '{{/if}}</button>';
+			echo '<button type="button" class="button button-small ajax-trigger" data-load-class="active" data-panel="{{#if ../../is_trash}}trash{{/if}}{{#if ../../is_active}}active{{/if}}" data-do="{{#if ../../is_trash}}active{{/if}}{{#if ../../is_active}}trash{{/if}}" data-callback="cf_refresh_view" data-form="{{../../form}}" data-active-class="disabled" data-group="row{{_entry_id}}" data-load-element="#entry_row_{{_entry_id}}" data-action="cf_bulk_action" data-items="{{_entry_id}}">{{#if ../../is_trash}}' . esc_html__('Restore', 'caldera-forms' ) . '{{/if}}{{#if ../../is_active}}' . esc_html_x( 'Trash', 'Verb: Action of moving to trash', 'caldera-forms' ) . '{{/if}}</button>';
 		}
 
 		if ( current_user_can( Caldera_Forms::get_manage_cap( 'resend-email' ) ) ) {

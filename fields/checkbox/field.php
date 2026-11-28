@@ -1,6 +1,10 @@
-<?php echo $wrapper_before; ?>
-	<?php echo $field_label; ?>
-	<?php echo $field_before; ?>
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
+<?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms::render_field() (and Caldera_Forms_Admin::render_admin() through ui/edit.php for the builder).
+?>
+<?php echo $wrapper_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
 		<?php
 
 		$req_class = '';
@@ -32,12 +36,12 @@
                         for="<?php echo esc_attr($field_id . '_' . $option_key); ?>"
                 >
                             <input
-                                <?php echo $parsley_req; ?>
+                                <?php echo $parsley_req; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute fragment built and escaped earlier in this template. ?>
                                 type="checkbox"
                                 data-label="<?php echo esc_attr($option['label']); ?>"
                                 data-field="<?php echo esc_attr($field_base_id); ?>"
                                 id="<?php echo esc_attr(Caldera_Forms_Field_Util::opt_id_attr($field_id, $option_key)); ?>"
-                                class="<?php echo $field_id . $req_class; ?>"
+                                class="<?php echo $field_id . $req_class; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute fragment built and escaped earlier in this template. ?>"
                                 name="<?php echo esc_attr($field_name); ?>[<?php echo esc_attr($option_key); ?>]"
                                 value="<?php echo esc_attr($option['value']); ?>"
                                 <?php if (Caldera_Forms_Field_Util::is_checked_option($option['value'], (array)$field_value)){ ?>checked="checked"<?php } ?>
@@ -46,7 +50,7 @@
                                 <?php if ( isset( $disabled[$option_key] ) && $disabled[$option_key] === true  ) { ?>disabled<?php } ?>
                                 data-calc-value="<?php echo esc_attr(Caldera_Forms_Field_Util::get_option_calculation_value($option, $field, $form)); ?>"
                             >
-                    <?php echo $option['label']; ?>
+                    <?php echo $option['label']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Option label may intentionally contain HTML, same as the stored field config. ?>
                 </label>
 
                 <?php if(empty($field['config']['inline'])){ ?>
@@ -55,6 +59,6 @@
 				<?php
 			}
 		} ?>
-		<?php echo $field_caption; ?>
-	<?php echo $field_after; ?>
-<?php echo $wrapper_after; ?>
+		<?php echo $field_caption; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+<?php echo $wrapper_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>

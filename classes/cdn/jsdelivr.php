@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * CDN integrations for jsdelivr
  *
@@ -54,7 +58,7 @@ class Caldera_Forms_CDN_Jsdelivr extends Caldera_Forms_CDN {
 	 * @since 1.5.3
 	 */
 	public function radar_tag(){
-		echo '<script async src="' . $this->protocol . '//radar.cedexis.com/1/11475/radar.js"></script>';
+		echo '<script async src="' . esc_attr( $this->protocol ) . '//radar.cedexis.com/1/11475/radar.js"></script>'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Third-party async radar beacon printed in wp_footer; wp_enqueue_script would change the markup.
 	}
 
 

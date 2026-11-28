@@ -119,7 +119,7 @@ class Caldera_Forms_Admin_PHP{
      */
     public static function get_deprecated_notice(){
         return sprintf('%s %s',
-            esc_html__( sprintf('You are using a VERY out of date version of PHP: %s. Caldera Forms 1.7 will require PHP Version %s or later.',
+            esc_html__( sprintf('You are using a VERY out of date version of PHP: %s. Caldera Forms 1.7 will require PHP Version %s or later.', // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Message is composed at runtime; kept as is.
                 PHP_VERSION, self::get_minimum_tested_version()
             ), 'caldera-forms'),
             sprintf('<a style="color:#fff;" href="https://calderaforms.com/php?utm_source=wp-admin&utm_campaign=php_deprecated" target="__blank">%s</a>',

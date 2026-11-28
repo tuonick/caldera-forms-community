@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Block: Caldera Forms
  */
@@ -101,7 +105,7 @@ function caldera_forms_register_block(){
         return;
     }
 	$script = Caldera_Forms_Render_Assets::make_slug('blocks');
-	wp_register_script($script, Caldera_Forms_Render_Assets::make_url('blocks'), [
+	wp_register_script($script, Caldera_Forms_Render_Assets::make_url('blocks'), [ // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter -- Scripts are registered for the head on purpose; moving them to the footer would change load order.
 		'wp-components',
 		'wp-blocks',
 		'wp-editor',

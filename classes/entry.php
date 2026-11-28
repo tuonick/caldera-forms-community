@@ -94,7 +94,7 @@ class Caldera_Forms_Entry {
 	 * @param int|bool $entry_id Optional. Passing ID will load saved entry, leave false, the default when creating new entry.
 	 * @param Caldera_Forms_Entry_Entry $entry Optional. Entry object.
 	 */
-	public function __construct( array $form, $entry_id = false, Caldera_Forms_Entry_Entry $entry = null ) {
+	public function __construct( array $form, $entry_id = false, ?Caldera_Forms_Entry_Entry $entry = null ) {
 		$this->form = $form;
 		if( null !== $entry ){
 			if( null != $entry->id ){
@@ -277,7 +277,9 @@ class Caldera_Forms_Entry {
 		$wpdb = $this->get_wpdb();
         if ( $wpdb ) {
             $table = $wpdb->prefix . 'cf_form_entries';
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
             $sql = $wpdb->prepare("SELECT * FROM $table WHERE `id` = %d AND `form_id` = %s", $this->entry_id, $this->form['ID']);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
             $results = $wpdb->get_results($sql);
             if (!empty($results)) {
                 $this->found = true;
@@ -299,7 +301,9 @@ class Caldera_Forms_Entry {
 		$wpdb = $this->get_wpdb();
         if ( $wpdb ) {
             $table = $wpdb->prefix . 'cf_form_entry_values';
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
             $sql = $wpdb->prepare("SELECT * FROM $table WHERE `entry_id` = %d", $this->entry_id);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
             $results = $wpdb->get_results($sql);
             if (!empty($results)) {
                 foreach ($results as $result) {
@@ -319,7 +323,9 @@ class Caldera_Forms_Entry {
 		$wpdb = $this->get_wpdb();
         if ( $wpdb ) {
             $table = $wpdb->prefix . 'cf_form_entry_meta';
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
             $sql = $wpdb->prepare("SELECT * FROM $table WHERE `entry_id` = %d", $this->entry_id);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
             $results = $wpdb->get_results($sql);
             if (!empty($results)) {
                 foreach ($results as $result) {
@@ -380,6 +386,7 @@ class Caldera_Forms_Entry {
 
 		$wpdb = $this->get_wpdb();
         if ( $wpdb ) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
             $wpdb->update($wpdb->prefix . 'cf_form_entries', array('status' => $status), array('id' => $this->entry_id));
         }
 	}
@@ -428,9 +435,11 @@ class Caldera_Forms_Entry {
 		}
         if ( $wpdb ) {
             if (!$this->entry_id) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table, result must be fresh.
                 $wpdb->insert($wpdb->prefix . 'cf_form_entries', $this->entry->to_array());
                 $this->entry_id = $this->entry->id = $wpdb->insert_id;
             } else {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
                 $wpdb->update($wpdb->prefix . 'cf_form_entries', $this->entry->to_array(), array(
                     'id' => $this->entry_id
                 ));
@@ -478,6 +487,7 @@ class Caldera_Forms_Entry {
         if( $wpdb ) {
             $data = $meta->to_array();
             unset( $data[ 'id' ] );
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table, result must be fresh.
             $wpdb->insert( $wpdb->prefix . 'cf_form_entry_meta',  $data );
             $meta->meta_id = $wpdb->insert_id;
             return $meta;

@@ -386,7 +386,7 @@
 		e.preventDefault();
 		$(this).calderaModal();
 	});
-	$(window).load( function(){
+	$(window).on('load', function(){
 		$('[data-modal][data-autoload]').each( function(){
 			$( this ).calderaModal();
 		});

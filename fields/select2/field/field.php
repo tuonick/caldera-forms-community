@@ -1,5 +1,10 @@
 <?php 
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms::render_field() (and Caldera_Forms_Admin::render_admin() through ui/edit.php for the builder).
+
 $bound = null;
 if( !empty( $field['config']['advanced_populate']['filter'] ) ){
 	preg_match_all("/%(.+?)%/", $field['config']['advanced_populate']['filter'], $hastags);
@@ -24,8 +29,10 @@ if( empty( $field['config']['color'] ) ){
 	$field['config']['color'] = '#8f8f8f';
 }
 
-	echo $wrapper_before;
+	echo $wrapper_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure).
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only prefill of the field value from the query string.
 	if ( isset( $field[ 'slug' ] ) && isset( $_GET[ $field[ 'slug' ] ] ) ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only prefill of the field value from the query string. Value is sanitized by Caldera_Forms_Sanitize::sanitize().
 		$field_value = Caldera_Forms_Sanitize::sanitize( $_GET[ $field[ 'slug' ] ] );
 	}
 
@@ -41,10 +48,10 @@ if( empty( $field['config']['color'] ) ){
 	}
 
 ?>
-	<?php echo $field_label; ?>
-	<?php echo $field_before; ?>
+	<?php echo $field_label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
 		<?php if( empty( $bound ) ){ ?>
-		<select <?php echo $field_placeholder; ?> id="<?php echo esc_attr( $field_id ); ?>" <?php echo $multi; ?> data-select-two="true" data-field="<?php echo esc_attr( $field_base_id ); ?>" class="<?php echo esc_attr( $field_class ); ?>" name="<?php echo esc_attr( $field_name ); ?>" <?php echo $field_required; ?> <?php echo $placeholder; ?>>
+		<select <?php echo $field_placeholder; ?> id="<?php echo esc_attr( $field_id ); ?>" <?php echo $multi; ?> data-select-two="true" data-field="<?php echo esc_attr( $field_base_id ); ?>" class="<?php echo esc_attr( $field_class ); ?>" name="<?php echo esc_attr( $field_name ); ?>" <?php echo $field_required; ?> <?php echo $placeholder; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure); Attribute fragment built and escaped earlier in this template. ?>>
 		<?php
 
 		if(!empty($field['config']['option'])){
@@ -70,40 +77,40 @@ if( empty( $field['config']['color'] ) ){
 					value="<?php echo esc_attr( $option['value'] ); ?>"
 					<?php if ( isset( $disabled[$option_key] ) && $disabled[$option_key] === true ) { ?>disabled<?php } ?>
 					<?php if( in_array( $option['value'] , (array) $field_value ) ){ ?>selected="selected"<?php } ?>>
-					<?php echo $option['label']; ?>
+					<?php echo $option['label']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Option label may intentionally contain HTML, same as the stored field config. ?>
 				</option>
 				<?php
 			}
 		} ?>
 		</select>
 		<?php }else{ ?>
-		<input type="text" data-select-two="true" id="<?php echo esc_attr( $field_id ); ?>" data-field="<?php echo esc_attr( $field_base_id ); ?>" name="<?php echo esc_attr( $field_name ); ?>[]" multiple="multiple" value="<?php echo htmlentities( $field_value ); ?>">
+		<input type="text" data-select-two="true" id="<?php echo esc_attr( $field_id ); ?>" data-field="<?php echo esc_attr( $field_base_id ); ?>" name="<?php echo esc_attr( $field_name ); ?>[]" multiple="multiple" value="<?php echo htmlentities( $field_value ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value passed through htmlentities(). ?>">
 		<?php } ?>
-		<?php echo $field_caption; ?>
-	<?php echo $field_after; ?>
-<?php echo $wrapper_after; ?>
+		<?php echo $field_caption; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<?php echo $field_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+<?php echo $wrapper_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
 
 <?php
 ob_start();
 ?>
 <style>
-#s2id_<?php echo $field_id; ?>.ccselect2-container.ccselect2-dropdown-open .ccselect2-choice,
-#s2id_<?php echo $field_id; ?>.ccselect2-container.ccselect2-dropdown-open .ccselect2-choices,
-.s2id_<?php echo $field_id; ?>.ccselect2-drop-active,
-.s2id_<?php echo $field_id; ?>.ccselect2-drop.ccselect2-drop-above.ccselect2-drop-active,
-.s2id_<?php echo $field_id; ?>.ccselect2-container-active .ccselect2-choice,
-.s2id_<?php echo $field_id; ?>.ccselect2-container-active .ccselect2-choices,
-.s2id_<?php echo $field_id; ?>.ccselect2-dropdown-open.ccselect2-drop-above .ccselect2-choice,
-.s2id_<?php echo $field_id; ?>.ccselect2-dropdown-open.ccselect2-drop-above .ccselect2-choices,
-.s2id_<?php echo $field_id; ?>.ccselect2-container-multi.ccselect2-container-active .ccselect2-choices,
-.s2id_<?php echo $field_id; ?>.ccselect2-container-multi .ccselect2-choices .ccselect2-search-choice-focus{
-    border-color: <?php echo $field['config']['border']; ?> !important;
+#s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-container.ccselect2-dropdown-open .ccselect2-choice,
+#s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-container.ccselect2-dropdown-open .ccselect2-choices,
+.s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-drop-active,
+.s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-drop.ccselect2-drop-above.ccselect2-drop-active,
+.s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-container-active .ccselect2-choice,
+.s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-container-active .ccselect2-choices,
+.s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-dropdown-open.ccselect2-drop-above .ccselect2-choice,
+.s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-dropdown-open.ccselect2-drop-above .ccselect2-choices,
+.s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-container-multi.ccselect2-container-active .ccselect2-choices,
+.s2id_<?php echo esc_html( $field_id ); ?>.ccselect2-container-multi .ccselect2-choices .ccselect2-search-choice-focus{
+    border-color: <?php echo esc_html( $field['config']['border'] ); ?> !important;
 }
-.s2id_<?php echo $field_id; ?> .ccselect2-results .ccselect2-highlighted,
-.s2id_<?php echo $field_id; ?> .ccselect2-container-multi .ccselect2-choices .ccselect2-search-choice-focus{
-	background: <?php echo $field['config']['color']; ?> !important;
+.s2id_<?php echo esc_html( $field_id ); ?> .ccselect2-results .ccselect2-highlighted,
+.s2id_<?php echo esc_html( $field_id ); ?> .ccselect2-container-multi .ccselect2-choices .ccselect2-search-choice-focus{
+	background: <?php echo esc_html( $field['config']['color'] ); ?> !important;
 }
-.has-error .s2id_<?php echo $field_id; ?> .ccselect2-container .ccselect2-choice {
+.has-error .s2id_<?php echo esc_html( $field_id ); ?> .ccselect2-container .ccselect2-choice {
 	border-color: #dd4b39 !important;
 	background-color: #f2dede !important;
 	background-image: none;
@@ -147,7 +154,7 @@ window.addEventListener('DOMContentLoaded', function(){
 	if( ! empty( $form[ 'grid_object' ] ) && is_object( $form[ 'grid_object' ] ) ){
 		$form[ 'grid_object' ]->append( $script_template, $field[ 'grid_location' ] );
 	}else{
-		echo $script_template;
+		echo $script_template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Inline script/markup captured from this template (ob_get_clean) and printed as is.
 	}
 
 

@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 use \calderawp\calderaforms\pro\container;
 use \calderawp\calderaforms\pro\admin\scripts;
@@ -59,6 +62,7 @@ function caldera_forms_pro_drop_tables()
 	global $wpdb;
 	$table_name = $wpdb->prefix . 'cf_pro_messages';
 	$sql = "DROP TABLE IF EXISTS $table_name";
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Dropping the plugin own table on uninstall; table name from $wpdb->prefix.
 	$wpdb->query($sql);
 	delete_option('cf_pro_db_v');
 }
@@ -114,6 +118,7 @@ function caldera_forms_pro_db_delta_2()
 
 		global $wpdb;
 		$sql = sprintf("UPDATE `%s` SET `autoload`='no' WHERE %s", $wpdb->options, $where);
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- One-off migration of options to non-autoloaded; option names come from the stored forms registry.
 		$wpdb->get_results($sql);
 
 	}
@@ -134,7 +139,7 @@ function caldera_forms_pro_app_url()
 		/**
 		 * Default URL for CF Pro DocSearchApp
 		 */
-		define('CF_PRO_APP_URL', 'https://app.calderaformspro.com');
+		define('CF_PRO_APP_URL', 'https://app.calderaformspro.com'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public API kept for backward compatibility with add-ons.
 
 	}
 
@@ -201,7 +206,7 @@ function caldera_forms_pro_link_html($form, $link)
 	 * @param string $message Link message
 	 * @param array $form Form config
 	 */
-	$message = apply_filters('caldera_forms_pro_link_message', __('Download Form Entry As PDF', 'caldera-forms', $form),
+	$message = apply_filters('caldera_forms_pro_link_message', __('Download Form Entry As PDF', 'caldera-forms'),
 		$form);
 
 	/**

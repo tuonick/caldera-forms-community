@@ -49,12 +49,15 @@ class Caldera_Forms_Admin_Resend {
 	 *
 	 */
 	public static function watch_for_resend(){
-		if( isset( $_GET[ '_cf_resend' ], $_GET[ 'e' ], $_GET[ 'f' ] ) && self::verify_nonce($_GET[ '_cf_resend' ]  ) ){
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The resend link is protected by its own nonce (_cf_resend), verified in the same condition.
+		if( isset( $_GET[ '_cf_resend' ], $_GET[ 'e' ], $_GET[ 'f' ] ) && self::verify_nonce(sanitize_text_field( wp_unslash( $_GET[ '_cf_resend' ] ) )  ) ){
 			if ( ! current_user_can( Caldera_Forms::get_manage_cap( 'resend-email' ) ) ) {
 				return;
 			}
-			$form = Caldera_Forms_Forms::get_form( $_GET[ 'f' ] );
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The resend link is protected by its own nonce (_cf_resend), verified in the same condition.
+			$form = Caldera_Forms_Forms::get_form( sanitize_text_field( wp_unslash( $_GET[ 'f' ] ) ) );
 			if( is_array( $form ) ){
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The resend link is protected by its own nonce (_cf_resend), verified in the same condition.
 				$resender = new Caldera_Forms_Email_Resend( absint( $_GET[ 'e' ] ), $form  );
 
 				$resender->resend();

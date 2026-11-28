@@ -5,7 +5,14 @@ namespace WP_Queue\Connections;
 use Exception;
 use WP_Queue\Job;
 
+/**
+ * A minimal implementation of the ConnectionInterface that handles a pushed
+ * Job immediately.
+ *
+ * Useful for local development when only wanting to debug how Job items are handled.
+ */
 class SyncConnection implements ConnectionInterface {
+
 	/**
 	 * Execute the job immediately without pushing to the queue.
 	 *
@@ -14,7 +21,7 @@ class SyncConnection implements ConnectionInterface {
 	 *
 	 * @return bool|int
 	 */
-	public function push(Job $job, $delay = 0) {
+	public function push( Job $job, $delay = 0 ) {
 		$job->handle();
 
 		return true;
@@ -36,7 +43,7 @@ class SyncConnection implements ConnectionInterface {
 	 *
 	 * @return bool
 	 */
-	public function delete($job) {
+	public function delete( $job ) {
 		return false;
 	}
 
@@ -47,7 +54,7 @@ class SyncConnection implements ConnectionInterface {
 	 *
 	 * @return bool
 	 */
-	public function release($job) {
+	public function release( Job $job ) {
 		return false;
 	}
 
@@ -59,7 +66,7 @@ class SyncConnection implements ConnectionInterface {
 	 *
 	 * @return bool
 	 */
-	public function failure($job, Exception $exception) {
+	public function failure( $job, Exception $exception ) {
 		return false;
 	}
 

@@ -96,7 +96,8 @@ class Caldera_Forms_Entry_Entries {
 			$this->query_page( $page, $status );
 		}
 
-		return $this->entries[ $status ][ $page ];
+		// PHP84-FIX: query_page() sets nothing when the page is empty (undefined key warning) => empty array, as the docblock says.
+		return isset( $this->entries[ $status ][ $page ] ) ? $this->entries[ $status ][ $page ] : array();
 	}
 
 	/**
@@ -176,8 +177,9 @@ class Caldera_Forms_Entry_Entries {
 		global $wpdb;
 		$table    = $wpdb->prefix . "cf_form_entries";
 		$offset   = ( $page - 1 ) * $this->perpage;
-		$limit    = $offset . ',' . $this->perpage;
-		$sql      = $wpdb->prepare( "SELECT * FROM $table WHERE `form_id` = %s AND `status` = %s ORDER BY `datestamp` DESC LIMIT " . $limit . ";", $this->form[ 'ID' ], $status );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
+		$sql      = $wpdb->prepare( "SELECT * FROM $table WHERE `form_id` = %s AND `status` = %s ORDER BY `datestamp` DESC LIMIT %d, %d;", $this->form[ 'ID' ], $status, $offset, $this->perpage );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 		$_entries = $wpdb->get_results( $sql );
 		if ( ! empty( $_entries ) ) {
 			$this->entries[ $status ][ $page ] = array();

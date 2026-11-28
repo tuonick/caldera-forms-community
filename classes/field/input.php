@@ -153,9 +153,9 @@ class Caldera_Forms_Field_Input extends Caldera_Forms_Field_HTML{
 			}
 		} else {
 			$mask = '(999)999-9999';
-			if( $field['config']['type'] == 'international' ){
+			if( ( $field['config']['type'] ?? '' ) == 'international' ){
 				$mask = '+99 99 999 9999';
-			}elseif ( $field['config']['type'] == 'custom' ) {
+			}elseif ( ( $field['config']['type'] ?? '' ) == 'custom' ) {
 				$mask = $field['config']['custom'];
 			}
 

@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
 	<label for="{{_id}}_placeholder">
 		<?php esc_html_e('Placeholder', 'caldera-forms'); ?></label>
@@ -39,7 +40,7 @@
 <div class="caldera-config-group">
 	<label><?php esc_html_e('Masked Input', 'caldera-forms'); ?></label>
 	<div class="caldera-config-field">
-		<label><input type="checkbox" class="field-config {{_id}}_masked" name="{{_name}}[masked]" value="1" {{#if masked}}checked="checked"{{/if}}> <?php _e('Enable input mask', 'caldera-forms'); ?></label>
+		<label><input type="checkbox" class="field-config {{_id}}_masked" name="{{_name}}[masked]" value="1" {{#if masked}}checked="checked"{{/if}}> <?php esc_html_e('Enable input mask', 'caldera-forms'); ?></label>
 	</div>
 </div>
 <div id="{{_id}}_maskwrap">

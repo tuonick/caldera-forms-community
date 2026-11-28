@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Handles settings for Caldera Forms emails
  *
@@ -138,16 +142,16 @@ class Caldera_Forms_Email_Settings {
 			wp_die();
 		}
 		
-		if( isset( $_POST[ 'nonce' ] ) && wp_verify_nonce( $_POST[ 'nonce' ], self::$nonce_action ) ){
+		if( isset( $_POST[ 'nonce' ] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ), self::$nonce_action ) ){
 			if( isset( $_POST[ 'method' ] ) ){
-				if ( self::is_allowed_method( $_POST[ 'method' ] ) ) {
-					self::$settings[ 'method' ] = $_POST[ 'method' ];
+				if ( self::is_allowed_method( sanitize_text_field( wp_unslash( $_POST[ 'method' ] ) ) ) ) {
+					self::$settings[ 'method' ] = sanitize_text_field( wp_unslash( $_POST[ 'method' ] ) );
 				}
 			}
 
 			foreach( self::allowed_apis() as $api ){
 				if( isset( $_POST[ $api ] ) && is_string( $_POST[ $api ] ) ){
-					self::save_key( $api, trim( strip_tags( $_POST[ $api ] )  ), false );
+					self::save_key( $api, trim( wp_strip_all_tags( wp_unslash( $_POST[ $api ] ) )  ), false );
 				}
 			}
 

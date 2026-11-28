@@ -18,6 +18,13 @@ namespace SendGrid;
   */
 class Response
 {
+    /** @var int|null */
+    protected $_status_code;
+    /** @var mixed */
+    protected $_body;
+    /** @var mixed */
+    protected $_headers;
+
     /**
       * Setup the response data
       *
@@ -182,7 +189,7 @@ class Client
         $response_body = substr($curl_response, $header_size);
         $response_header = substr($curl_response, 0, $header_size);
 
-        curl_close($curl);
+        // curl_close() has no effect since PHP 8.0 and is deprecated in PHP 8.5
 
         return new Response($status_code, $response_body, $response_header);
     }

@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Prepare data from processor
  *
@@ -73,6 +77,7 @@ class Caldera_Forms_Processor_Get_Data implements Caldera_Forms_Processor_Data{
 	 * @param array $form Form config
 	 */
 	protected function set_fields( $fields, $config, $form ) {
+		// translators: %s: field name
 		$message_pattern = __( '%s is required', 'caldera-forms' );
 		$default_args = array(
 			'message' => false,

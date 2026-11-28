@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Handles final saving of the form.
  *
@@ -67,10 +71,13 @@ class Caldera_Forms_Save_Final {
 							$meta_entry = array(
 								'entry_id'	 =>	$entryid,
 								'process_id' => $process_id,
+								// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Column of a custom plugin table, not post meta.
 								'meta_key'	 =>	$meta_key,
+								// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Column of a custom plugin table, not post meta.
 								'meta_value' =>	$meta_value
 							);
 
+							// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table, result must be fresh.
 							$wpdb->insert($wpdb->prefix . 'cf_form_entry_meta', $meta_entry);
 
 						}
@@ -79,6 +86,7 @@ class Caldera_Forms_Save_Final {
 				}
 
 				// update status
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 				$wpdb->update($wpdb->prefix . 'cf_form_entries', array('status' => 'active'), array( 'id' => $entryid ) );
 
 			}else{
@@ -104,9 +112,12 @@ class Caldera_Forms_Save_Final {
 							$meta_entry = array(
 								'entry_id'	 =>	$entryid,
 								'process_id' => $process_id,
+								// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Column of a custom plugin table, not post meta.
 								'meta_key'	 =>	$meta_key,
+								// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Column of a custom plugin table, not post meta.
 								'meta_value' =>	$meta_value
 							);
+							// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table, result must be fresh.
 							$wpdb->insert($wpdb->prefix . 'cf_form_entry_meta', $meta_entry);
 
 						}
@@ -158,7 +169,7 @@ class Caldera_Forms_Save_Final {
 		// add entry ID to transient data
         //This should have already been set
         //See https://github.com/CalderaWP/Caldera-Forms/issues/2295#issuecomment-371325361
-		$transdata['entry_id'] = $entryid;
+		$transdata['entry_id'] = $entryid; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		// do mailer!
 		if ( empty( $settings ) ) {
@@ -377,7 +388,7 @@ class Caldera_Forms_Save_Final {
 				}
 				fputcsv( $df, $labels, $delimiter );
 				fputcsv( $df, $submission, $delimiter );
-				fclose( $df );
+				fclose( $df ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closes a socket or in-memory/php://output CSV stream, not a filesystem file.
 				$csv     = ob_get_clean();
 
 
@@ -429,7 +440,7 @@ class Caldera_Forms_Save_Final {
 		}
 
 		if( ! $mail['html']     ){
-			$mail[ 'message' ] = strip_tags( $mail['message'] );
+			$mail[ 'message' ] = strip_tags( $mail['message'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Plain strip_tags() kept on purpose: wp_strip_all_tags() would also drop script/style bodies and trim, changing the output.
 		}
 
 		$headers = implode("\r\n", $mail['headers']);
@@ -588,7 +599,7 @@ class Caldera_Forms_Save_Final {
 	protected static function unlink_csv( $csvfile ) {
 		if ( is_array( $csvfile ) && ! empty( $csvfile[ 'file' ] ) ) {
 			if ( file_exists( $csvfile[ 'file' ] ) ) {
-				unlink( $csvfile[ 'file' ] );
+				wp_delete_file( $csvfile[ 'file' ] );
 			}
 
 		}

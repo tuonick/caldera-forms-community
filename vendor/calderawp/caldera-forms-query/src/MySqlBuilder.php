@@ -19,7 +19,7 @@ class MySqlBuilder extends \NilPortugues\Sql\QueryBuilder\Builder\MySqlBuilder
 	 *
 	 * @param PlaceholderWriter|null $writer
 	 */
-	public function setPlaceHolderWriter(PlaceholderWriter $writer = null)
+	public function setPlaceHolderWriter(?PlaceholderWriter $writer = null)
 	{
 		if ($writer) {
 			$this->placeholderWriter = $writer;

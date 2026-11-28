@@ -74,7 +74,7 @@ class Select extends AbstractBaseQuery
      * @param string $table
      * @param array  $columns
      */
-    public function __construct($table = null, array $columns = null)
+    public function __construct($table = null, ?array $columns = null)
     {
         if (isset($table)) {
             $this->setTable($table);

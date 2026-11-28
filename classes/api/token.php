@@ -49,7 +49,7 @@ class Caldera_Forms_API_Token {
 	 *
 	 * @return bool
 	 */
-	public static function check_token( $token, $form_id, WP_User $user = null ){
+	public static function check_token( $token, $form_id, ?WP_User $user = null ){
 		if (  null == $user  ) {
 			$user = get_user_by( 'ID', get_current_user_id() );
 		}

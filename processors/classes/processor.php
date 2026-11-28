@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Base class that form processor add-ons should use
  *
@@ -160,8 +164,8 @@ abstract class Caldera_Forms_Processor_Processor implements Caldera_Forms_Proces
 	 */
 	protected function setup_transata( $process_id ){
 		global $transdata;
-		$transdata[ $process_id ] = $this->data_object->get_values();
-		$transdata[ $process_id ][ 'object' ] = $this->data_object;
+		$transdata[ $process_id ] = $this->data_object->get_values(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
+		$transdata[ $process_id ][ 'object' ] = $this->data_object; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 	}
 
 

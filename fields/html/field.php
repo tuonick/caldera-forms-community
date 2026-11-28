@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms::render_field() (and Caldera_Forms_Admin::render_admin() through ui/edit.php for the builder).
 $html_template = '';
 // magics!
 $syncer = Caldera_Forms_Sync_Factory::get_object( $form, $field, Caldera_Forms_Field_Util::get_base_id( $field, null, $form )
@@ -22,7 +27,7 @@ if( $sync ){
 }else{
 	$html_template = $field[ 'config' ][ 'default' ];
 	$content = do_shortcode( Caldera_Forms::do_magic_tags( wpautop( $html_template ) ) );
-	echo '<div class="' . esc_attr( $field['config']['custom_class'] ) . '">' . $content . '</div>';
+	echo '<div class="' . esc_attr( $field['config']['custom_class'] ) . '">' . $content . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML field content is intentionally unfiltered form-admin markup (magic tags already resolved).
 }
 
 

@@ -35,6 +35,7 @@ abstract class Container implements \JsonSerializable, Arrayable, ContainerInter
 	/**
 	 * @inheritdoc
 	 */
+	#[\ReturnTypeWillChange]
 	public function jsonSerialize()
 	{
 		return $this->toArray();
@@ -78,6 +79,7 @@ abstract class Container implements \JsonSerializable, Arrayable, ContainerInter
 	/**
 	 * @inheritdoc
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetExists($offset)
 	{
 		return $this->getPimple()->offsetExists($offset);
@@ -86,6 +88,7 @@ abstract class Container implements \JsonSerializable, Arrayable, ContainerInter
 	/**
 	 * @inheritdoc
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetGet($offset)
 	{
 		return $this->getPimple()->offsetGet($offset);
@@ -95,6 +98,7 @@ abstract class Container implements \JsonSerializable, Arrayable, ContainerInter
 	/**
 	 * @inheritdoc
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetSet($offset, $value)
 	{
 		$this->getPimple()->offsetSet($offset, $value);
@@ -103,6 +107,7 @@ abstract class Container implements \JsonSerializable, Arrayable, ContainerInter
 	/**
 	 * @inheritdoc
 	 */
+	#[\ReturnTypeWillChange]
 	public function offsetUnset($offset)
 	{
 		$this->getPimple()->offsetUnset($offset);

@@ -133,7 +133,8 @@ class Caldera_Forms_Magic_Doer {
 					}
 				}
 
-				$value = str_replace( $matches[ 0 ][ $key ], $entry, $value );
+				// PHP84-FIX: null replacement is deprecated (PHP 8.1+); '' gives the same result.
+				$value = str_replace( $matches[ 0 ][ $key ], null === $entry ? '' : $entry, $value );
 			}
 
 			/**
@@ -202,7 +203,9 @@ class Caldera_Forms_Magic_Doer {
 				if ( count( $magic ) == 2 ) {
 					switch ( strtolower( $magic[ 0 ] ) ) {
 						case 'get':
+							// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Magic tag reads a request value for display; no state change.
 							if ( isset( $_GET[ $magic[ 1 ] ] ) ) {
+								// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Magic tag reads a request value for display; no state change. Value is sanitized by Caldera_Forms_Sanitize::sanitize().
 								$magic_tag = Caldera_Forms_Sanitize::sanitize( $_GET[ $magic[ 1 ] ] );
 							} else {
 								// check on referer.
@@ -214,14 +217,18 @@ class Caldera_Forms_Magic_Doer {
 							}
 							break;
 						case 'post':
+							// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Magic tag reads a submitted value; it is only output after processing (nonce verified in process_form_via_post()).
 							if ( isset( $_POST[ $magic[ 1 ] ] ) ) {
+								// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Magic tag reads a submitted value; it is only output after processing (nonce verified in process_form_via_post()). Value is sanitized by Caldera_Forms_Sanitize::sanitize().
 								$magic_tag = Caldera_Forms_Sanitize::sanitize( $_POST[ $magic[ 1 ] ] );
 							} else {
 								$magic_tag = null;
 							}
 							break;
 						case 'request':
+							// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Magic tag reads a request value for display; no state change.
 							if ( isset( $_REQUEST[ $magic[ 1 ] ] ) ) {
+								// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Magic tag reads a request value for display; no state change. Value is sanitized by Caldera_Forms_Sanitize::sanitize().
 								$magic_tag = Caldera_Forms_Sanitize::sanitize( $_REQUEST[ $magic[ 1 ] ] );
 							} else {
 								$magic_tag = null;
@@ -242,7 +249,7 @@ class Caldera_Forms_Magic_Doer {
 							}
 							break;
 						case 'date':
-							$magic_tag = get_date_from_gmt( date( 'Y-m-d H:i:s' ), $magic[ 1 ] );
+							$magic_tag = get_date_from_gmt( gmdate( 'Y-m-d H:i:s' ), $magic[ 1 ] );
 							break;
 						case 'user':
 							if ( is_user_logged_in() ) {
@@ -321,8 +328,10 @@ class Caldera_Forms_Magic_Doer {
 							$magic_tag = Caldera_Forms::get_field_data( '_entry_id', $form );
 							if ( $magic_tag === null ) {
 								// check if theres an entry
+								// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Magic tag reads a request value for display; no state change.
 								if ( ! empty( $_GET[ 'cf_ee' ] ) ) {
-									$entry = Caldera_Forms::get_entry_detail( $_GET[ 'cf_ee' ], $form );
+									// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Magic tag reads a request value for display; no state change.
+									$entry = Caldera_Forms::get_entry_detail( sanitize_text_field( wp_unslash( $_GET[ 'cf_ee' ] ) ), $form );
 									if ( ! empty( $entry ) ) {
 										$magic_tag = $entry[ 'id' ];
 									}
@@ -334,18 +343,18 @@ class Caldera_Forms_Magic_Doer {
 							break;
 						case 'ip':
 
-							$ip = $_SERVER[ 'REMOTE_ADDR' ];
+							$ip = ( isset( $_SERVER[ 'REMOTE_ADDR' ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ 'REMOTE_ADDR' ] ) ) : '' );
 							if ( ! empty( $_SERVER[ 'HTTP_CLIENT_IP' ] ) ) {
-								$ip = $_SERVER[ 'HTTP_CLIENT_IP' ];
+								$ip = sanitize_text_field( wp_unslash( $_SERVER[ 'HTTP_CLIENT_IP' ] ) );
 							} elseif ( ! empty( $_SERVER[ 'HTTP_X_FORWARDED_FOR' ] ) ) {
-								$ip = $_SERVER[ 'HTTP_X_FORWARDED_FOR' ];
+								$ip = sanitize_text_field( wp_unslash( $_SERVER[ 'HTTP_X_FORWARDED_FOR' ] ) );
 							}
 
 							$magic_tag = $ip;
 
 							break;
 						case 'ua':
-							$magic_tag = $_SERVER[ 'HTTP_USER_AGENT' ];
+							$magic_tag = ( isset( $_SERVER[ 'HTTP_USER_AGENT' ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ 'HTTP_USER_AGENT' ] ) ) : '' );
 							break;
 						case 'summary':
 							if ( ! empty( $form[ 'fields' ] ) ) {
@@ -440,7 +449,7 @@ class Caldera_Forms_Magic_Doer {
 				}
 
 				if ( $filter_value != $magics[ 1 ][ $magic_key ] ) {
-					$value = str_replace( $magics[ 0 ][ $magic_key ], $filter_value, $value );
+					$value = str_replace( $magics[ 0 ][ $magic_key ], null === $filter_value ? '' : $filter_value, $value );
 				}
 
 			}
@@ -521,7 +530,7 @@ class Caldera_Forms_Magic_Doer {
 						$entry_details[ 'meta' ][ 'processed' ][ $meta_type ] = array();
 						foreach ( $meta_block[ 'data' ] as $meta_process_id => $proces_meta_data ) {
 							foreach ( $proces_meta_data[ 'entry' ] as $process_meta_key => $process_meta_entry ) {
-								$processed_meta[ $this_form[ 'ID' ] ][ $meta_process_id ][ $process_meta_key ] = $process_meta_entry[ 'meta_value' ];
+								$processed_meta[ $this_form[ 'ID' ] ][ $meta_process_id ][ $process_meta_key ] = $process_meta_entry[ 'meta_value' ]; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 								$entry_details[ 'meta' ][ 'processed' ][ $meta_type ][ $process_meta_key ]     = $process_meta_entry[ 'meta_value' ];
 							}
 						}
@@ -631,7 +640,7 @@ class Caldera_Forms_Magic_Doer {
 		}
 
 		if( is_string( $form ) ){
-			$form = Caldera_Forms_Forms::get_form( $form );
+			$form = Caldera_Forms_Forms::get_form( $form ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		}
 
 		/**
@@ -641,7 +650,7 @@ class Caldera_Forms_Magic_Doer {
 		 *
 		 * @param array $form Form config
 		 */
-		$form = apply_filters( 'caldera_forms_magic_form', $form, $entry_id );
+		$form = apply_filters( 'caldera_forms_magic_form', $form, $entry_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		return $form;
 

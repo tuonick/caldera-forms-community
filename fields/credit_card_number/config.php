@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
 	<label for="{{_id}}_placeholder">
 		<?php esc_html_e('Placeholder', 'caldera-forms'); ?>

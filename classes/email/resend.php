@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 
 /**
  * Class Caldera_Forms_Email_Resend
@@ -56,10 +60,10 @@ class Caldera_Forms_Email_Resend {
         $this->apply_conditional_recipients();
 		
 		global  $form;
- 		$form = $this->form;
+ 		$form = $this->form; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 
 		global  $form;
-		$form = $this->form;
+		$form = $this->form; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Real global ($form, $referrer, $processed_data...) shared with processors and add-ons; public API kept for backward compatibility with add-ons.
 		/**
 		 * Runs right before email resending is sent to emailer
 		 *

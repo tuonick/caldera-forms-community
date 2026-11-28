@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * System for printing extra scripts, etc in footer, per form
  *
@@ -111,7 +115,7 @@ class Caldera_Forms_Render_Footer {
 	 * @since 1.5.0
 	 */
 	public function print_data(){
-		echo $this->get_data_as_string();
+		echo $this->get_data_as_string(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Inline scripts/markup queued by Caldera_Forms_Render_Util::add_inline_data(); built by the plugin templates.
 		$this->printed = true;
 	}
 }

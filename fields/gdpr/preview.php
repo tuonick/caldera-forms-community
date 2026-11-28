@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="preview-caldera-config-group">
 	<div class="preview-caldera-config-field">
         <div>

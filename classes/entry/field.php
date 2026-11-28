@@ -93,6 +93,7 @@ class Caldera_Forms_Entry_Field  extends Caldera_Forms_Entry_Object {
 	 */
 	public function save(){
 		global  $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table, result must be fresh.
 		$wpdb->insert( $wpdb->prefix . 'cf_form_entry_values', $this->to_array() );
 		return (int) $wpdb->insert_id;
 
@@ -109,7 +110,7 @@ class Caldera_Forms_Entry_Field  extends Caldera_Forms_Entry_Object {
 		if( is_array( $value ) ){
 			$this->value = $value;
 		}elseif( is_serialized( $value  ) ){
-			$this->value = unserialize( $value );
+			$this->value = unserialize( $value, array( 'allowed_classes' => false ) );
 		}elseif( 0 === strpos( $value, '{' ) && is_object( $_value = json_decode( $value ) ) ){
 			$this->value = (array) $_value;
 		}else{
@@ -127,7 +128,7 @@ class Caldera_Forms_Entry_Field  extends Caldera_Forms_Entry_Object {
 	protected function value_get(){
 		
 		if ( is_serialized( $this->value ) ) {
-			$this->value = unserialize( $this->value );
+			$this->value = unserialize( $this->value, array( 'allowed_classes' => false ) );
 		} elseif ( is_string( $this->value ) && 0 === strpos( $this->value, '{' ) && is_object( $_value = json_decode( $this->value ) ) ) {
 			$this->value = (array) $_value;
 		}

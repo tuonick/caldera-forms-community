@@ -162,9 +162,11 @@ abstract class Caldera_Forms_DB_Base {
 					$_meta_row = array();
 					if( isset( $meta[ $meta_key ], $meta[ $meta_key ][ 'value' ] ) ) {
 
+						// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Column of a custom plugin table, not post meta.
 						$_meta_row[ 'fields' ][ 'meta_key' ] = $meta_key;
 						$_meta_row[ 'formats' ][] = '%s';
 
+						// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Column of a custom plugin table, not post meta.
 						$_meta_row[ 'fields' ][ 'meta_value' ] = $_meta[ 'fields' ][ $meta_key ][ 'value' ];
 						$_meta_row[ 'formats' ][] = $this->meta_keys[ $meta_key ][0];
 
@@ -209,6 +211,7 @@ abstract class Caldera_Forms_DB_Base {
 		}
 		if( ! empty( $data ) ){
 			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table, result must be fresh.
 			$inserted = $wpdb->insert(
 				$this->get_table_name( $meta ),
 				$data[ 'fields' ],
@@ -237,6 +240,7 @@ abstract class Caldera_Forms_DB_Base {
 	 */
 	public function delete( $id ){
 		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 		$deleted = $wpdb->delete( $this->get_table_name(), array( 'ID' => $id ) );
 		if( false != $deleted ){
 			return true;
@@ -308,10 +312,12 @@ abstract class Caldera_Forms_DB_Base {
 			$sql = "SELECT * FROM $table_name WHERE `ID` IN(" . $this->escape_array( $id ) . ")";
 		}else{
 			$single = true;
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 			$sql = $wpdb->prepare( "SELECT * FROM $table_name WHERE `ID` = %d", absint( $id ) );
 		}
 
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 		$results = $wpdb->get_results( $sql, ARRAY_A );
 		if( ! empty( $results ) && $single ){
 			$results = $results[0];
@@ -338,9 +344,11 @@ abstract class Caldera_Forms_DB_Base {
 		if( is_array( $id ) ) {
 			$sql = "SELECT * FROM $table_name WHERE`$this->index` IN(" . $this->escape_array( $id ) . ")";
 		}else{
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 			$sql = $wpdb->prepare( "SELECT * FROM $table_name WHERE `$this->index` = %d", absint( $id ) );
 		}
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 		$results = $wpdb->get_results( $sql, ARRAY_A );
 
 		if( ! empty( $results ) && is_string( $key ) ){
@@ -459,6 +467,7 @@ abstract class Caldera_Forms_DB_Base {
 	public function highest_id(){
 		global $wpdb;
 		$table_name = $this->get_table_name();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 		$results = $wpdb->get_results(  "SELECT max(ID) FROM $table_name", ARRAY_N );
 		if( is_array( $results ) && isset( $results[0], $results[0][0] ) ) {
 			return $results[0][0];
@@ -483,7 +492,9 @@ abstract class Caldera_Forms_DB_Base {
 
 		global $wpdb;
 		$table = $this->get_table_name( true );
-		$sql = $wpdb->prepare( "SELECT * FROM $table WHERE  `meta_key` = '%s' AND `meta_value` = '%s' ", $key, $value );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
+		$sql = $wpdb->prepare( "SELECT * FROM $table WHERE  `meta_key` = %s AND `meta_value` = %s ", $key, $value );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 		$r = $wpdb->get_results( $sql, ARRAY_A );
 		return $r;
 

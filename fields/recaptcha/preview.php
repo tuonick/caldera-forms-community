@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="notice notice-error"><?php
 	printf( '<p>%s <a href="https://calderaforms.com/doc/recaptcha-field/" title="%s" target="_blank">%s</a></p>',
 		esc_html__( 'This field type is discontinued.', 'caldera-forms' ),

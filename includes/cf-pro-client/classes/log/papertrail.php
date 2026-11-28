@@ -64,12 +64,13 @@ class papertrail
 
 
 		$destination = array_combine([ 'hostname', 'port' ], explode(':', self::$destination));
-		$program = parse_url(is_multisite() ? network_site_url() : site_url(), PHP_URL_HOST);
+		$program = wp_parse_url(is_multisite() ? network_site_url() : site_url(), PHP_URL_HOST);
 		$json = json_encode($data);
 
 		if ( empty($destination) || 2 != count($destination) || empty($destination[ 'hostname' ]) ) {
 			return new WP_Error('papertrail-invalid-destination',
-				sprintf(__('Invalid Papertrail destination (%s >> %s:%s).', 'papertrail'), self::$destination,
+				/* translators: 1: destination, 2: hostname, 3: port */
+				sprintf(__('Invalid Papertrail destination (%1$s >> %2$s:%3$s).', 'caldera-forms'), self::$destination,
 					$destination[ 'hostname' ], $destination[ 'port' ]));
 		}
 
@@ -122,14 +123,16 @@ class papertrail
 			$page_info[ 'url' ] = 'https://';
 		}
 
-		$page_info[ 'url' ] .= $_SERVER[ 'HTTP_HOST' ] . $_SERVER[ 'REQUEST_URI' ];
+		$page_info[ 'url' ] .= ( isset( $_SERVER[ 'HTTP_HOST' ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ 'HTTP_HOST' ] ) ) : '' ) . ( isset( $_SERVER[ 'REQUEST_URI' ] ) ? esc_url_raw( wp_unslash( $_SERVER[ 'REQUEST_URI' ] ) ) : '' );
 
 		$page_info[ 'url' ] = explode('?', $page_info[ 'url' ]);
 		$page_info[ 'url' ] = $page_info[ 'url' ][ 0 ];
 		$page_info[ 'url' ] = explode('#', $page_info[ 'url' ]);
 		$page_info[ 'url' ] = $page_info[ 'url' ][ 0 ];
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Debug log payload of the current request; nothing is acted on.
 		$page_info[ '$_GET' ] = $_GET;
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Debug log payload of the current request; nothing is acted on.
 		$page_info[ '$_POST' ] = $_POST;
 
 		$page_info[ 'DOING_AJAX' ] = (defined('DOING_AJAX') && DOING_AJAX);

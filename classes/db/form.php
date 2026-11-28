@@ -150,12 +150,14 @@ class Caldera_Forms_DB_Form extends Caldera_Forms_DB_Base {
 	    $save_revision = apply_filters( 'caldera_forms_save_revision', true, $form_id );
 
 	    if( $save_revision ){
+		    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 		    $old_update = $wpdb->update( $table_name, array( 'type' => 'revision' ), array( 'form_id' => $form_id ) );
 		    $data[ 'config' ] = $this->prepare_config( $data[ 'config' ] );
 		    $data[ 'type' ] = 'primary';
 		    $updated = parent::create( $data );
 
 	    }else{
+	    	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 	    	$updated = $wpdb->update( $table_name,
 			    array( 'config' => $this->prepare_config( $data[ 'config' ] ) ),
 		        array( 'id' => $db_id )
@@ -181,6 +183,7 @@ class Caldera_Forms_DB_Form extends Caldera_Forms_DB_Base {
     protected function update_type( $type, $id ){
 	    global $wpdb;
 	    $table_name = $this->get_table_name();
+	    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 	    return $wpdb->update( $table_name, array( 'type' => $type ), array( 'id' => $id ) );
     }
 
@@ -218,11 +221,13 @@ class Caldera_Forms_DB_Form extends Caldera_Forms_DB_Base {
  	public function get_by_form_id( $form_id, $primary_only = true ){
  		global $wpdb;
  		$table_name = $this->get_table_name();
- 		$sql = $wpdb->prepare( "SELECT * FROM $table_name WHERE `form_id` = '%s'", $form_id );
+ 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
+ 		$sql = $wpdb->prepare( "SELECT * FROM $table_name WHERE `form_id` = %s", $form_id );
 	    if( $primary_only ){
 	    	$sql .= ' AND `type` = "primary" ORDER BY `id` DESC';
 	    }
 
+	    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 	    $found = $wpdb->get_results( $sql, ARRAY_A );
 
 	    if( empty( $found ) ){
@@ -261,6 +266,7 @@ class Caldera_Forms_DB_Form extends Caldera_Forms_DB_Base {
 	 */
     public function delete_by_form_id($form_id ){
     	global  $wpdb;
+	    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 	    $rows =  $wpdb->delete( $this->get_table_name(), array(
 	    	'form_id' => $form_id
 	    ));
@@ -298,7 +304,9 @@ class Caldera_Forms_DB_Form extends Caldera_Forms_DB_Base {
 	    $in = implode( ',', $ids );
 
 	    $table = $this->get_table_name();
+	    // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 	    $sql = $wpdb->prepare( "DELETE FROM $table WHERE `id` IN( %s )", $in );
+	    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 	    return $wpdb->query($sql);
 
     }
@@ -315,7 +323,9 @@ class Caldera_Forms_DB_Form extends Caldera_Forms_DB_Base {
         global $wpdb;
         $table_name = $this->get_table_name();
         $type = true === $primary ? 'primary' : 'revision';
-        $sql = $wpdb->prepare( "SELECT * FROM $table_name WHERE `type` = '%s'", $type );
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
+        $sql = $wpdb->prepare( "SELECT * FROM $table_name WHERE `type` = %s", $type );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
         $found = $wpdb->get_results( $sql, ARRAY_A );
         if( empty( $found ) ){
             return false;

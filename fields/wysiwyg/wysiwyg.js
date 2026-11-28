@@ -666,7 +666,7 @@ jQuery.trumbowyg = {
                 } catch (c) {
                 }
 
-                if (!$.isArray(btnGrps)) {
+                if (!Array.isArray(btnGrps)) {
                     btnGrps = [btnGrps];
                 }
 
@@ -1196,7 +1196,7 @@ jQuery.trumbowyg = {
             skipTrumbowyg = !!skipTrumbowyg || '';
 
             if (cmd !== 'dropdown') {
-                t.$ed.focus();
+                t.$ed.trigger('focus');
             }
 
             try {
@@ -1300,7 +1300,7 @@ jQuery.trumbowyg = {
 
 
             // Focus in modal box
-            $('input:first', $box).focus();
+            $('input:first', $box).trigger('focus');
 
 
             // Append Confirm and Cancel buttons
@@ -1378,7 +1378,7 @@ jQuery.trumbowyg = {
                         if (inputType.toLowerCase() === 'checkbox') {
                             values[fieldName] = $field.is(':checked');
                         } else {
-                            values[fieldName] = $.trim($field.val());
+                            values[fieldName] = String($field.val() || '').trim();
                         }
                         // Validate value
                         if (field.required && values[fieldName] === '') {

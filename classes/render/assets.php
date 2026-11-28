@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Utility functions for rendering assets
  *
@@ -1004,15 +1008,24 @@ class Caldera_Forms_Render_Assets
 					'notblank' => __("This value should not be blank.", 'caldera-forms' ),
 					'required' => __("This value is required", 'caldera-forms' ),
 					'pattern' => __("This value seems to be invalid.", 'caldera-forms' ),
+					// translators: %s: minimum value.
 					'min' =>__( "This value should be greater than or equal to %s.", 'caldera-forms' ),
+					// translators: %s: maximum value.
 					'max' => __("This value should be lower than or equal to %s.", 'caldera-forms' ),
-					'range' =>__( "This value should be between %s and %s.", 'caldera-forms' ),
+					// translators: %s: minimum and maximum value (the two %s are replaced by the validator).
+					'range' =>__( "This value should be between %s and %s.", 'caldera-forms' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- Parsley JS messages must keep the sequential %s placeholders consumed by the JS library.
+					// translators: %s: minimum number of characters.
 					'minlength' => __("This value is too short. It should have %s characters or more.", 'caldera-forms' ),
+					// translators: %s: maximum number of characters.
 					'maxlength' => __("This value is too long. It should have %s characters or fewer.", 'caldera-forms' ),
-					'length' => __("This value length is invalid. It should be between %s and %s characters long.", 'caldera-forms' ),
+					// translators: %s: minimum and maximum number of characters (the two %s are replaced by the validator).
+					'length' => __("This value length is invalid. It should be between %s and %s characters long.", 'caldera-forms' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- Parsley JS messages must keep the sequential %s placeholders consumed by the JS library.
+					// translators: %s: minimum number of choices.
 					'mincheck' => __("You must select at least %s choices.", 'caldera-forms' ),
+					// translators: %s: maximum number of choices.
 					'maxcheck' => __("You must select %s choices or fewer.", 'caldera-forms' ),
-					'check' => __("You must select between %s and %s choices.", 'caldera-forms' ),
+					// translators: %s: minimum and maximum number of choices (the two %s are replaced by the validator).
+					'check' => __("You must select between %s and %s choices.", 'caldera-forms' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- Parsley JS messages must keep the sequential %s placeholders consumed by the JS library.
 					'equalto' => __("This value should be the same.", 'caldera-forms' ),
 				]);
 				$script = "<script>window.Parsley.addMessages( '$code', CF_VALIDATOR_STRINGS ); window.Parsley.setLocale( '$locale' );</script>";
@@ -1021,7 +1034,7 @@ class Caldera_Forms_Render_Assets
 				$script = "<script> setTimeout(function(){window.Parsley.setLocale('$code'); }, 2000 );</script>";
 
 			}
-			Caldera_Forms_Render_Util::add_inline_data($script, ['ID' => rand()]);
+			Caldera_Forms_Render_Util::add_inline_data($script, ['ID' => wp_rand()]);
 			self::enqueue_validator_i18n();
 		}
 
@@ -1147,8 +1160,11 @@ class Caldera_Forms_Render_Assets
 	 */
 	protected static function is_elementor_editor()
 	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Page builder detection only; no state change.
 		return isset($_GET) && (
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Page builder detection only; no state change.
 			isset($_GET[ 'action' ]) && 'elementor' === $_GET[ 'action' ]
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Page builder detection only; no state change.
 			|| isset($_GET[ 'elementor-preview' ])
 		);
 	}
@@ -1161,6 +1177,7 @@ class Caldera_Forms_Render_Assets
 	 * @return bool
 	 */
 	protected static function is_beaver_builder_editor(){
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Page builder detection only; no state change.
 		return isset($_GET, $_GET[ 'fl_builder']);
 	}
 
@@ -1233,10 +1250,10 @@ class Caldera_Forms_Render_Assets
 		if( empty($manifest)){
 			return;
 		}
-		$uri = isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI']  : '';
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) )  : '';
 		if( $uri && 0 === strpos( $uri,'/dist/caldera-hot-load' ) ){
 	
-			$path =  CFCORE_PATH  . $_SERVER['REQUEST_URI'];
+			$path =  CFCORE_PATH  . esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 			if( file_exists($path)){
 				cf_redirect(untrailingslashit(CFCORE_URL) . $uri);exit;
 			}

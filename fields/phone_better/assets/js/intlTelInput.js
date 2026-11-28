@@ -837,7 +837,7 @@
                 for (var i = 0; i < number.length; i++) {
                     var c = number.charAt(i);
                     // if char is number
-                    if ($.isNumeric(c)) {
+                    if (!isNaN(parseFloat(c)) && isFinite(c)) {
                         numericChars += c;
                         // if current numericChars make a valid dial code
                         if (this.countryCodes[numericChars]) {

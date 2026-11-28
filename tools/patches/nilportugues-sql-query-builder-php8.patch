@@ -1,0 +1,91 @@
+--- a/vendor/nilportugues/sql-query-builder/src/Builder/GenericBuilder.php
++++ b/vendor/nilportugues/sql-query-builder/src/Builder/GenericBuilder.php
+@@ -99,7 +99,7 @@
+      *
+      * @return \NilPortugues\Sql\QueryBuilder\Manipulation\Select
+      */
+-    public function select($table = null, array $columns = null)
++    public function select($table = null, ?array $columns = null)
+     {
+         return $this->injectBuilder(QueryFactory::createSelect($table, $columns));
+     }
+@@ -120,7 +120,7 @@
+      *
+      *@return AbstractBaseQuery
+      */
+-    public function insert($table = null, array $values = null)
++    public function insert($table = null, ?array $values = null)
+     {
+         return $this->injectBuilder(QueryFactory::createInsert($table, $values));
+     }
+@@ -131,7 +131,7 @@
+      *
+      *@return AbstractBaseQuery
+      */
+-    public function update($table = null, array $values = null)
++    public function update($table = null, ?array $values = null)
+     {
+         return $this->injectBuilder(QueryFactory::createUpdate($table, $values));
+     }
+--- a/vendor/nilportugues/sql-query-builder/src/Manipulation/AbstractCreationalQuery.php
++++ b/vendor/nilportugues/sql-query-builder/src/Manipulation/AbstractCreationalQuery.php
+@@ -24,7 +24,7 @@
+      * @param string $table
+      * @param array  $values
+      */
+-    public function __construct($table = null, array $values = null)
++    public function __construct($table = null, ?array $values = null)
+     {
+         if (isset($table)) {
+             $this->setTable($table);
+--- a/vendor/nilportugues/sql-query-builder/src/Manipulation/ColumnQuery.php
++++ b/vendor/nilportugues/sql-query-builder/src/Manipulation/ColumnQuery.php
+@@ -59,7 +59,7 @@
+      * @param JoinQuery $joinQuery
+      * @param array     $columns
+      */
+-    public function __construct(Select $select, JoinQuery $joinQuery, array $columns = null)
++    public function __construct(Select $select, JoinQuery $joinQuery, ?array $columns = null)
+     {
+         $this->select = $select;
+         $this->joinQuery = $joinQuery;
+--- a/vendor/nilportugues/sql-query-builder/src/Manipulation/QueryFactory.php
++++ b/vendor/nilportugues/sql-query-builder/src/Manipulation/QueryFactory.php
+@@ -23,7 +23,7 @@
+      *
+      * @return Select
+      */
+-    public static function createSelect($table = null, array $columns = null)
++    public static function createSelect($table = null, ?array $columns = null)
+     {
+         return new Select($table, $columns);
+     }
+@@ -34,7 +34,7 @@
+      *
+      * @return Insert
+      */
+-    public static function createInsert($table = null, array $values = null)
++    public static function createInsert($table = null, ?array $values = null)
+     {
+         return new Insert($table, $values);
+     }
+@@ -45,7 +45,7 @@
+      *
+      * @return Update
+      */
+-    public static function createUpdate($table = null, array $values = null)
++    public static function createUpdate($table = null, ?array $values = null)
+     {
+         return new Update($table, $values);
+     }
+--- a/vendor/nilportugues/sql-query-builder/src/Manipulation/Select.php
++++ b/vendor/nilportugues/sql-query-builder/src/Manipulation/Select.php
+@@ -74,7 +74,7 @@
+      * @param string $table
+      * @param array  $columns
+      */
+-    public function __construct($table = null, array $columns = null)
++    public function __construct($table = null, ?array $columns = null)
+     {
+         if (isset($table)) {
+             $this->setTable($table);

@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Track events in Caldera Forms
  *
@@ -41,10 +45,12 @@ class Caldera_Forms_DB_Track extends Caldera_Forms_DB_Base {
 			'%d',
 			'absint',
 		),
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Column of a custom plugin table, not post meta.
 		'meta_key'   => array(
 			'%s',
 			'strip_tags',
 		),
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Column of a custom plugin table, not post meta.
 		'meta_value' => array(
 			'%s',
 			'strip_tags',
@@ -255,7 +261,7 @@ class Caldera_Forms_DB_Track extends Caldera_Forms_DB_Base {
 				'form_id' => $form[ 'ID' ],
 				'process_id' => $process_id,
 				'time' => current_time( 'mysql' ),
-				'method' => strip_tags( $method ),
+				'method' => wp_strip_all_tags( $method ),
 				'recipients_set' => self::recipients_set( $mail )
 			));
 			
@@ -335,7 +341,9 @@ class Caldera_Forms_DB_Track extends Caldera_Forms_DB_Base {
 	protected function form_ids_for_events( $event_ids ){
 		global $wpdb;
 		$table = $this->get_table_name( false );
-		$sql = $wpdb->prepare( "SELECT `form_id` FROM $table WHERE `ID` IN( '%s' )", implode( ',', $event_ids ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
+		$sql = $wpdb->prepare( "SELECT `form_id` FROM $table WHERE `ID` IN( %s )", implode( ',', $event_ids ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom plugin table, result must be fresh. Table name is built from $wpdb->prefix; values are passed through prepare(), absint() or validated.
 		return $wpdb->get_results( $sql, ARRAY_A );
 	}
 

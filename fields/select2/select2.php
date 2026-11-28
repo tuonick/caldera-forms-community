@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 add_filter(	'caldera_forms_process_field_filtered_select2', 'caldera_forms_select2_populate_array' );
 /**
  * Populate entry options for select2 field

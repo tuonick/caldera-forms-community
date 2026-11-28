@@ -37,7 +37,7 @@ class Caldera_Forms_Entry_Meta extends Caldera_Forms_Entry_Object {
 		if( is_array( $value ) ){
 			$this->meta_value = $value;
 		} elseif( is_serialized( $value  ) ){
-			$this->meta_value = unserialize( $value );
+			$this->meta_value = unserialize( $value, array( 'allowed_classes' => false ) );
 		}elseif( 0 === strpos( $value, '{' ) && is_object( $_value = json_decode( $value ) ) ){
 			$this->meta_value = (array) $_value;
 		}else{

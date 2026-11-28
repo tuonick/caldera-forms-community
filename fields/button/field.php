@@ -1,10 +1,15 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from Caldera_Forms::render_field() (and Caldera_Forms_Admin::render_admin() through ui/edit.php for the builder).
+
 $btnType = $field['config']['type'];
 $btn_action = null;
 
 $attrs = array(
-	'class' => $field[ 'config' ][ 'class' ],
+	'class' => isset( $field[ 'config' ][ 'class' ] ) ? $field[ 'config' ][ 'class' ] : '',
 	'type' => $btnType,
 	'name' => $field_name,
 	'id' => $field_id,
@@ -52,23 +57,23 @@ $attr_string_hidden_field =  caldera_forms_implode_field_attributes( caldera_for
 
 
 ?>
-<?php echo $wrapper_before; ?>
+<?php echo $wrapper_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
 <?php if ( ! empty( $field[ 'config' ][ 'label_space' ] ) ) { ?>
 	<label class="control-label">&nbsp;</label>
 <?php } ?>
-<?php echo $field_before; ?>
-	<input  <?php echo $attr_string_button . ' ' . $field_structure[ 'aria' ]; ?>>
-<?php echo $field_after; ?>
-<?php echo $wrapper_after; ?>
-	<input <?php echo $attr_string_hidden_field; ?> />
+<?php echo $field_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<input  <?php echo $attr_string_button . ' ' . $field_structure[ 'aria' ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>>
+<?php echo $field_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+<?php echo $wrapper_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
+	<input <?php echo $attr_string_hidden_field; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute fragment built and escaped earlier in this template. ?> />
 <?php
 ob_start();
 ?>
 <script>	
 	window.addEventListener("load", function(){
 
-		jQuery(document).on('click dblclick', '#<?php echo $field_id; ?>', function( e ){
-			jQuery('#<?php echo $field_id; ?>_btn').val( e.type ).trigger('change');
+		jQuery(document).on('click dblclick', '#<?php echo esc_html( $field_id ); ?>', function( e ){
+			jQuery('#<?php echo esc_html( $field_id ); ?>_btn').val( e.type ).trigger('change');
 		});
 
 	});

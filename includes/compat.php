@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Compatibility functions for functionality from PHP extensions or not present in old PHP versions
  *
@@ -21,7 +25,7 @@
  *
  * @return string
  */
-function cf_http_build_url( $url, $parts = array(), $flags = HTTP_URL_REPLACE, &$new_url = false ) {
+function cf_http_build_url( $url, $parts = array(), $flags = HTTP_URL_REPLACE, &$new_url = false ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	if ( function_exists( 'http_build_url' ) ) {
 		return http_build_url( $url, $parts, $flags, $new_url );
 	}
@@ -41,7 +45,7 @@ function cf_http_build_url( $url, $parts = array(), $flags = HTTP_URL_REPLACE, &
 	}
 
 	// Parse the original URL
-	$parse_url = parse_url( $url );
+	$parse_url = wp_parse_url( $url );
 
 	// Scheme and Host are always replaced
 	if ( isset( $parts[ 'scheme' ] ) ) {

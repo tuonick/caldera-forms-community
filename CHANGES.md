@@ -1,0 +1,28 @@
+# Changes from Caldera Forms 1.9.7
+
+This file is a summary. The repository history holds the exact changes: the first commit is the untouched upstream 1.9.7 code.
+
+## 2.0.0 (Caldera Forms Community)
+
+### Compatibility
+- Requires PHP 8.4+ and WordPress 6.0+. The plugin refuses to load on older versions and shows an admin notice.
+- Fixed PHP 8.1 – 8.4 deprecations and warnings across the plugin. Code comments mark these fixes with `PHP84-FIX`. They include:
+  - `null` passed to string functions (`preg_replace`, `str_replace`) in `classes/sanitize.php` and `classes/magic/doer.php`;
+  - undefined array keys or variables (`classes/entry/entries.php`, `classes/field/util.php`, `fields/radio/field.php`, `classes/core.php`);
+  - `array_sum()` on non-numeric strings in conditional logic (`classes/core.php`);
+  - removed functions such as `money_format()`.
+- Bundled Composer packages:
+  - upgraded where possible (`nesbot/carbon`, `symfony/*`, `pimple/pimple`…);
+  - abandoned packages patched (see `tools/patches/`);
+  - development files removed from `vendor/`;
+  - `monolog` and `wonolog` removed (CF Pro remote logging is inert).
+
+### Fixes
+- Background jobs (`cf2/Jobs`): a cron worker that does not stay locked when a job throws (`Queue`, `Cron`).
+- Input sanitising, escaping and prepared SQL queries hardened in many admin and front-end files (WordPress Coding Standards and Plugin Check).
+
+### Added
+- `[cf_entries form_id="…"]` shortcode (`classes/shortcode/entries.php`). It shows a form's entries in a table, with a detail modal loaded via AJAX. It was formerly the separate add-on "Caldera Entries Shortcode (table + modal)"; if that add-on is still active, it keeps precedence and an admin notice asks to remove it. The detail request is bound to the displayed form by its nonce, so it cannot read entries of other forms.
+
+### Branding
+- Renamed **Caldera Forms Community**. Upstream URLs and the GitHub updater header are removed, and `Update URI: false` is added.

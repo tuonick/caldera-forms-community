@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Sets up Caldera Forms Pro menu page when to create cf-pro admin page WHEN CF PRO CAN NOT BE USED
  *
