@@ -52,7 +52,7 @@ class Caldera_Forms_Shortcode_Entries {
     $order    = strtoupper($atts['order']) === 'ASC' ? 'ASC' : 'DESC';
 
     // Simple pagination via ?cfpage=2
-    $page   = isset($_GET['cfpage']) ? max(1, intval($_GET['cfpage'])) : 1;
+    $page   = isset($_GET['cfpage']) ? max(1, intval($_GET['cfpage'])) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only pagination parameter, cast to int.
     $offset = ($page - 1) * $per_page;
 
     global $wpdb;
@@ -62,33 +62,54 @@ class Caldera_Forms_Shortcode_Entries {
     // PHP84-FIX : bloc « date de l'entrée » retiré ici (copié par erreur depuis ajax_get_entry() : $entry_id indéfini,
     // 2 requêtes SQL inutiles à chaque affichage). La date reste affichée dans la fenêtre de détail.
 
-    // Total for pagination
+    // Total for pagination (table names are internal: $wpdb->prefix + constant suffix, passed as %i identifiers)
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Caldera Forms custom tables, no WP API; entries must be live.
     $total = (int) $wpdb->get_var(
       $wpdb->prepare(
-        "SELECT COUNT(*) FROM {$entries_table} e
+        "SELECT COUNT(*) FROM %i e
          WHERE e.form_id = %s AND (e.status IS NULL OR e.status <> 'trash')",
+        $entries_table,
         $form_id
       )
     );
 
-    // Pivot values by slug
-    $sql = "
-      SELECT
+    // Pivot values by slug (two literal queries: the ORDER BY direction cannot be a placeholder)
+    $rows = ($order === 'ASC')
+      ? $wpdb->get_results($wpdb->prepare(
+        "SELECT
         e.id AS entry_id,
         MAX(CASE WHEN v.slug='first_name' THEN v.value END) AS first_name,
         MAX(CASE WHEN v.slug='last_name'  THEN v.value END) AS last_name,
         MAX(CASE WHEN v.slug='dpart'      THEN v.value END) AS dpart,
         MAX(CASE WHEN v.slug='arme'       THEN v.value END) AS arme,
         MAX(CASE WHEN v.slug='discipline' THEN v.value END) AS discipline
-      FROM {$entries_table} e
-      LEFT JOIN {$values_table} v ON v.entry_id = e.id
+      FROM %i e
+      LEFT JOIN %i v ON v.entry_id = e.id
       WHERE e.form_id = %s
         AND (e.status IS NULL OR e.status <> 'trash')
       GROUP BY e.id
-      ORDER BY e.id {$order}
-      LIMIT %d OFFSET %d
-    ";
-    $rows = $wpdb->get_results($wpdb->prepare($sql, $form_id, $per_page, $offset), ARRAY_A);
+      ORDER BY e.id ASC
+      LIMIT %d OFFSET %d",
+        $entries_table, $values_table, $form_id, $per_page, $offset
+      ), ARRAY_A)
+      : $wpdb->get_results($wpdb->prepare(
+        "SELECT
+        e.id AS entry_id,
+        MAX(CASE WHEN v.slug='first_name' THEN v.value END) AS first_name,
+        MAX(CASE WHEN v.slug='last_name'  THEN v.value END) AS last_name,
+        MAX(CASE WHEN v.slug='dpart'      THEN v.value END) AS dpart,
+        MAX(CASE WHEN v.slug='arme'       THEN v.value END) AS arme,
+        MAX(CASE WHEN v.slug='discipline' THEN v.value END) AS discipline
+      FROM %i e
+      LEFT JOIN %i v ON v.entry_id = e.id
+      WHERE e.form_id = %s
+        AND (e.status IS NULL OR e.status <> 'trash')
+      GROUP BY e.id
+      ORDER BY e.id DESC
+      LIMIT %d OFFSET %d",
+        $entries_table, $values_table, $form_id, $per_page, $offset
+      ), ARRAY_A);
+    // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
     // Inline CSS + JS (enqueue safe "virtual" handles)
     $nonce = wp_create_nonce(self::NONCE_PREFIX . $form_id); // lié au formulaire affiché
@@ -96,7 +117,7 @@ class Caldera_Forms_Shortcode_Entries {
 
     ob_start();
     ?>
-    <div class="cfet-wrap entry-content" data-form-id="<?php echo esc_attr($form_id); ?>">
+    <div class="cfet-wrap entry-content" data-form-id="<?php echo esc_attr($form_id); ?>" data-nonce="<?php echo esc_attr($nonce); ?>">
       <div class="cfet-table-scroll"><table class="cfet-table" id="cfet-table">
         <thead>
           <tr>
@@ -130,7 +151,7 @@ class Caldera_Forms_Shortcode_Entries {
         </tbody>
       </table></div>
 
-      <?php echo $this->render_pagination($total, $per_page, $page); ?>
+      <?php echo wp_kses_post($this->render_pagination($total, $per_page, $page)); ?>
     </div>
 
     <!-- Modal -->
@@ -166,147 +187,23 @@ class Caldera_Forms_Shortcode_Entries {
     return $out;
   }
 
-  private function js_str($s) {
-    return wp_json_encode((string)$s, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-  }
-
   private function enqueue_inline_assets($form_id, $nonce) {
     $ajax_url = admin_url('admin-ajax.php');
 
-    $css = <<<CSS
-.cfet-wrap{margin:14px 0;}
-.cfet-wrap table{max-width:100%;}
-.cfet-table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
-.cfet-table{min-width:720px;} /* assures horizontal scroll instead of cramped columns */
-@media (max-width: 768px){
-  /* Neutralize "stacked table" CSS from themes for THIS table only */
-  .cfet-wrap table,
-  .cfet-wrap thead,
-  .cfet-wrap tbody,
-  .cfet-wrap tr,
-  .cfet-wrap th,
-  .cfet-wrap td{display:revert !important;}
-  .cfet-table{width:max-content;min-width:720px;}
-}
-
-.cfet-table{width:100%;border-collapse:collapse;border:1px solid rgba(0,0,0,.12);border-radius:10px;overflow:hidden;}
-.cfet-table th,.cfet-table td{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left;vertical-align:top;}
-.cfet-table thead th{background:rgba(0,0,0,.03);font-weight:700;}
-.cfet-table tbody tr:hover{background:rgba(0,0,0,.02);}
-.cfet-empty{text-align:center;color:#666;padding:18px!important;}
-.cfet-actions{text-align:right;}
-.cfet-btn{padding:8px 12px;border:1px solid rgba(0,0,0,.18);background:#fff;border-radius:10px;cursor:pointer;font-weight:700;}
-.cfet-btn:hover{transform:translateY(-1px);}
-.cfet-pagination{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
-.cfet-page{display:inline-block;padding:6px 10px;border:1px solid rgba(0,0,0,.18);border-radius:10px;text-decoration:none;}
-.cfet-page--active{font-weight:800;pointer-events:none;opacity:.75;}
-
-.cfet-modal{position:fixed;inset:0;display:none;z-index:99999;}
-.cfet-modal[aria-hidden="false"]{display:block;}
-.cfet-modal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55);}
-.cfet-modal__panel{position:relative;max-width:820px;margin:6vh auto;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;}
-.cfet-modal__head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.08);}
-.cfet-modal__title{font-weight:800;}
-.cfet-modal__close{border:0;background:transparent;font-size:18px;cursor:pointer;line-height:1;}
-.cfet-modal__body{padding:14px 16px;max-height:70vh;overflow:auto;}
-.cfet-loading{color:#666;}
-.cfet-kv{display:grid;grid-template-columns:240px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.12);}
-.cfet-kv:last-child{border-bottom:0;}
-.cfet-k{font-weight:800;word-break:break-word;}
-.cfet-v{word-break:break-word;white-space:pre-wrap;}
-@media(max-width:720px){.cfet-kv{grid-template-columns:1fr;gap:6px;}}
-CSS;
-
-    $js = <<<JS
-(function(){
-  const ajaxUrl = {$this->js_str($ajax_url)};
-  const nonce   = {$this->js_str($nonce)};
-  const formId  = {$this->js_str($form_id)};
-  const modal   = document.getElementById('cfet-modal');
-  const content = document.getElementById('cfet-modal-content');
-  const loading = document.getElementById('cfet-loading');
-  if(!modal) return;
-
-  function openModal(){
-    modal.setAttribute('aria-hidden','false');
-    document.documentElement.style.overflow = 'hidden';
-  }
-  function closeModal(){
-    modal.setAttribute('aria-hidden','true');
-    document.documentElement.style.overflow = '';
-    content.style.display = 'none';
-    content.innerHTML = '';
-    loading.style.display = 'block';
-    loading.textContent = 'Chargement…';
-  }
-
-  modal.addEventListener('click', function(e){
-    if(e.target && e.target.hasAttribute('data-cfet-close')) closeModal();
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') closeModal();
-  });
-
-  document.addEventListener('click', async function(e){
-    const btn = e.target && e.target.closest ? e.target.closest('.cfet-btn') : null;
-    if(!btn) return;
-
-    const entryId = btn.getAttribute('data-entry-id');
-    if(!entryId) return;
-
-    openModal();
-    loading.style.display = 'block';
-    content.style.display = 'none';
-    content.innerHTML = '';
-
-    try{
-      const body = new URLSearchParams();
-      body.set('action', 'cf_entries_get_entry');
-      body.set('nonce', nonce);
-      body.set('form_id', formId);
-      body.set('entry_id', entryId);
-
-      const res = await fetch(ajaxUrl, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'},
-        body: body.toString()
-      });
-
-      const json = await res.json();
-      if(!json || !json.success) {
-        const msg = (json && json.data && json.data.message) ? json.data.message : 'Erreur';
-        throw new Error(msg);
-      }
-
-      const items = json.data.items || [];
-      content.innerHTML = items.map(() => (
-        '<div class="cfet-kv"><div class="cfet-k"></div><div class="cfet-v"></div></div>'
-      )).join('');
-
-      // Safe injection to avoid XSS
-      const rows = content.querySelectorAll('.cfet-kv');
-      rows.forEach((row, idx) => {
-        const it = items[idx] || {};
-        row.querySelector('.cfet-k').textContent = (it.label || it.slug || '');
-        row.querySelector('.cfet-v').textContent = (it.value ?? '');
-      });
-
-      loading.style.display = 'none';
-      content.style.display = 'block';
-    }catch(err){
-      loading.textContent = 'Impossible de charger les détails : ' + (err && err.message ? err.message : err);
-    }
-  });
-})();
-JS;
-
-    wp_register_style('cfet-inline-style', false);
+    wp_register_style('cfet-inline-style', CFCORE_URL . 'assets/css/cf-entries-shortcode.css', [], CFCORE_VER);
     wp_enqueue_style('cfet-inline-style');
-    wp_add_inline_style('cfet-inline-style', $css);
 
-    wp_register_script('cfet-inline-script', '', [], false, true);
+    wp_register_script('cfet-inline-script', CFCORE_URL . 'assets/js/cf-entries-shortcode.js', [], CFCORE_VER, true);
     wp_enqueue_script('cfet-inline-script');
-    wp_add_inline_script('cfet-inline-script', $js);
+    wp_add_inline_script(
+      'cfet-inline-script',
+      'window.cfetConfig = ' . wp_json_encode([
+        'ajaxUrl' => $ajax_url,
+        'nonce'   => $nonce,
+        'formId'  => $form_id,
+      ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ';',
+      'before'
+    );
   }
 
   public function ajax_get_entry() {
@@ -343,7 +240,8 @@ JS;
 
     // Fetch submission date (depends on Caldera table columns)
     $entry_date_str = '';
-    $cols = $wpdb->get_col("SHOW COLUMNS FROM {$entries_table}", 0);
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Caldera Forms custom tables, no WP API; entries must be live.
+    $cols = $wpdb->get_col($wpdb->prepare('SHOW COLUMNS FROM %i', $entries_table), 0);
     $date_col = '';
     if (is_array($cols)) {
       if (in_array('datestamp', $cols, true)) {
@@ -353,7 +251,7 @@ JS;
       }
     }
     if ($date_col) {
-      $raw = $wpdb->get_var($wpdb->prepare("SELECT {$date_col} FROM {$entries_table} WHERE id = %d", $entry_id));
+      $raw = $wpdb->get_var($wpdb->prepare('SELECT %i FROM %i WHERE id = %d', $date_col, $entries_table, $entry_id));
       if ($raw !== null && $raw !== '') {
         if ($date_col === 'datestamp') {
           $ts = is_numeric($raw) ? (int)$raw : strtotime((string)$raw);
@@ -368,18 +266,19 @@ JS;
 
     // Ensure entry belongs to form and is not trash
     $ok = $wpdb->get_var($wpdb->prepare(
-      "SELECT COUNT(*) FROM {$entries_table}
+      "SELECT COUNT(*) FROM %i
        WHERE id = %d AND form_id = %s AND (status IS NULL OR status <> 'trash')",
-      $entry_id, $form_id
+      $entries_table, $entry_id, $form_id
     ));
     if ((int)$ok !== 1) {
       wp_send_json_error(['message' => 'Entrée introuvable'], 404);
     }
 
     $values = $wpdb->get_results($wpdb->prepare(
-      "SELECT slug, value FROM {$values_table} WHERE entry_id = %d ORDER BY id ASC",
-      $entry_id
+      "SELECT slug, value FROM %i WHERE entry_id = %d ORDER BY id ASC",
+      $values_table, $entry_id
     ), ARRAY_A);
+    // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
     $items = [];
     // Add submission date first (if available)
@@ -404,7 +303,7 @@ JS;
       if (is_string($val) && is_serialized($val)) {
         $un = @unserialize($val, ['allowed_classes' => false]);
         if ($un !== false || $val === 'b:0;') {
-          $val = print_r($un, true);
+          $val = print_r($un, true); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Return mode: formats a stored array for display, nothing is logged.
         }
       }
 

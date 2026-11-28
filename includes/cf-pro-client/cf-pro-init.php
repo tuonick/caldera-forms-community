@@ -25,18 +25,18 @@ function caldera_forms_pro_client_init()
 		define('CF_PRO_NOT_LOADED', true); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public API kept for backward compatibility with add-ons.
 	} else {
 		if ( !defined('CF_PRO_VER') ) {
-			define('CF_PRO_LOADED', true);
+			define('CF_PRO_LOADED', true); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 			/**
 			 * Define Plugin basename for updater
 			 *
 			 * @since 0.2.0
 			 */
-			define('CF_PRO_BASENAME', plugin_basename(__FILE__));
+			define('CF_PRO_BASENAME', plugin_basename(__FILE__)); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 
 			/**
 			 * Caldera Forms Pro Client Version
 			 */
-			define('CF_PRO_VER', CFCORE_VER);
+			define('CF_PRO_VER', CFCORE_VER); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 
 			include_once dirname(__FILE__) . '/bootstrap-cf-pro.php';
 

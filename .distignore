@@ -1,0 +1,7 @@
+# Fichiers NON livrés (exclus du zip de release et de Plugin Check).
+# Une règle par ligne. "/x" = à la racine du plugin ; "x" sans / = n importe où.
+/.gitattributes
+/.gitignore
+/CHANGES.md
+/tools
+/composer.lock

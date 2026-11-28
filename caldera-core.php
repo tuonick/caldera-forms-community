@@ -4,10 +4,10 @@
   Description: Community fork of Caldera Forms (CalderaWP), maintained for PHP 8.4+ and WordPress 6+. Easy to use, grid based responsive form builder. Not affiliated with or endorsed by the original authors.
   Author: CalderaWP LLC (original authors), Caldera Forms Community contributors
   Version: 2.0.0
-  License: GPL-2.0-or-later
+  License: GPLv2 or later
   License URI: https://www.gnu.org/licenses/gpl-2.0.html
   Text Domain: caldera-forms
-  Requires at least: 6.0
+  Requires at least: 6.2
   Requires PHP: 8.4
   Update URI: false
 */
@@ -39,7 +39,7 @@ if ( !version_compare(PHP_VERSION, '8.4.0', '>=') ) {
 	add_shortcode('caldera_form', 'caldera_forms_fallback_shortcode');
 	add_shortcode('caldera_form_modal', 'caldera_forms_fallback_shortcode');
 	add_action('admin_notices', 'caldera_forms_php_version_nag');
-} elseif ( !version_compare($wp_version, '6.0.0', '>=') ) {
+} elseif ( !version_compare($wp_version, '6.2.0', '>=') ) {
 	function caldera_forms_wp_version_nag(){
 		?>
 		<div class="notice notice-error">
@@ -54,11 +54,11 @@ if ( !version_compare(PHP_VERSION, '8.4.0', '>=') ) {
 	add_shortcode('caldera_form_modal', 'caldera_forms_fallback_shortcode');
 	add_action('admin_notices', 'caldera_forms_wp_version_nag');
 } else {
-	define('CFCORE_PATH', plugin_dir_path(__FILE__));
-	define('CFCORE_URL', plugin_dir_url(__FILE__));
-	define( 'CFCORE_VER', '2.0.0' );
-	define('CFCORE_EXTEND_URL', 'https://api.calderaforms.com/1.0/');
-	define('CFCORE_BASENAME', plugin_basename(__FILE__));
+	define('CFCORE_PATH', plugin_dir_path(__FILE__)); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
+	define('CFCORE_URL', plugin_dir_url(__FILE__)); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
+	define( 'CFCORE_VER', '2.0.0' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
+	define('CFCORE_EXTEND_URL', 'https://api.calderaforms.com/1.0/'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
+	define('CFCORE_BASENAME', plugin_basename(__FILE__)); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 
 	/**
 	 * Caldera Forms DB version
@@ -67,7 +67,7 @@ if ( !version_compare(PHP_VERSION, '8.4.0', '>=') ) {
 	 *
 	 * PLEASE keep this an integer
 	 */
-	define('CF_DB', 8);
+	define('CF_DB', 8); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 
 	// init internals of CF
 	include_once CFCORE_PATH . 'classes/core.php';

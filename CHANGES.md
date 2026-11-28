@@ -5,7 +5,7 @@ This file is a summary. The repository history holds the exact changes: the firs
 ## 2.0.0 (Caldera Forms Community)
 
 ### Compatibility
-- Requires PHP 8.4+ and WordPress 6.0+. The plugin refuses to load on older versions and shows an admin notice.
+- Requires PHP 8.4+ and WordPress 6.2+. The plugin refuses to load on older versions and shows an admin notice.
 - Fixed PHP 8.1 – 8.4 deprecations and warnings across the plugin. Code comments mark these fixes with `PHP84-FIX`. They include:
   - `null` passed to string functions (`preg_replace`, `str_replace`) in `classes/sanitize.php` and `classes/magic/doer.php`;
   - undefined array keys or variables (`classes/entry/entries.php`, `classes/field/util.php`, `fields/radio/field.php`, `classes/core.php`);
@@ -20,6 +20,8 @@ This file is a summary. The repository history holds the exact changes: the firs
 ### Fixes
 - Background jobs (`cf2/Jobs`): a cron worker that does not stay locked when a job throws (`Queue`, `Cron`).
 - Input sanitising, escaping and prepared SQL queries hardened in many admin and front-end files (WordPress Coding Standards and Plugin Check).
+- Plugin Check cleanup: `%i` placeholders in the `[cf_entries]` queries (now requires WordPress 6.2+), the shortcode's CSS/JS moved to `assets/css/cf-entries-shortcode.css` and `assets/js/cf-entries-shortcode.js`, direct-access guards on PHP templates, justified `phpcs:ignore` on public legacy constants, readme contributors and license header.
+- `[cf_entries]`: several shortcodes on the same page each send their own form ID and form-bound nonce to the "View" modal (read from the table container).
 
 ### Added
 - `[cf_entries form_id="…"]` shortcode (`classes/shortcode/entries.php`), written for this fork. It shows a lightweight, front-end table of a form's entries: only a few chosen fields, without the technical columns of the admin entries list (submission date, entry ID…). A "View" button opens a modal with the entry's values, loaded via AJAX. The modal request is bound to the displayed form by its nonce, so it cannot read entries of other forms.

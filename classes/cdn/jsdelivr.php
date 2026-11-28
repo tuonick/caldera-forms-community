@@ -26,7 +26,7 @@ class Caldera_Forms_CDN_Jsdelivr extends Caldera_Forms_CDN {
 	 * @since 1.5.3
 	 */
 	public function cdn_url( ){
-		return '//cdn.jsdelivr.net/gh/CalderaWP/Caldera-Forms@' . $this->cdn_version . '/';
+		return '//cdn.jsdelivr.net/gh/CalderaWP/Caldera-Forms@' . $this->cdn_version . '/'; // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- Optional CDN for the original project's built assets, off unless enabled in settings.
 	}
 
 	/**

@@ -1,7 +1,7 @@
 === Caldera Forms Community ===
-Contributors: (original Caldera Forms authors) Shelob9, Desertsnowman, christiechirinos, andrewza, nahuelmahe
+Contributors: acsim, shelob9, desertsnowman, christiechirinos, andrewza, nahuelmahe
 Tags: form, contact form, forms, form builder
-Requires at least: 6.0
+Requires at least: 6.2
 Tested up to: 7.1
 Stable tag: 2.0.0
 License: GPLv2 or later

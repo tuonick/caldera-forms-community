@@ -107,44 +107,44 @@ function cf_http_build_url( $url, $parts = array(), $flags = HTTP_URL_REPLACE, &
 }
 
 if ( ! defined( 'HTTP_URL_REPLACE' ) ) {
-	define( 'HTTP_URL_REPLACE', 1 );
+	define( 'HTTP_URL_REPLACE', 1 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 if ( ! defined( 'HTTP_URL_JOIN_PATH' ) ) {
-	define( 'HTTP_URL_JOIN_PATH', 2 );
+	define( 'HTTP_URL_JOIN_PATH', 2 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 
 if ( ! defined( 'HTTP_URL_JOIN_QUERY' ) ) {
-	define( 'HTTP_URL_JOIN_QUERY', 4 );
+	define( 'HTTP_URL_JOIN_QUERY', 4 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 
 if ( ! defined( 'HTTP_URL_STRIP_USER' ) ) {
-	define( 'HTTP_URL_STRIP_USER', 8 );
+	define( 'HTTP_URL_STRIP_USER', 8 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 
 if ( ! defined( 'HTTP_URL_STRIP_PASS' ) ) {
-	define( 'HTTP_URL_STRIP_PASS', 16 );
+	define( 'HTTP_URL_STRIP_PASS', 16 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 
 if ( ! defined( 'HTTP_URL_STRIP_AUTH' ) ) {
-	define( 'HTTP_URL_STRIP_AUTH', 32 );
+	define( 'HTTP_URL_STRIP_AUTH', 32 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 
 if ( ! defined( 'HTTP_URL_STRIP_PORT' ) ) {
-	define( 'HTTP_URL_STRIP_PORT', 64 );
+	define( 'HTTP_URL_STRIP_PORT', 64 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 
 if ( ! defined( 'HTTP_URL_STRIP_PATH' ) ) {
-	define( 'HTTP_URL_STRIP_PATH', 128 );
+	define( 'HTTP_URL_STRIP_PATH', 128 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 
 if ( ! defined( 'HTTP_URL_STRIP_QUERY' ) ) {
-	define( 'HTTP_URL_STRIP_QUERY', 256 );
+	define( 'HTTP_URL_STRIP_QUERY', 256 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 
 if ( ! defined( 'HTTP_URL_STRIP_FRAGMENT' ) ) {
-	define( 'HTTP_URL_STRIP_FRAGMENT', 512 );
+	define( 'HTTP_URL_STRIP_FRAGMENT', 512 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }
 
 if ( ! defined( 'HTTP_URL_STRIP_ALL' ) ) {
-	define( 'HTTP_URL_STRIP_ALL', 1024 );
+	define( 'HTTP_URL_STRIP_ALL', 1024 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Public constant kept for backward compatibility with add-ons and other plugins.
 }

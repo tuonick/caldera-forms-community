@@ -1,6 +1,6 @@
 # Caldera Forms Community
 
-A community fork of [Caldera Forms](https://github.com/CalderaWP/Caldera-Forms) 1.9.x, the drag-and-drop responsive form builder for WordPress. It is maintained so existing Caldera Forms sites keep working on **PHP 8.4+** and current WordPress (6.0 or later, **tested up to WordPress 7.1.5**).
+A community fork of [Caldera Forms](https://github.com/CalderaWP/Caldera-Forms) 1.9.x, the drag-and-drop responsive form builder for WordPress. It is maintained so existing Caldera Forms sites keep working on **PHP 8.4+** and current WordPress (6.2 or later, **tested up to WordPress 7.1.5**).
 
 > **Not affiliated with, nor endorsed by, CalderaWP LLC or the current owners of the Caldera Forms brand.**
 > The original plugin is no longer developed. "Caldera Forms" is used here only to describe what this fork is based on.
@@ -8,7 +8,7 @@ A community fork of [Caldera Forms](https://github.com/CalderaWP/Caldera-Forms) 
 ## Status
 
 - Drop-in replacement for the original plugin. It uses the same database tables, forms, entries, shortcodes (`[caldera_form]`, `[caldera_form_modal]`…) and text domain (`caldera-forms`).
-- It requires **PHP 8.4** and **WordPress 6.0** or later.
+- It requires **PHP 8.4** and **WordPress 6.2** or later.
 - `Update URI: false` is set in the plugin header, so WordPress never overwrites this fork with a plugin of the same slug from WordPress.org.
 - Caldera Forms Pro (the hosted service) and its remote logging are not maintained here.
 
