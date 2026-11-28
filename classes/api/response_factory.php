@@ -10,7 +10,7 @@ class Caldera_Forms_API_Response_Factory {
      * @return Caldera_Forms_API_Error
      */
 	public static function error_form_not_found(){
-		return new Caldera_Forms_API_Error( 'form-not-found', __( 'Form not found', 'caldera-forms' ) );
+		return new Caldera_Forms_API_Error( 'form-not-found', __( 'Form not found', 'caldera-forms-community' ) );
 	}
 
     /**
@@ -21,7 +21,7 @@ class Caldera_Forms_API_Response_Factory {
      * @return Caldera_Forms_API_Error
      */
     public static function error_form_not_created(){
-        return new Caldera_Forms_API_Error( 'form-not-created', __( 'Form not created', 'caldera-forms' ) );
+        return new Caldera_Forms_API_Error( 'form-not-created', __( 'Form not created', 'caldera-forms-community' ) );
     }
 
     /**
@@ -32,7 +32,7 @@ class Caldera_Forms_API_Response_Factory {
      * @return Caldera_Forms_API_Error
      */
     public static function error_entry_not_found(){
-		  return new Caldera_Forms_API_Error( 'form-entry-not-found', __( 'Form entry not found', 'caldera-forms' ) );
+		  return new Caldera_Forms_API_Error( 'form-entry-not-found', __( 'Form entry not found', 'caldera-forms-community' ) );
 	}
 
     /**

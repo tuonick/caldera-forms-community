@@ -304,21 +304,21 @@ class Caldera_Forms_Admin_Assets
 
         wp_localize_script(Caldera_Forms_Render_Assets::make_slug( 'form-builder'), 'CF_FORM_BUILDER', [
             'strings' => [
-                'if'=> esc_html__( 'If', 'caldera-forms'),
-                'and'=> esc_html__( 'And', 'caldera-forms'),
-                'name'=> esc_html__('Name', 'caldera-forms'),
-                'disable'=> esc_html__( 'Disable', 'caldera-forms'),
-                'type'=> esc_html__('Type', 'caldera-forms'),
-                'add-conditional-group'=> esc_html__( 'Add Rule', 'caldera-forms'),
-                'applied-fields'=> esc_html__( 'Applied Fields', 'caldera-forms'),
-                'select-apply-fields'=> esc_html__( 'Select the fields to apply this condition to.', 'caldera-forms'),
-                'remove-condition'=> esc_html__( 'Remove Condition', 'caldera-forms'),
-                'remove-condfirm' => esc_html__('Are you sure you would like to remove this conditional group', 'caldera-forms'),
-                'show'=> esc_html__('Show', 'caldera-forms'),
-                'hide' => esc_html__( 'Hide', 'caldera-forms'),
-                'new-conditional'=> esc_html__( 'New Condition', 'caldera-forms'),
-                'fields' => esc_html__('Fields', 'caldera-forms'),
-                'add-condition' => esc_html__('Add Line', 'caldera-forms')
+                'if'=> esc_html__( 'If', 'caldera-forms-community'),
+                'and'=> esc_html__( 'And', 'caldera-forms-community'),
+                'name'=> esc_html__('Name', 'caldera-forms-community'),
+                'disable'=> esc_html__( 'Disable', 'caldera-forms-community'),
+                'type'=> esc_html__('Type', 'caldera-forms-community'),
+                'add-conditional-group'=> esc_html__( 'Add Rule', 'caldera-forms-community'),
+                'applied-fields'=> esc_html__( 'Applied Fields', 'caldera-forms-community'),
+                'select-apply-fields'=> esc_html__( 'Select the fields to apply this condition to.', 'caldera-forms-community'),
+                'remove-condition'=> esc_html__( 'Remove Condition', 'caldera-forms-community'),
+                'remove-condfirm' => esc_html__('Are you sure you would like to remove this conditional group', 'caldera-forms-community'),
+                'show'=> esc_html__('Show', 'caldera-forms-community'),
+                'hide' => esc_html__( 'Hide', 'caldera-forms-community'),
+                'new-conditional'=> esc_html__( 'New Condition', 'caldera-forms-community'),
+                'fields' => esc_html__('Fields', 'caldera-forms-community'),
+                'add-condition' => esc_html__('Add Line', 'caldera-forms-community')
             ]
         ]);
     }
@@ -333,9 +333,9 @@ class Caldera_Forms_Admin_Assets
     public static function get_tooltips()
     {
         $tooltips = array(
-            'add_field_row' => esc_html__('Add field to row', 'caldera-forms'),
-            'split_row' => esc_html__('Split row.', 'caldera-forms'),
-            'delete_row' => esc_html__('Delete row.', 'caldera-forms'),
+            'add_field_row' => esc_html__('Add field to row', 'caldera-forms-community'),
+            'split_row' => esc_html__('Split row.', 'caldera-forms-community'),
+            'delete_row' => esc_html__('Delete row.', 'caldera-forms-community'),
         );
 
         /**

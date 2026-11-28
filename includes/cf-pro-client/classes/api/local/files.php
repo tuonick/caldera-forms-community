@@ -78,7 +78,7 @@ class files implements \Caldera_Forms_API_Route {
 			'file' => $request[ 'file' ],
 		]);
 
-		return new \WP_Error('404', __('File not found', 'caldera-forms'));
+		return new \WP_Error('404', __('File not found', 'caldera-forms-community'));
 	}
 
 	/**

@@ -14,13 +14,13 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 return array (
 	'_last_updated' => 'Fri, 21 Aug 2015 20:42:39 +0000',
 	'ID' => 'CF55d78d3e3624f',
-	'name' => __( 'Registration Form', 'caldera-forms' ),
+	'name' => __( 'Registration Form', 'caldera-forms-community' ),
 	'description' => '',
 	'db_support' => 1,
 	'pinned' => 0,
 	'hide_form' => 1,
 	'check_honey' => 1,
-	'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms' ),
+	'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms-community' ),
 	'avatar_field' => '',
 	'form_ajax' => 1,
 	'custom_callback' => '',
@@ -45,7 +45,7 @@ return array (
 				array (
 					'ID' => 'fld_1327818',
 					'type' => 'toggle_switch',
-					'label' => __( 'Number of People', 'caldera-forms' ),
+					'label' => __( 'Number of People', 'caldera-forms-community' ),
 					'slug' => 'number_of_people',
 					'conditions' =>
 						array (
@@ -68,17 +68,17 @@ return array (
 									'opt1186018' =>
 										array (
 											'value' => '',
-											'label' => __( 'One', 'caldera-forms' ),
+											'label' => __( 'One', 'caldera-forms-community' ),
 										),
 									'opt1400463' =>
 										array (
 											'value' => '',
-											'label' => __( 'Two', 'caldera-forms' ),
+											'label' => __( 'Two', 'caldera-forms-community' ),
 										),
 									'opt1453751' =>
 										array (
 											'value' => '',
-											'label' => __( 'Three', 'caldera-forms' ),
+											'label' => __( 'Three', 'caldera-forms-community' ),
 										),
 								),
 						),
@@ -87,7 +87,7 @@ return array (
 				array (
 					'ID' => 'fld_1812913',
 					'type' => 'text',
-					'label' => __( 'Person One Name', 'caldera-forms' ),
+					'label' => __( 'Person One Name', 'caldera-forms-community' ),
 					'slug' => 'person_one_name',
 					'conditions' =>
 						array (
@@ -107,7 +107,7 @@ return array (
 				array (
 					'ID' => 'fld_7290902',
 					'type' => 'email',
-					'label' => __( 'Person One Email', 'caldera-forms' ),
+					'label' => __( 'Person One Email', 'caldera-forms-community' ),
 					'slug' => 'person_one_email',
 					'conditions' =>
 						array (
@@ -126,7 +126,7 @@ return array (
 				array (
 					'ID' => 'fld_6900741',
 					'type' => 'text',
-					'label' => __( 'Person Two Name', 'caldera-forms' ),
+					'label' => __( 'Person Two Name', 'caldera-forms-community' ),
 					'slug' => 'person_two_name',
 					'conditions' =>
 						array (
@@ -146,7 +146,7 @@ return array (
 				array (
 					'ID' => 'fld_1561974',
 					'type' => 'email',
-					'label' => __( 'Person Two Email', 'caldera-forms' ),
+					'label' => __( 'Person Two Email', 'caldera-forms-community' ),
 					'slug' => 'person_two_email',
 					'conditions' =>
 						array (
@@ -165,7 +165,7 @@ return array (
 				array (
 					'ID' => 'fld_2458053',
 					'type' => 'email',
-					'label' => __( 'Person Three Email', 'caldera-forms' ),
+					'label' => __( 'Person Three Email', 'caldera-forms-community' ),
 					'slug' => 'person_three_email',
 					'conditions' =>
 						array (
@@ -184,7 +184,7 @@ return array (
 				array (
 					'ID' => 'fld_6241168',
 					'type' => 'text',
-					'label' => __( 'Person Three Name', 'caldera-forms' ),
+					'label' => __( 'Person Three Name', 'caldera-forms-community' ),
 					'slug' => 'person_three_name',
 					'conditions' =>
 						array (
@@ -204,7 +204,7 @@ return array (
 				array (
 					'ID' => 'fld_2668148',
 					'type' => 'button',
-					'label' => __( 'Submit', 'caldera-forms' ),
+					'label' => __( 'Submit', 'caldera-forms-community' ),
 					'slug' => 'submit',
 					'conditions' =>
 						array (
@@ -231,7 +231,7 @@ return array (
 					'con_9457156563497745' =>
 						array (
 							'id' => 'con_9457156563497745',
-							'name' => __( 'Two People', 'caldera-forms' ),
+							'name' => __( 'Two People', 'caldera-forms-community' ),
 							'type' => 'show',
 							'fields' =>
 								array (
@@ -265,7 +265,7 @@ return array (
 					'con_4812944559945067' =>
 						array (
 							'id' => 'con_4812944559945067',
-							'name' => __( 'Three People', 'caldera-forms' ),
+							'name' => __( 'Three People', 'caldera-forms-community' ),
 							'type' => 'show',
 							'group' =>
 								array (
@@ -297,7 +297,7 @@ return array (
 	'mailer' =>
 		array (
 			'enable_mailer' => 1,
-			'sender_name' => __( 'Caldera Forms Notification', 'caldera-forms' ),
+			'sender_name' => __( 'Caldera Forms Notification', 'caldera-forms-community' ),
 			'sender_email' => 'admin@local.dev',
 			'reply_to' => '',
 			'email_type' => 'html',

@@ -18,23 +18,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<ul class="caldera-editor-header-nav">
 		<li class="caldera-editor-logo">
 			<span class="caldera-forms-name">
-				<?php esc_html_e( 'Caldera Forms: Support', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Caldera Forms: Support', 'caldera-forms-community' ); ?>
 			</span>
 
 		</li>
 		<li class="caldera-forms-toolbar-link" id="support-nav-info">
 			<a href="#info">
-				<?php esc_html_e( 'How To Get Support', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'How To Get Support', 'caldera-forms-community' ); ?>
 			</a>
 		</li>
 		<li class="caldera-forms-toolbar-link" id="support-nav-debug">
 			<a href="#debug">
-				<?php esc_html_e( 'Debug Information', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Debug Information', 'caldera-forms-community' ); ?>
 			</a>
 		</li>
 		<li class="caldera-forms-toolbar-link" id="support-nav-beta">
 			<a href="#beta">
-				<?php esc_html_e( 'Get Latest Beta', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Get Latest Beta', 'caldera-forms-community' ); ?>
 			</a>
 		</li>
 

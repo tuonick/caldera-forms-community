@@ -45,8 +45,8 @@ class tab
 	public function add_tab(array $panels = [])
 	{
 		$panels[ 'form_layout' ][ 'tabs' ][ 'cf-pro' ] = [
-			'name' => __('Pro', 'caldera-forms'),
-			'label' => __('Caldera Forms Pro Settings For This Form', 'caldera-forms'),
+			'name' => __('Pro', 'caldera-forms-community'),
+			'label' => __('Caldera Forms Pro Settings For This Form', 'caldera-forms-community'),
 			'location' => 'lower',
 			'actions' => [],
 			'side_panel' => null,

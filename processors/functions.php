@@ -62,14 +62,14 @@ function caldera_forms_conditional_recipients_fields(){
 		array(
 			'id'    => 'conditional-recipient',
 			'type'  => 'email',
-			'label' => __( 'Email Address', 'caldera-forms' ),
+			'label' => __( 'Email Address', 'caldera-forms-community' ),
 			'magic' => true
 		),
 		array(
 			'id'    => 'remove-default',
 			'type'  => 'checkbox',
-			'label' => __( 'Remove Default?', 'caldera-forms' ),
-			'description' => __( 'If this conditional is used, default recipient will be removed from recipients', 'caldera-forms' )
+			'label' => __( 'Remove Default?', 'caldera-forms-community' ),
+			'description' => __( 'If this conditional is used, default recipient will be removed from recipients', 'caldera-forms-community' )
 		)
 	);
 

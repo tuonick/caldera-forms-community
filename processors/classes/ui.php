@@ -388,7 +388,7 @@ class Caldera_Forms_Processor_UI {
 			return;
 		}
 
-		return sprintf( '<div class="error"><p>%1s</p></div>', __( sprintf( '%1s requires a valid SSL certificate. It will only function in test mode unless SSL/HTTPS is used. Your site does not appear to be using the secure HTTPS protocol.', $name ), 'caldera-forms' ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Message pattern is built at runtime from the processor dependency data; kept as is.
+		return sprintf( '<div class="error"><p>%1s</p></div>', __( sprintf( '%1s requires a valid SSL certificate. It will only function in test mode unless SSL/HTTPS is used. Your site does not appear to be using the secure HTTPS protocol.', $name ), 'caldera-forms-community' ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Message pattern is built at runtime from the processor dependency data; kept as is.
 
 	}
 

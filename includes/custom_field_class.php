@@ -22,7 +22,7 @@ function cf_apply_field_classes($classes, $field, $form){ // phpcs:ignore WordPr
 function cf_custom_field_classes(){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 ?>
 <div class="caldera-config-group customclass-field">
-	<label><?php echo esc_html__('Custom Class', 'caldera-forms'); ?> </label>
+	<label><?php echo esc_html__('Custom Class', 'caldera-forms-community'); ?> </label>
 	<div class="caldera-config-field">
 		<input type="text" class="block-input field-config" name="{{_name}}[custom_class]" value="{{custom_class}}">
 	</div>
@@ -38,8 +38,8 @@ function cf_live_gravatar_field($fieldtypes){ // phpcs:ignore WordPress.NamingCo
 	$fieldtypes['live_gravatar'] = array(
 		"field"			=>	"Gravatar",
 		"file"			=>	CFCORE_PATH . "fields/gravatar/field.php",
-		"category"		=>	__( 'Special' , 'caldera-forms' ),
-		"description" 	=> __( 'A live gravatar preview', 'caldera-forms' ),
+		"category"		=>	__( 'Special' , 'caldera-forms-community' ),
+		"description" 	=> __( 'A live gravatar preview', 'caldera-forms-community' ),
 		'icon'          => CFCORE_URL . 'assets/build/images/user.svg',
 		"setup"			=>	array(
 			"template"	=>	CFCORE_PATH . "fields/gravatar/config.php",

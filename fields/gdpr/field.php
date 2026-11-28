@@ -15,7 +15,7 @@ $privacy_page_url = caldera_forms_privacy_policy_page_url();
 if( !empty( $field['config']['title_attr'] ) ) {
     $title_attribute = $field['config']['title_attr'];
 }else{
-    $title_attribute = __('Privacy Policy Page', 'caldera-forms');
+    $title_attribute = __('Privacy Policy Page', 'caldera-forms-community');
 }
 ?>
 

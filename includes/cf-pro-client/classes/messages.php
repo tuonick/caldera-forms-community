@@ -86,7 +86,7 @@ class messages
 			return message::from_array($data);
 		}
 
-		throw new Exception( esc_html__( 'Could not store message', 'caldera-forms' ) );
+		throw new Exception( esc_html__( 'Could not store message', 'caldera-forms-community' ) );
 
 	}
 
@@ -203,7 +203,7 @@ class messages
 			return message::from_array($results);
 		}
 
-		throw new Exception( esc_html__( 'Could not find message.', 'caldera-forms' ) );
+		throw new Exception( esc_html__( 'Could not find message.', 'caldera-forms-community' ) );
 
 	}
 

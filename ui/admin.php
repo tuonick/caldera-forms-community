@@ -29,7 +29,7 @@ if(empty($style_includes)){
 
 
 // create user modal buttons
-$modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-trigger button", "onClick": "baldrickTriggers()", "data-action" : "create_form", "data-active-class": "disabled", "data-load-class": "disabled", "data-callback": "new_form_redirect", "data-before" : "serialize_modal_form", "data-modal-autoclose" : "new_form" }|right';
+$modal_new_form = esc_html__('Create Form', 'caldera-forms-community').'|{"class": "ajax-trigger button", "onClick": "baldrickTriggers()", "data-action" : "create_form", "data-active-class": "disabled", "data-load-class": "disabled", "data-callback": "new_form_redirect", "data-before" : "serialize_modal_form", "data-modal-autoclose" : "new_form" }|right';
 
 ?><div class="caldera-editor-header">
 
@@ -51,9 +51,9 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
                             data-modal-height="80%"
                             data-load-class="none" data-modal="new_form"
                             data-nonce="<?php echo esc_attr( wp_create_nonce('cf_create_form') ); ?>"
-                            data-modal-title="<?php esc_attr_e('Create New Form', 'caldera-forms' ); ?>"
+                            data-modal-title="<?php esc_attr_e('Create New Form', 'caldera-forms-community' ); ?>"
                             data-template="#new-form-tmpl">
-                        <?php  esc_html_e('New Form', 'caldera-forms'); ?>
+                        <?php  esc_html_e('New Form', 'caldera-forms-community'); ?>
                     </button>
                 </li>
                 <li class="caldera-forms-toolbar-item">
@@ -66,16 +66,16 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
                             data-load-class="none"
                             data-modal="import_form"
                             data-template="#import-form-tmpl"
-                            data-modal-title="<?php esc_attr_e('Import Form', 'caldera-forms' ); ?>">
-                        <?php  esc_html_e('Import', 'caldera-forms'); ?>
+                            data-modal-title="<?php esc_attr_e('Import Form', 'caldera-forms-community' ); ?>">
+                        <?php  esc_html_e('Import', 'caldera-forms-community'); ?>
                     </button>
                 </li>
                 <li class="caldera-forms-toolbar-item separator">&nbsp;&nbsp;</li>
                 <li class="caldera-forms-toolbar-item" id="cf-email-settings-item">
                     <?php
                     printf('<button class="button" id="cf-email-settings" title="%s">%s</button>',
-                        esc_attr__('Click to modify Caldera Forms email settings', 'caldera-forms'),
-                        esc_html__('Email Settings', 'caldera-forms')
+                        esc_attr__('Click to modify Caldera Forms email settings', 'caldera-forms-community'),
+                        esc_html__('Email Settings', 'caldera-forms-community')
                     );
                     ?>
                 </li>
@@ -85,12 +85,12 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
                             data-modal-width="400" data-modal-height="405" data-modal-element="div" data-load-class="none"
                             data-modal="front_settings" data-template="#front-settings-tmpl"
                             data-callback="toggle_front_end_settings"
-                            data-modal-title="<?php esc_attr_e('General Settings', 'caldera-forms'); ?>"
-                            title="<?php esc_attr_e('General Settings', 'caldera-forms'); ?>">
+                            data-modal-title="<?php esc_attr_e('General Settings', 'caldera-forms-community'); ?>"
+                            title="<?php esc_attr_e('General Settings', 'caldera-forms-community'); ?>">
                         <?php
                         printf('<span title="%s">%s</span>',
-                            esc_attr__('Click to modify Caldera Forms general settings', 'caldera-forms'),
-                            esc_html__('General Settings', 'caldera-forms')
+                            esc_attr__('Click to modify Caldera Forms general settings', 'caldera-forms-community'),
+                            esc_html__('General Settings', 'caldera-forms-community')
                         );
                         ?>
                     </button>
@@ -99,14 +99,14 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
                 <li class="caldera-forms-toolbar-item" id="cf-form-order-item">
                     <?php
                     if ('name' === $orderby) {
-                        $text = __('Order Forms By ID', 'caldera-forms');
+                        $text = __('Order Forms By ID', 'caldera-forms-community');
                         $url = Caldera_Forms_Admin::main_admin_page_url();
                     } else {
-                        $text = __('Order Forms By Name', 'caldera-forms');
+                        $text = __('Order Forms By Name', 'caldera-forms-community');
                         $url = Caldera_Forms_Admin::main_admin_page_url('name');
                     }
                     printf('<a  class="button" id="cf-form-order" title="%s" href="%s">%s</a>',
-                        esc_attr__('Click to change order of the forms', 'caldera-forms'),
+                        esc_attr__('Click to change order of the forms', 'caldera-forms-community'),
                         esc_url($url),
                         esc_html($text)
                     );
@@ -116,15 +116,15 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
                 <li class="caldera-forms-toolbar-item caldera-forms-hide-when-entry-viewer-closed" id="caldera-forms-close-entry-viewer-wrap" style="display: none;visibility: hidden" aria-hidden="true">
                     <?php
                     printf('<button title="%s" class="button" id="caldera-forms-close-entry-viewer">%s</button>',
-                        esc_attr__('Click to close entry Viewer', 'caldera-forms'),
-                        esc_html__('Close Entry Viewer', 'caldera-forms')
+                        esc_attr__('Click to close entry Viewer', 'caldera-forms-community'),
+                        esc_html__('Close Entry Viewer', 'caldera-forms-community')
                     );
                     ?>
                 </li>
                 <?php if (isset($_GET['message_resent'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display of a notice only; no state change. ?>
                     <li class="caldera-forms-toolbar-item separator">&nbsp;&nbsp;</li>
                     <li class="caldera-forms-toolbar-item success">
-                        <?php esc_html_e('Message Resent', 'caldera-forms'); ?>
+                        <?php esc_html_e('Message Resent', 'caldera-forms-community'); ?>
                     </li>
             <?php } ?>
             <?php else : //is deprecated
@@ -157,8 +157,8 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
 		<table class="widefat fixed">
 			<thead>
 				<tr>
-					<th><?php esc_html_e('Form', 'caldera-forms'); ?></th>
-					<th style="width:5em; text-align:center;"><?php esc_html_e('Entries', 'caldera-forms'); ?></th>
+					<th><?php esc_html_e('Form', 'caldera-forms-community'); ?></th>
+					<th style="width:5em; text-align:center;"><?php esc_html_e('Entries', 'caldera-forms-community'); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -176,21 +176,21 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
 					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table, result must be fresh.
 					$total = $wpdb->get_var($wpdb->prepare("SELECT COUNT(`id`) AS `total` FROM `" . $wpdb->prefix . "cf_form_entries` WHERE `form_id` = %s AND `status` = 'active';", $form_id));
 				}else{
-					$total = __('Disabled', 'caldera-forms');
+					$total = __('Disabled', 'caldera-forms-community');
 				}
 
 				?>
 
 				<tr id="<?php  echo esc_attr( trim( 'form_row_' . $form_id ) ); ?>" class="<?php echo esc_attr( $class ); ?> form_entry_row">
 					<td class="<?php if( !empty( $form['form_draft'] ) ) { echo 'draft-form'; }else{ echo 'active-form'; } ?>">
-						<span class="cf-form-name-preview"><?php echo esc_html( $form[ 'name' ] ); ?></span> <input readonly type="text" class="cf-shortcode-preview" value="<?php echo esc_attr( '[caldera_form id="' . trim( $form[ 'ID' ] ) . '"]'); ?>"> <span class="cf-form-shortcode-preview"><?php echo esc_html__( 'Get Shortcode', 'caldera-forms' ); ?></span>
+						<span class="cf-form-name-preview"><?php echo esc_html( $form[ 'name' ] ); ?></span> <input readonly type="text" class="cf-shortcode-preview" value="<?php echo esc_attr( '[caldera_form id="' . trim( $form[ 'ID' ] ) . '"]'); ?>"> <span class="cf-form-shortcode-preview"><?php echo esc_html__( 'Get Shortcode', 'caldera-forms-community' ); ?></span>
 
 						<?php if( !empty( $form['debug_mailer'] ) ) { ?>
-						<span style="color: rgb(207, 0, 0);" class="description"><?php esc_html_e('Mailer Debug enabled.', 'caldera-forms') ;?></span>
+						<span style="color: rgb(207, 0, 0);" class="description"><?php esc_html_e('Mailer Debug enabled.', 'caldera-forms-community') ;?></span>
 						<?php } ?>
 
 						<div class="row-actions">
-						<?php if( empty( $form['_external_form'] ) ){ ?><span class="edit"><a class="form-control" href="<?php echo esc_url( Caldera_Forms_Admin::form_edit_link( $form_id ) ); ?>"><?php echo esc_html__('Edit', 'caldera-forms' ); ?></a> | </span>
+						<?php if( empty( $form['_external_form'] ) ){ ?><span class="edit"><a class="form-control" href="<?php echo esc_url( Caldera_Forms_Admin::form_edit_link( $form_id ) ); ?>"><?php echo esc_html__('Edit', 'caldera-forms-community' ); ?></a> | </span>
 						<span class="edit"><a class="form-control ajax-trigger" href="#entres"
 						data-load-element="<?php echo esc_attr( '#form_row_' . trim( $form_id ) ); ?>"
 						data-action="toggle_form_state"
@@ -199,13 +199,13 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
 						data-callback="set_form_state"
 						data-form="<?php echo esc_attr( trim( $form_id ) ); ?>"
 
-						><?php if( !empty( $form['form_draft'] ) ) { echo esc_html__('Enable', 'caldera-forms'); }else{ echo esc_html__('Disable', 'caldera-forms'); } ?></a> | </span><?php } ?>
+						><?php if( !empty( $form['form_draft'] ) ) { echo esc_html__('Enable', 'caldera-forms-community'); }else{ echo esc_html__('Disable', 'caldera-forms-community'); } ?></a> | </span><?php } ?>
 
 						<?php if(!empty($form['db_support'])) { ?>
 							<span class="edit">
 								<?php if (  ! version_compare( PHP_VERSION, '5.3.0', '>=' ) ) {
 									// translators: %s: documentation URL
-									echo '<span title="' . esc_attr( sprintf( __( 'Entry viewer is disabled due to your PHP version, see %s', 'caldera-forms' ), 'https://calderaforms.com/php?utm_source=wp-admin&utm_keyword=entry_viewer_php_version' ) ) .'" data-toggle="tooltip" data-placement="bottom" class="disabled">' . esc_html__( 'Entries', 'caldera-forms' ) . '</span> |';
+									echo '<span title="' . esc_attr( sprintf( __( 'Entry viewer is disabled due to your PHP version, see %s', 'caldera-forms-community' ), 'https://calderaforms.com/php?utm_source=wp-admin&utm_keyword=entry_viewer_php_version' ) ) .'" data-toggle="tooltip" data-placement="bottom" class="disabled">' . esc_html__( 'Entries', 'caldera-forms-community' ) . '</span> |';
 								} else { ?>
 									<a class="form-control form-entry-trigger ajax-trigger cf-entry-viewer-link"
 										onClick="baldrickTriggers()"
@@ -222,7 +222,7 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
 									   data-callback="setup_pagination"
 									   data-status="active"
 									   data-page="1"
-									><?php esc_html_e( 'Entries', 'caldera-forms' ); ?></a> | </span><?php }
+									><?php esc_html_e( 'Entries', 'caldera-forms-community' ); ?></a> | </span><?php }
 						}?>
 						<input type="hidden" id="form-export-<?php echo esc_attr( $form_id ); ?>" value='{ "formslug" : "<?php echo esc_attr( sanitize_title( $form['name'] ) ); ?>", "formid" : "<?php echo esc_attr( $form_id ); ?>", "nonce" : "<?php echo esc_attr( wp_create_nonce( 'cf_del_frm' ) ); ?>" }'>
 						<?php if( empty( $form['_external_form'] ) ){ ?><span class="export"><a class="form-control ajax-trigger"
@@ -236,12 +236,12 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
 							?>
 							data-modal="export"
 							data-modal-height="400"
-							data-modal-title="<?php echo esc_attr( __('Export Form', 'caldera-forms') ); ?>"
+							data-modal-title="<?php echo esc_attr( __('Export Form', 'caldera-forms-community') ); ?>"
 							data-request="<?php echo esc_attr( '#form-export-' . trim( $form_id ) ); ?>"
 							data-type="json"
-							data-modal-buttons="<?php echo esc_attr( __( 'Export Form', 'caldera-forms' ) ); ?>|<?php echo esc_attr( json_encode( $buttons ) ); ?>"
+							data-modal-buttons="<?php echo esc_attr( __( 'Export Form', 'caldera-forms-community' ) ); ?>|<?php echo esc_attr( json_encode( $buttons ) ); ?>"
 							data-template="#cf-export-template"
-							href="#export"><?php esc_html_e('Export', 'caldera-forms'); ?></a> | </span><?php } ?>
+							href="#export"><?php esc_html_e('Export', 'caldera-forms-community'); ?></a> | </span><?php } ?>
 						<span>
                             <a
                                 class="ajax-trigger clone-form-<?php echo esc_attr( $form_id ); ?>"
@@ -254,13 +254,13 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
                                 data-load-class="none"
                                 data-modal="new_clone"
                                 data-nonce="<?php echo esc_attr( wp_create_nonce( 'cf_create_form' ) ); ?>"
-                                data-modal-title="<?php esc_attr_e('Clone Form', 'caldera-forms'); ?>"
+                                data-modal-title="<?php esc_attr_e('Clone Form', 'caldera-forms-community'); ?>"
                                 data-template="#new-form-tmpl"
                             >
-                                <?php echo esc_html__('Clone', 'caldera-forms'); ?>
+                                <?php echo esc_html__('Clone', 'caldera-forms-community'); ?>
                             </a>
                             <?php if( empty( $form['_external_form'] ) ){ ?> | </span>
-						<span class="trash form-delete"><a class="form-control" data-confirm="<?php echo esc_attr__('This will delete this form permanently. Continue?', 'caldera-forms'); ?>" href="admin.php?page=caldera-forms&delete=<?php echo esc_attr( trim( $form_id ) ); ?>&cal_del=<?php echo esc_attr( wp_create_nonce( 'cf_del_frm' ) ); ?>"><?php echo esc_html__('Delete', 'caldera-forms' ); ?></a></span><?php } ?>
+						<span class="trash form-delete"><a class="form-control" data-confirm="<?php echo esc_attr__('This will delete this form permanently. Continue?', 'caldera-forms-community'); ?>" href="admin.php?page=caldera-forms&delete=<?php echo esc_attr( trim( $form_id ) ); ?>&cal_del=<?php echo esc_attr( wp_create_nonce( 'cf_del_frm' ) ); ?>"><?php echo esc_html__('Delete', 'caldera-forms-community' ); ?></a></span><?php } ?>
 
 
 						</div>
@@ -282,21 +282,21 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
 		<?php }else{ ?>
 		<div id="cf-you-have-no-forms">
 			<p style="margin: 24px;">
-				<?php esc_html_e( 'You don\'t have any forms yet.', 'caldera-forms'); ?>
+				<?php esc_html_e( 'You don\'t have any forms yet.', 'caldera-forms-community'); ?>
 			</p>
 
 		</div>
 		<div class="caldera-forms-clippy-zone-inner-wrap">
 			<div class="caldera-forms-clippy">
 				<h2>
-					<?php esc_html_e( 'New To Caldera Forms?', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'New To Caldera Forms?', 'caldera-forms-community' ); ?>
 				</h2>
 				<p>
-					<?php esc_html_e( 'We have a complete getting started guide for new users.', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'We have a complete getting started guide for new users.', 'caldera-forms-community' ); ?>
 				</p>
 
 				<a href="https://calderaforms.com/getting-started?utm-source=wp-admin&utm_campaign=clippy&utm_term=no-forms" target="_blank" class="bt-btn btn btn-orange">
-					<?php esc_html_e( 'Read Now', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Read Now', 'caldera-forms-community' ); ?>
 				</a>
 			</div>
 		</div>
@@ -311,14 +311,14 @@ $modal_new_form = esc_html__('Create Form', 'caldera-forms').'|{"class": "ajax-t
                     <div class="caldera-forms-clippy"
                          style="background-color:white;border-left: 4px solid #dc3232;">
                         <h2>
-                            <?php esc_html_e( 'Your Forms Might Be Marked Insecure', 'caldera-forms' ); ?>
+                            <?php esc_html_e( 'Your Forms Might Be Marked Insecure', 'caldera-forms-community' ); ?>
                         </h2>
                         <p>
-                            <?php esc_html_e( 'WordPress reports that you are not using SSL. Your forms may be marked insecure by browsers if not loaded using HTTPS.', 'caldera-forms' ); ?>
+                            <?php esc_html_e( 'WordPress reports that you are not using SSL. Your forms may be marked insecure by browsers if not loaded using HTTPS.', 'caldera-forms-community' ); ?>
                         </p>
                         <a href="https://calderaforms.com/docs/ssl?utm-source=wp-admin&utm_campaign=clippy&utm_term=support"
                            target="_blank" class="bt-btn btn btn-green" style="width: 80%;margin-left:5%;">
-                            <?php esc_html_e( 'Learn More', 'caldera-forms' ); ?>
+                            <?php esc_html_e( 'Learn More', 'caldera-forms-community' ); ?>
                         </a>
                     </div>
                 </div>
@@ -403,7 +403,7 @@ function get_front_end_settings( obj ){
 }
 
 function extend_fail_notice(el){
-	jQuery("#extend_cf_baldrickModalBody").html('<div class="alert error"><p><?php echo wp_kses_post( __('Looks like something is not working. Please try again a little later or post to the <a href="http://wordpress.org/support/plugin/caldera-forms" target="_blank">support forum</a>.', 'caldera-forms') ); ?></p></div>');
+	jQuery("#extend_cf_baldrickModalBody").html('<div class="alert error"><p><?php echo wp_kses_post( __('Looks like something is not working. Please try again a little later or post to the <a href="http://wordpress.org/support/plugin/caldera-forms" target="_blank">support forum</a>.', 'caldera-forms-community') ); ?></p></div>');
 }
 
 function start_new_form(obj){
@@ -504,7 +504,7 @@ jQuery( function( $ ){
 			$clippy = jQuery('#caldera-forms-clippy');
 
 		if( inEmailSettings ){
-			jQuery( this ).html( '<?php esc_html_e( 'Email Settings', 'caldera-forms' ); ?>' );
+			jQuery( this ).html( '<?php esc_html_e( 'Email Settings', 'caldera-forms-community' ); ?>' );
 			inEmailSettings = false;
 			$otherButtons.removeClass( 'disabled' );
 			$emailSettingsUI.hide().attr( 'aria-hidden', 'true' ).css( 'visibility', 'hidden' );
@@ -513,11 +513,11 @@ jQuery( function( $ ){
 			$clippy.show().attr( 'aria-hidden', 'false' ).css( 'visibility', 'visible' );
 		}else{
 			inEmailSettings = true;
-			jQuery( this ).html( '<?php esc_html_e( 'Close Email Settings', 'caldera-forms' ); ?>' );
+			jQuery( this ).html( '<?php esc_html_e( 'Close Email Settings', 'caldera-forms-community' ); ?>' );
 			$otherButtons.addClass( 'disabled' );
 			$mainUI.hide().attr( 'aria-hidden', 'true' ).css( 'visibility', 'hidden' );
 			$emailSettingsUI.show().attr( 'aria-hidden', 'false' ).css( 'visibility', 'visible' );
-			jQuery( this ).html = "<?php esc_html__( 'Email Settings', 'caldera-forms' ); ?>";
+			jQuery( this ).html = "<?php esc_html__( 'Email Settings', 'caldera-forms-community' ); ?>";
 			$clippy.hide().attr( 'aria-hidden', 'true' ).css( 'visibility', 'hidden' );
 			$toggles.hide().attr( 'aria-hidden', 'true' ).css( 'visibility', 'hidden' );
 		}

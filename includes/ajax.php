@@ -38,10 +38,10 @@ function cf_form_ajaxsetup($form){ // phpcs:ignore WordPress.NamingConventions.P
 ?>
 <div class="caldera-config-group">
 	<fieldset>
-		<legend><?php echo esc_html__( 'Ajax Submissions', 'caldera-forms'); ?></legend>
+		<legend><?php echo esc_html__( 'Ajax Submissions', 'caldera-forms-community'); ?></legend>
 		<div class="caldera-config-field">
 			<input type="checkbox" id="caldera-forms-enable_ajax" value="1" name="config[form_ajax]" class="field-config"<?php if(isset($form['form_ajax'])){ echo ' checked="checked"'; } ?>>
-			<label for="caldera-forms-enable_ajax"><?php echo esc_html__( 'Enable Ajax Submissions. (No page reloads)', 'caldera-forms'); ?></label>
+			<label for="caldera-forms-enable_ajax"><?php echo esc_html__( 'Enable Ajax Submissions. (No page reloads)', 'caldera-forms-community'); ?></label>
 		</div>
 	</fieldset>
 </div>
@@ -49,9 +49,9 @@ function cf_form_ajaxsetup($form){ // phpcs:ignore WordPress.NamingConventions.P
 
 <div class="caldera-config-group">
 	<fieldset>
-		<legend><?php esc_html_e( 'Custom Callback', 'caldera-forms'); ?></legend>
+		<legend><?php esc_html_e( 'Custom Callback', 'caldera-forms-community'); ?></legend>
 		<div class="caldera-config-field">
-			<input id="caldera-forms-custom_callback" type="checkbox" onclick="jQuery('#custom_callback_panel').toggle();" value="1" name="config[has_ajax_callback]" class="field-config"<?php if(isset($form['has_ajax_callback'])){ echo ' checked="checked"'; } ?>><label for="caldera-forms-custom_callback"><?php echo esc_html__( 'Add a custom Javascript callback handlers on submission.', 'caldera-forms'); ?></label>
+			<input id="caldera-forms-custom_callback" type="checkbox" onclick="jQuery('#custom_callback_panel').toggle();" value="1" name="config[has_ajax_callback]" class="field-config"<?php if(isset($form['has_ajax_callback'])){ echo ' checked="checked"'; } ?>><label for="caldera-forms-custom_callback"><?php echo esc_html__( 'Add a custom Javascript callback handlers on submission.', 'caldera-forms-community'); ?></label>
 		</div>
 	</fieldset>
 
@@ -62,10 +62,10 @@ function cf_form_ajaxsetup($form){ // phpcs:ignore WordPress.NamingConventions.P
 	<div class="caldera-config-group">
 		<fieldset>
 			<legend>
-				<?php esc_html_e( 'Inhibit Notices', 'caldera-forms'); ?>
+				<?php esc_html_e( 'Inhibit Notices', 'caldera-forms-community'); ?>
 			</legend>
 			<div class="caldera-config-field">
-				<input id="caldera-forms-inhbit_notices" type="checkbox" value="1" name="config[inhibit_notice]" class="field-config"<?php if(isset($form['inhibit_notice'])){ echo ' checked="checked"'; } ?>><label for="caldera-forms-inhbit_notices"><?php esc_html_e("Don't show default alerts (success etc.)", 'caldera-forms'); ?></label>
+				<input id="caldera-forms-inhbit_notices" type="checkbox" value="1" name="config[inhibit_notice]" class="field-config"<?php if(isset($form['inhibit_notice'])){ echo ' checked="checked"'; } ?>><label for="caldera-forms-inhbit_notices"><?php esc_html_e("Don't show default alerts (success etc.)", 'caldera-forms-community'); ?></label>
 			</div>
 		</fieldset>
 	</div>
@@ -74,12 +74,12 @@ function cf_form_ajaxsetup($form){ // phpcs:ignore WordPress.NamingConventions.P
 	<div class="caldera-config-group" style="width:500px;">
 		<fieldset>
 			<legend>
-				<?php esc_html_e( 'Callback Function', 'caldera-forms'); ?>
+				<?php esc_html_e( 'Callback Function', 'caldera-forms-community'); ?>
 			</legend>
 			<div class="caldera-config-field">
 				<input id="caldera-forms-custom_callback" type="text" value="<?php echo esc_attr( $form['custom_callback'] ); ?>" name="config[custom_callback]" class="field-config block-input" aria-describedby="caldera-forms-custom_callback-desc">
 				<p class="description" id="caldera-forms-custom_callback-desc">
-					<?php esc_html_e('Javascript function to call on submission. Passed an object containing form submission result.', 'caldera-forms' ); ?> <a href="#" onclick="jQuery('#json_callback_example').toggle();return false;"><?php esc_html_e( 'See Example', 'caldera-forms' ); ?></a>
+					<?php esc_html_e('Javascript function to call on submission. Passed an object containing form submission result.', 'caldera-forms-community' ); ?> <a href="#" onclick="jQuery('#json_callback_example').toggle();return false;"><?php esc_html_e( 'See Example', 'caldera-forms-community' ); ?></a>
 				</p>
 					<pre id="json_callback_example" style="display:none;"><?php echo esc_html('
 {    
@@ -111,10 +111,10 @@ function cf_form_ajaxsetup($form){ // phpcs:ignore WordPress.NamingConventions.P
 <div class="caldera-config-group">
 	<fieldset>
 		<legend>
-			<?php echo esc_html__( 'Multiple Ajax Submissions', 'caldera-forms'); ?>
+			<?php echo esc_html__( 'Multiple Ajax Submissions', 'caldera-forms-community'); ?>
 		</legend>
 		<div class="caldera-config-field">
-			<input for="caldera-forms-multi-ajax" type="checkbox" value="1" name="config[form_ajax_post_submission_disable]" class="field-config"<?php if(isset($form['form_ajax_post_submission_disable'])){ echo ' checked="checked"'; } ?>><label for="caldera-forms-multi-ajax"><?php esc_html_e( 'If set, form can be submitted multiple times with out a new page load.', 'caldera-forms'); ?></label>
+			<input for="caldera-forms-multi-ajax" type="checkbox" value="1" name="config[form_ajax_post_submission_disable]" class="field-config"<?php if(isset($form['form_ajax_post_submission_disable'])){ echo ' checked="checked"'; } ?>><label for="caldera-forms-multi-ajax"><?php esc_html_e( 'If set, form can be submitted multiple times with out a new page load.', 'caldera-forms-community'); ?></label>
 		</div>
 	</fieldset>
 </div>
@@ -156,7 +156,7 @@ function cf_ajax_redirect($type, $url, $form){ // phpcs:ignore WordPress.NamingC
 			$form_id = 'caldera_form_' . $query['cf_su'];
 		}else{
 			$out['url'] = $url;
-			$notices['success']['note'] = esc_html__( 'Redirecting', 'caldera-forms');
+			$notices['success']['note'] = esc_html__( 'Redirecting', 'caldera-forms-community');
 		}
 	}elseif($type == 'preprocess'){
 		if(isset($query['cf_er'])){
@@ -167,7 +167,7 @@ function cf_ajax_redirect($type, $url, $form){ // phpcs:ignore WordPress.NamingC
 
 		}else{
 			$out['url'] = $url;
-			$notices['success']['note'] = esc_html__( 'Redirecting', 'caldera-forms');
+			$notices['success']['note'] = esc_html__( 'Redirecting', 'caldera-forms-community');
 		}
 
 	}elseif($type == 'error'){

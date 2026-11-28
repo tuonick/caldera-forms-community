@@ -1,37 +1,37 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
-	<label for="{{_id}}_element"><?php echo esc_html__('Element', 'caldera-forms'); ?></label>
+	<label for="{{_id}}_element"><?php echo esc_html__('Element', 'caldera-forms-community'); ?></label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_element" type="text" class="input-block field-config" name="{{_name}}[element]" value="{{element}}">
 	</div>
 </div>
 <div class="caldera-config-group">
-	<label for="{{_id}}_classes"><?php echo esc_html__('Classes', 'caldera-forms'); ?></label>
+	<label for="{{_id}}_classes"><?php echo esc_html__('Classes', 'caldera-forms-community'); ?></label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_classes" type="text" class="input-block field-config" name="{{_name}}[classes]" value="{{classes}}">
 	</div>
 </div>
 <div class="caldera-config-group">
-	<label for="{{_id}}_before"><?php echo esc_html__('Before', 'caldera-forms'); ?></label>
+	<label for="{{_id}}_before"><?php echo esc_html__('Before', 'caldera-forms-community'); ?></label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_before" type="text" class="input-block field-config" name="{{_name}}[before]" value="{{before}}">
 	</div>
 </div>
 <div class="caldera-config-group">
-	<label for="{{_id}}_after"><?php echo esc_html__('After', 'caldera-forms'); ?></label>
+	<label for="{{_id}}_after"><?php echo esc_html__('After', 'caldera-forms-community'); ?></label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_after" type="text" class="input-block field-config" name="{{_name}}[after]" value="{{after}}">
 	</div>
 </div>
 <div class="caldera-config-group">
 	<div class="caldera-config-field">
-		<label><input id="{{_id}}_fixed" type="checkbox" class="field-config" name="{{_name}}[fixed]" value="1" {{#if fixed}}checked="checked"{{/if}}> <?php echo esc_html__('Money Format', 'caldera-forms'); ?></label>
+		<label><input id="{{_id}}_fixed" type="checkbox" class="field-config" name="{{_name}}[fixed]" value="1" {{#if fixed}}checked="checked"{{/if}}> <?php echo esc_html__('Money Format', 'caldera-forms-community'); ?></label>
 	</div>
 </div>
 
 <div class="caldera-config-group" id="{{_id}}_thousand_separator">
 	<label for="{{_id}}_sep">
-		<?php esc_html_e('Thousands Separator', 'caldera-forms'); ?>
+		<?php esc_html_e('Thousands Separator', 'caldera-forms-community'); ?>
 	</label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_sep" type="text" class="field-config" name="{{_name}}[thousand_separator]" value="{{#if thousand_separator}}{{thousand_separator}}{{else}},{{/if}}">
@@ -39,7 +39,7 @@
 </div>
 <div class="caldera-config-group" id="{{_id}}_decimal_separator">
 	<label for="{{_id}}_sep_decimal">
-		<?php esc_html_e('Decimal Separator', 'caldera-forms'); ?>
+		<?php esc_html_e('Decimal Separator', 'caldera-forms-community'); ?>
 	</label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_sep_decimal" type="text" class="field-config" name="{{_name}}[decimal_separator]" value="{{#if decimal_separator}}{{decimal_separator}}{{else}}.{{/if}}">
@@ -48,7 +48,7 @@
 
 <div class="caldera-config-group">
 	<div class="caldera-config-field">
-		<label><input id="{{_id}}_manual" type="checkbox" class="field-config" name="{{_name}}[manual]" value="1" {{#if manual}}checked="checked"{{/if}}> <?php echo esc_html__('Manual Formula', 'caldera-forms'); ?></label>
+		<label><input id="{{_id}}_manual" type="checkbox" class="field-config" name="{{_name}}[manual]" value="1" {{#if manual}}checked="checked"{{/if}}> <?php echo esc_html__('Manual Formula', 'caldera-forms-community'); ?></label>
 	</div>
 </div>
 <div id="{{_id}}_autobox">
@@ -61,7 +61,7 @@
 		data-id="{{_id}}"
 		data-request="calc_add_group"
 		data-callback="init_calc_group"
-		><?php echo esc_html__('Add Operator Group', 'caldera-forms'); ?></button>
+		><?php echo esc_html__('Add Operator Group', 'caldera-forms-community'); ?></button>
 	</div>
 	<br>
 	<div id="{{_id}}_operator_groups" class="calculation-groups-wrap"></div>
@@ -72,7 +72,7 @@
 	<textarea name="{{_name}}[manual_formula]" class="field-config block-input">{{manual_formula}}</textarea>
 	<p class="description"><?php
 	/* translators: %field_slug% is a literal tag replaced by the field slug at runtime, do not translate it. */
-	echo esc_html__('Use %field_slug% as field value variables', 'caldera-forms');
+	echo esc_html__('Use %field_slug% as field value variables', 'caldera-forms-community');
 	?></p>
 </div>
 <br><br><br>

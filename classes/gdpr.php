@@ -217,7 +217,7 @@ class Caldera_Forms_GDPR
                         'value' => $field_value->get_value()
                     ],
                     [
-                        'name' => __('Date', 'caldera-forms'),
+                        'name' => __('Date', 'caldera-forms-community'),
                         'value' => $entry['date']
                     ]
                 ];
@@ -225,13 +225,13 @@ class Caldera_Forms_GDPR
                 if (!empty($entry['user'])) {
                     if (!empty($entry['user']['name'])) {
                         $data[] = [
-                            'name' => __('WordPress User Name', 'caldera-forms'),
+                            'name' => __('WordPress User Name', 'caldera-forms-community'),
                             'value' => $entry['user']['name']
                         ];
                     }
                     if (!empty($entry['user']['email'])) {
                         $data[] = [
-                            'name' => __('WordPress User Email', 'caldera-forms'),
+                            'name' => __('WordPress User Email', 'caldera-forms-community'),
                             'value' => $entry['user']['email']
                         ];
                     }

@@ -7,16 +7,23 @@ A community fork of [Caldera Forms](https://github.com/CalderaWP/Caldera-Forms) 
 
 ## Status
 
-- Drop-in replacement for the original plugin. It uses the same database tables, forms, entries, shortcodes (`[caldera_form]`, `[caldera_form_modal]`…) and text domain (`caldera-forms`).
+- Replacement for the original plugin. It uses the same database tables, forms, entries, shortcodes (`[caldera_form]`, `[caldera_form_modal]`…), hooks and admin pages.
+- Its own slug and text domain: `caldera-forms-community` (folder `wp-content/plugins/caldera-forms-community/`).
 - It requires **PHP 8.4** and **WordPress 6.2** or later.
-- `Update URI: false` is set in the plugin header, so WordPress never overwrites this fork with a plugin of the same slug from WordPress.org.
+- `Update URI: false` is set in the plugin header, so WordPress never looks for updates of this fork on WordPress.org.
 - Caldera Forms Pro (the hosted service) and its remote logging are not maintained here.
 
 ## Installation
 
 1. Back up the site (files and database).
 2. Download a release archive, or `git archive` this repository. Release archives leave out `tools/` and the git files, as set in `.gitattributes`.
-3. Replace the contents of `wp-content/plugins/caldera-forms/` with the archive contents. Keep the folder name `caldera-forms`, so the active plugin and the add-ons still find it.
+3. **New site**: Plugins › Add New › Upload Plugin, then activate *Caldera Forms Community*.
+4. **Replacing the original Caldera Forms** (folder `caldera-forms/`):
+   1. Deactivate *Caldera Forms*. Deactivating does not delete forms, entries or settings: the plugin has no uninstall routine.
+   2. Upload and activate *Caldera Forms Community*. It unpacks to `caldera-forms-community/` and reuses the same database tables.
+   3. Check your forms, then delete the old `caldera-forms` plugin.
+
+   Never activate both at the same time: they declare the same classes. Add-ons that look for the original folder name (`caldera-forms/caldera-core.php`) instead of the `Caldera_Forms` class may not detect this fork.
 
 **Do not upload `tools/` to a site.** It holds maintenance scripts only.
 

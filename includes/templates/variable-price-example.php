@@ -19,9 +19,9 @@ return array (
 	'_last_updated' => 'Wed, 27 Feb 2019 11:25:09 +0000',
 	'ID' => 'variable_price_example',
 	'cf_version' => '1.8.0',
-	'name' => __( 'Variable Price Example', 'caldera-forms' ),
+	'name' => __( 'Variable Price Example', 'caldera-forms-community' ),
 	'scroll_top' => 0,
-	'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms' ),
+	'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms-community' ),
 	'db_support' => 1,
 	'pinned' => 0,
 	'hide_form' => 1,
@@ -49,7 +49,7 @@ return array (
 				array(
 					'ID' => 'fld_4338248',
 					'type' => 'hidden',
-					'label' => __( 'One', 'caldera-forms' ),
+					'label' => __( 'One', 'caldera-forms-community' ),
 					'slug' => 'one',
 					'conditions' =>
 						array(
@@ -68,7 +68,7 @@ return array (
 				array(
 					'ID' => 'fld_1316929',
 					'type' => 'hidden',
-					'label' => __( 'Value Big', 'caldera-forms' ),
+					'label' => __( 'Value Big', 'caldera-forms-community' ),
 					'slug' => 'value_big',
 					'conditions' =>
 						array(
@@ -87,7 +87,7 @@ return array (
 				array(
 					'ID' => 'fld_6796077',
 					'type' => 'hidden',
-					'label' => __( 'Value Small', 'caldera-forms' ),
+					'label' => __( 'Value Small', 'caldera-forms-community' ),
 					'slug' => 'value_small',
 					'conditions' =>
 						array(
@@ -106,7 +106,7 @@ return array (
 				array(
 					'ID' => 'fld_5987102',
 					'type' => 'hidden',
-					'label' => __( 'Base', 'caldera-forms' ),
+					'label' => __( 'Base', 'caldera-forms-community' ),
 					'slug' => 'base',
 					'conditions' =>
 						array(
@@ -125,7 +125,7 @@ return array (
 				array(
 					'ID' => 'fld_3993413',
 					'type' => 'checkbox',
-					'label' => __( 'Want Option 1?', 'caldera-forms' ),
+					'label' => __( 'Want Option 1?', 'caldera-forms-community' ),
 					'slug' => 'option_1',
 					'conditions' =>
 						array(
@@ -151,7 +151,7 @@ return array (
 										array(
 											'calc_value' => 'Yes',
 											'value' => 'Yes',
-											'label' => __( 'Yes', 'caldera-forms' ),
+											'label' => __( 'Yes', 'caldera-forms-community' ),
 										),
 								),
 							'email_identifier' => 0,
@@ -162,7 +162,7 @@ return array (
 				array(
 					'ID' => 'fld_5161425',
 					'type' => 'dropdown',
-					'label' => __('Option 2 Type', 'caldera-forms' ),
+					'label' => __('Option 2 Type', 'caldera-forms-community' ),
 					'slug' => 'option_2',
 					'conditions' =>
 						array(
@@ -188,13 +188,13 @@ return array (
 										array(
 											'calc_value' => 'Big',
 											'value' => 'Big',
-											'label' => __( 'Big', 'caldera-forms' ),
+											'label' => __( 'Big', 'caldera-forms-community' ),
 										),
 									'opt1786217' =>
 										array(
 											'calc_value' => 'Small',
 											'value' => 'Small',
-											'label' => __( 'Small', 'caldera-forms' ),
+											'label' => __( 'Small', 'caldera-forms-community' ),
 										),
 								),
 							'email_identifier' => 0,
@@ -205,7 +205,7 @@ return array (
 				array(
 					'ID' => 'fld_8997460',
 					'type' => 'calculation',
-					'label' => __( 'Total', 'caldera-forms' ),
+					'label' => __( 'Total', 'caldera-forms-community' ),
 					'slug' => 'total',
 					'conditions' =>
 						array(
@@ -264,7 +264,7 @@ return array (
 				array(
 					'ID' => 'fld_1338703',
 					'type' => 'button',
-					'label' => __( 'Pay', 'caldera-forms' ),
+					'label' => __( 'Pay', 'caldera-forms-community' ),
 					'slug' => 'pay',
 					'conditions' =>
 						array(
@@ -287,7 +287,7 @@ return array (
 	'mailer' =>
 		array(
 			'on_insert' => 1,
-			'sender_name' => __( 'Caldera Forms Notification', 'caldera-forms' ),
+			'sender_name' => __( 'Caldera Forms Notification', 'caldera-forms-community' ),
 			'sender_email' => '',
 			'reply_to' => '',
 			'email_type' => 'html',

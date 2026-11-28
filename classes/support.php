@@ -68,8 +68,8 @@ class Caldera_Forms_Support {
 	public static function add_menu_page(){
 		add_submenu_page(
 			'caldera-forms',
-			__( 'Support', 'caldera-forms' ),
-			'<span class="caldera-forms-menu-dashicon"><span class="dashicons dashicons-sos"></span></span>' . __( 'Support', 'caldera-forms' ) . '</span>',
+			__( 'Support', 'caldera-forms-community' ),
+			'<span class="caldera-forms-menu-dashicon"><span class="dashicons dashicons-sos"></span></span>' . __( 'Support', 'caldera-forms-community' ) . '</span>',
 			Caldera_Forms::get_manage_cap( 'admin' ),
 			'caldera-form-support',
 			array( __CLASS__, 'page' )
@@ -195,9 +195,9 @@ class Caldera_Forms_Support {
 						} else {
 
 							if( $v[ 'active' ] ){
-								$active = __( 'Active', 'caldera-forms' );
+								$active = __( 'Active', 'caldera-forms-community' );
 							}else{
-								$active = __( 'Not Active', 'caldera-forms' );
+								$active = __( 'Not Active', 'caldera-forms-community' );
 							}
 							$debug .= '<li><strong>' . esc_html( $v[ 'name' ] ) . '</strong>: ' . esc_html( $v[ 'version' ] ) . ' <em>' . esc_html( $active ) . '</em></li>';
 

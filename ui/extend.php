@@ -53,8 +53,8 @@
 			<span class="caldera-forms-name">Caldera Forms</span>
 		</li>
 		<li class="caldera-forms-toolbar-item active">
-			<a href="https://calderaforms.com/caldera-forms-add-ons?utm_source=dashboard&utm_medium=extend-submenu&utm_campaign=caldera-forms" title="<?php esc_attr_e( 'View Caldera Forms Add-ons', 'caldera-forms' ); ?>" target="_blank">
-				<?php esc_html_e( 'Add-ons', 'caldera-forms' ); ?>
+			<a href="https://calderaforms.com/caldera-forms-add-ons?utm_source=dashboard&utm_medium=extend-submenu&utm_campaign=caldera-forms" title="<?php esc_attr_e( 'View Caldera Forms Add-ons', 'caldera-forms-community' ); ?>" target="_blank">
+				<?php esc_html_e( 'Add-ons', 'caldera-forms-community' ); ?>
 			</a>
 		</li>
 	</ul>
@@ -102,7 +102,7 @@
 			<div class="panel-footer">
 
 				<a class="button" href="{{link}}" target="_blank" rel="nofollow">
-					<?php esc_html_e( 'Learn More', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Learn More', 'caldera-forms-community' ); ?>
 				</a>
 
 			</div>

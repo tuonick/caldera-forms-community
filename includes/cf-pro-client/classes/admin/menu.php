@@ -36,9 +36,9 @@ class menu
 	{
 		add_submenu_page(
 			\Caldera_Forms::PLUGIN_SLUG,
-			__('Caldera Forms Pro', 'caldera-forms'),
+			__('Caldera Forms Pro', 'caldera-forms-community'),
 			'<span class="caldera-forms-menu-dashicon"><span class="dashicons dashicons-star-filled"></span>' . __('Caldera Forms Pro',
-				'caldera-forms') . '</span>',
+				'caldera-forms-community') . '</span>',
 			'manage_options',
 			$this->slug,
 			[ $this, 'render' ]

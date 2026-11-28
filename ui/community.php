@@ -3,10 +3,10 @@
 	<ul class="caldera-editor-header-nav">
 		<li class="caldera-editor-logo">
 			<span class="dashicons-cf-logo"></span>
-			<?php echo esc_html__('Caldera Forms', 'caldera-forms'); ?>
+			<?php echo esc_html__('Caldera Forms', 'caldera-forms-community'); ?>
 		</li>
 		<li class="caldera-element-type-label">
-			<?php echo esc_html__('Community', 'caldera-forms'); ?>
+			<?php echo esc_html__('Community', 'caldera-forms-community'); ?>
 		</li>
 	</ul>
 </div>

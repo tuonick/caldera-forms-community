@@ -1,31 +1,31 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
 	<label for="buttontype_{{_id}}">
-        <?php esc_html_e('Type', 'caldera-forms'); ?>
+        <?php esc_html_e('Type', 'caldera-forms-community'); ?>
     </label>
 	<div class="caldera-config-field">
 		<select id="buttontype_{{_id}}" class="block-input field-config field-button-type" name="{{_name}}[type]">
             <option value="submit" {{#is type value="submit"}}selected="selected"{{/is}}>
-                <?php esc_html_e('Submit', 'caldera-forms'); ?>
+                <?php esc_html_e('Submit', 'caldera-forms-community'); ?>
             </option>
             <option value="button" {{#is type value="button"}}selected="selected"{{/is}}>
-                <?php esc_html_e('Button', 'caldera-forms'); ?>
+                <?php esc_html_e('Button', 'caldera-forms-community'); ?>
             </option>
             <option value="next" {{#is type value="next"}}selected="selected"{{/is}}>
-                <?php esc_html_e('Next Page', 'caldera-forms'); ?>
+                <?php esc_html_e('Next Page', 'caldera-forms-community'); ?>
             </option>
             <option value="prev" {{#is type value="prev"}}selected="selected"{{/is}}>
-                <?php esc_html_e('Previous Page', 'caldera-forms'); ?>
+                <?php esc_html_e('Previous Page', 'caldera-forms-community'); ?>
             </option>
             <option value="reset" {{#is type value="reset"}}selected="selected"{{/is}}>
-                <?php esc_html_e('Reset', 'caldera-forms'); ?>
+                <?php esc_html_e('Reset', 'caldera-forms-community'); ?>
             </option>
 		</select>
 	</div>
 </div>
 <div class="caldera-config-group">
 	<label for="{{_id}}_label">
-        <?php esc_html_e('Class', 'caldera-forms'); ?>
+        <?php esc_html_e('Class', 'caldera-forms-community'); ?>
     </label>
 	<div class="caldera-config-field">
 		<input id="{{_id}}_label" type="text" class="block-input field-config" name="{{_name}}[class]" value="{{class}}" />
@@ -35,7 +35,7 @@
 	<div class="caldera-config-field">
 		<label for="{{_id}}_label">
             <input id="{{_id}}_label" type="checkbox" class="field-config" name="{{_name}}[label_space]" value="1" {{#if label_space}}checked="checked"{{/if}} />
-            <?php esc_html_e('Add Label Space', 'caldera-forms'); ?>
+            <?php esc_html_e('Add Label Space', 'caldera-forms-community'); ?>
         </label>
 	</div>
 </div>
@@ -43,11 +43,11 @@
 	
 	<div class="caldera-config-group">
 		<label for="{{_id}}_target">
-            <?php esc_html_e('Click Target', 'caldera-forms'); ?>
+            <?php esc_html_e('Click Target', 'caldera-forms-community'); ?>
         </label>
 		<div class="caldera-config-field">
 			<input id="{{_id}}_target" type="text" class="block-input field-config" name="{{_name}}[target]" value="{{target}}" />
-			<p class="description"><?php esc_html_e('Selector or callback function to push form values on click.', 'caldera-forms'); ?></p>
+			<p class="description"><?php esc_html_e('Selector or callback function to push form values on click.', 'caldera-forms-community'); ?></p>
 		</div>
 	</div>
 

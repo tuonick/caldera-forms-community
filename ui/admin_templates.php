@@ -4,13 +4,13 @@
 ?>
 <script type="text/html" id="bulk-actions-active-tmpl">
 	<option selected="selected" value="">
-		<?php esc_html_e( 'Bulk Actions', 'caldera-forms' ); ?>
+		<?php esc_html_e( 'Bulk Actions', 'caldera-forms-community' ); ?>
 	</option>
 	<option value="export">
-		<?php esc_html_e( 'Export Selected', 'caldera-forms' ); ?>
+		<?php esc_html_e( 'Export Selected', 'caldera-forms-community' ); ?>
 	</option>
 	<?php if( current_user_can( Caldera_Forms::get_manage_cap( 'manage' ) ) ){ ?>
-		<option value="trash"><?php esc_html_e( 'Move to Trash', 'caldera-forms' ); ?></option><?php } ?>
+		<option value="trash"><?php esc_html_e( 'Move to Trash', 'caldera-forms-community' ); ?></option><?php } ?>
 </script>
 
 <script type="text/html" id="cf-export-template">
@@ -19,23 +19,23 @@
 
 		<div class="caldera-config-group">
 			<label for="cf-export-format">
-				<?php echo esc_html__( 'Export Type', 'caldera-forms' ); ?>
+				<?php echo esc_html__( 'Export Type', 'caldera-forms-community' ); ?>
 			</label>
 			<div class="caldera-config-field">
 				<select class="form-export-type" name="format" id="cf-export-format" style="width: 230px;">
-					<option value="json"><?php esc_html_e('Backup / Importable (json)' , 'caldera-forms' ); ?></option>
-					<option value="php"><?php esc_html_e('PHP include File' , 'caldera-forms' ); ?></option>
+					<option value="json"><?php esc_html_e('Backup / Importable (json)' , 'caldera-forms-community' ); ?></option>
+					<option value="php"><?php esc_html_e('PHP include File' , 'caldera-forms-community' ); ?></option>
 				</select>
 			</div>
 		</div>
 
 		<p class="description" id="json_export_option">
-			<?php esc_html_e( 'This gives you a .json file that can be imported into Caldera Forms.', 'caldera-forms' ); ?>
+			<?php esc_html_e( 'This gives you a .json file that can be imported into Caldera Forms.', 'caldera-forms-community' ); ?>
 		</p>
 		<div style="display:none;" id="php_export_options">
 			<div class="caldera-config-group">
 				<label for="cf-export-form-id">
-					<?php echo esc_html__( 'Form ID', 'caldera-forms' ); ?>
+					<?php echo esc_html__( 'Form ID', 'caldera-forms-community' ); ?>
 				</label>
 				<div class="caldera-config-field">
 					<input type="text" id="cf-export-form-id" class="block-input field-config" data-format="slug" name="form_id" value="{{formslug}}" required="required">
@@ -44,33 +44,33 @@
 
 			<div class="caldera-config-group">
 				<label for="cf-export-pin-menu">
-					<?php echo esc_html__( 'Create sub-menu entry viewer', 'caldera-forms' ); ?>
+					<?php echo esc_html__( 'Create sub-menu entry viewer', 'caldera-forms-community' ); ?>
 				</label>
 				<div class="caldera-config-field">
 					<label><input type="checkbox" name="pin_menu" id="cf-export-pin-menu" value="1">
-						<?php esc_html_e( 'Creates a sub-menu item of the Caldera Forms menu and a page to show entries for this form.', 'caldera-forms' ); ?>
+						<?php esc_html_e( 'Creates a sub-menu item of the Caldera Forms menu and a page to show entries for this form.', 'caldera-forms-community' ); ?>
 					</label>
 				</div>
 			</div>
 
 			<div class="caldera-config-group">
 				<label for="cf-export-convert-ids">
-					<?php echo esc_html__( 'Field Slugs', 'caldera-forms' ); ?>
+					<?php echo esc_html__( 'Field Slugs', 'caldera-forms-community' ); ?>
 				</label>
 				<div class="caldera-config-field">
 					<label>
 						<input type="checkbox" name="convert_slugs" value="1" id="cf-export-convert-ids">
-						<?php esc_html_e( "Convert Field ID's to use field slugs", 'caldera-forms' ); ?>
+						<?php esc_html_e( "Convert Field ID's to use field slugs", 'caldera-forms-community' ); ?>
 					</label>
 				</div>
 			</div>
 
 			<hr>
 			<p class="description">
-				<?php esc_html_e('This gives you a hardcoded .php file that can be included in projects. It includes the correct filter for the ID specific form allowing you to easily use the form by simply including the file.', 'caldera-forms'); ?>
+				<?php esc_html_e('This gives you a hardcoded .php file that can be included in projects. It includes the correct filter for the ID specific form allowing you to easily use the form by simply including the file.', 'caldera-forms-community'); ?>
 			</p>
 			<p class="description">
-				<?php esc_html_e('This is not a backup and cannot be imported.', 'caldera-forms'); ?>
+				<?php esc_html_e('This is not a backup and cannot be imported.', 'caldera-forms-community'); ?>
 			</p>
 
 		</div>
@@ -94,16 +94,16 @@
 </script>
 <script type="text/html" id="bulk-actions-trash-tmpl">
 	<option selected="selected" value="">
-		<?php esc_html_e( 'Bulk Actions', 'caldera-forms' ); ?>
+		<?php esc_html_e( 'Bulk Actions', 'caldera-forms-community' ); ?>
 	</option>
 	<option value="export">
-		<?php esc_html_e( 'Export Selected', 'caldera-forms' ); ?>
+		<?php esc_html_e( 'Export Selected', 'caldera-forms-community' ); ?>
 	</option>
 	<?php if( current_user_can( 'delete_others_posts' ) ){ ?>
 		<option value="active">
-			<?php esc_html_e( 'Restore', 'caldera-forms' ); ?>
+			<?php esc_html_e( 'Restore', 'caldera-forms-community' ); ?>
 		</option>
-	<option value="delete"><?php esc_html_e( 'Delete Permanently', 'caldera-forms' ); ?></option><?php } ?>
+	<option value="delete"><?php esc_html_e( 'Delete Permanently', 'caldera-forms-community' ); ?></option><?php } ?>
 </script>
 <script type="text/html" id="import-form-tmpl">
 	<form class="new-form-form" action="admin.php?page=caldera-forms&import=true" enctype="multipart/form-data" method="POST">
@@ -113,7 +113,7 @@
 		?>
 		<div class="caldera-config-group">
 			<label for="cf-new-form-name">
-				<?php esc_html_e( 'Form Name', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Form Name', 'caldera-forms-community' ); ?>
 			</label>
 			<div class="caldera-config-field">
 				<input
@@ -129,7 +129,7 @@
 		</div>
 		<div class="caldera-config-group">
 			<label for="cf-cf-new-form-file">
-				<?php esc_html_e( 'Form File', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Form File', 'caldera-forms-community' ); ?>
 			</label>
 			<div class="caldera-config-field">
 				<input
@@ -145,7 +145,7 @@
 
         <div class="caldera-config-group">
             <label for="cf-new-form-trusted">
-                <?php esc_html_e( 'Trusted Source', 'caldera-forms' ); ?>
+                <?php esc_html_e( 'Trusted Source', 'caldera-forms-community' ); ?>
             </label>
             <div class="caldera-config-field">
                 <input
@@ -158,7 +158,7 @@
                     id="cf-new-form-trusted-desc"
                     class="description"
                 >
-                    <?php esc_html_e( 'Is this file from a trusted source?','caldera-forms' ); ?>
+                    <?php esc_html_e( 'Is this file from a trusted source?','caldera-forms-community' ); ?>
 
                 </p>
             </div>
@@ -167,7 +167,7 @@
 		<div class="baldrick-modal-footer" style="display: block; clear: both; position: relative; height: 24px; width: 100%; margin: 0px -12px;">
 
 			<button type="submit" class="button" style="float:right;">
-                <?php esc_html_e( 'Import Form', 'caldera-forms' ); ?>
+                <?php esc_html_e( 'Import Form', 'caldera-forms-community' ); ?>
             </button>
 
 		</div>
@@ -200,12 +200,12 @@
 	?>
 	<div class="caldera-settings-group">
 		<div class="caldera-settings">
-			<a href="https://calderaforms.com/doc/global-email-general-settings/?utm_source=wp-admin&utm_medium=general-settings&utm_content=alert" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php esc_attr_e( 'Learn more about General and Email Settings.', 'caldera-forms'  ); ?>"></a>
+			<a href="https://calderaforms.com/doc/global-email-general-settings/?utm_source=wp-admin&utm_medium=general-settings&utm_content=alert" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php esc_attr_e( 'Learn more about General and Email Settings.', 'caldera-forms-community'  ); ?>"></a>
 			<strong>
-				<?php esc_html_e( 'Alert Styles' , 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Alert Styles' , 'caldera-forms-community' ); ?>
 			</strong>
 			<p class="description">
-				<?php esc_html_e( 'Includes Bootstrap 3 styles on the frontend for form alert notices', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Includes Bootstrap 3 styles on the frontend for form alert notices', 'caldera-forms-community' ); ?>
 			</p>
 			<div class="clear"></div>
 		</div>
@@ -220,12 +220,12 @@
 
 	<div class="caldera-settings-group">
 		<div class="caldera-settings">
-			<a href="https://calderaforms.com/doc/global-email-general-settings/?utm_source=wp-admin&utm_medium=general-settings&utm_content=form" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php esc_attr_e( 'Learn more about General and Email Settings.', 'caldera-forms'  ); ?>"></a>
+			<a href="https://calderaforms.com/doc/global-email-general-settings/?utm_source=wp-admin&utm_medium=general-settings&utm_content=form" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php esc_attr_e( 'Learn more about General and Email Settings.', 'caldera-forms-community'  ); ?>"></a>
 			<strong>
-				<?php esc_html_e( 'Form Styles' , 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Form Styles' , 'caldera-forms-community' ); ?>
 			</strong>
 			<p class="description">
-				<?php esc_html_e( 'Includes Bootstrap 3 styles on the frontend for form fields and buttons', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Includes Bootstrap 3 styles on the frontend for form fields and buttons', 'caldera-forms-community' ); ?>
 			</p>
 			<div class="clear"></div>
 		</div>
@@ -240,12 +240,12 @@
 
 	<div class="caldera-settings-group">
 		<div class="caldera-settings">
-			<a href="https://calderaforms.com/doc/global-email-general-settings/?utm_source=wp-admin&utm_medium=general-settings&utm_content=grid" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php esc_attr_e( 'Learn more about General and Email Settings.', 'caldera-forms'  ); ?>"></a>
+			<a href="https://calderaforms.com/doc/global-email-general-settings/?utm_source=wp-admin&utm_medium=general-settings&utm_content=grid" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php esc_attr_e( 'Learn more about General and Email Settings.', 'caldera-forms-community'  ); ?>"></a>
 			<strong>
-				<?php esc_html_e( 'Grid Structures' , 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Grid Structures' , 'caldera-forms-community' ); ?>
 			</strong>
 			<p class="description">
-				<?php esc_html_e( 'Includes Bootstrap 3 styles on the frontend for form grid layouts', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Includes Bootstrap 3 styles on the frontend for form grid layouts', 'caldera-forms-community' ); ?>
 			</p>
 			<div class="clear"></div>
 		</div>
@@ -261,12 +261,12 @@
 
 	<div class="caldera-settings-group">
 		<div class="caldera-settings">
-			<a href="https://calderaforms.com/doc/improving-caldera-performance-free-cdn?utm_source=wp-admin&utm_medium=general-settings&utm_content=cdn_enable" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php esc_attr_e( 'Learn more about the free CDN and usage sharing.', 'caldera-forms'  ); ?>"></a>
+			<a href="https://calderaforms.com/doc/improving-caldera-performance-free-cdn?utm_source=wp-admin&utm_medium=general-settings&utm_content=cdn_enable" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php esc_attr_e( 'Learn more about the free CDN and usage sharing.', 'caldera-forms-community'  ); ?>"></a>
 			<strong>
-				<?php esc_html_e( 'Enable Free CDN' , 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Enable Free CDN' , 'caldera-forms-community' ); ?>
 			</strong>
 			<p class="description">
-				<?php esc_html_e( 'Some usage data will be shared with CDN providers.', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Some usage data will be shared with CDN providers.', 'caldera-forms-community' ); ?>
 
 			</p>
 
@@ -298,7 +298,7 @@
 		{{#if clone}}
 		<div class="caldera-config-group">
 			<label for="cf-clone-form-name">
-				<?php esc_html_e( 'Form Name', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Form Name', 'caldera-forms-community' ); ?>
 			</label>
 			<div class="caldera-config-field">
 				<input type="text" id="cf-clone-form-name" class="new-form-name block-input field-config" name="name" value="" required="required">

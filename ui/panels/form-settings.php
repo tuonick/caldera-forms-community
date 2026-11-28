@@ -16,14 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div style="display: none;" class="caldera-editor-body caldera-config-editor-panel " id="settings-panel">
 	<h3>
-		<?php esc_html_e( 'Form Settings', 'caldera-forms' ); ?>
+		<?php esc_html_e( 'Form Settings', 'caldera-forms-community' ); ?>
 	</h3>
 
 	<input type="hidden" name="config[cf_version]" value="<?php echo esc_attr( CFCORE_VER ); ?>">
 
 	<div class="caldera-config-group">
 		<label for="cf-form-name">
-			<?php esc_html_e( 'Form Name', 'caldera-forms' ); ?>
+			<?php esc_html_e( 'Form Name', 'caldera-forms-community' ); ?>
 		</label>
 		<div class="caldera-config-field">
 			<input id="cf-form-name"type="text" class="field-config required" name="config[name]" value="<?php echo esc_attr( $element[ 'name' ] ); ?>" style="width:500px;" required="required">
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<div class="caldera-config-group">
 		<label for="cf-shortcode-preview">
-			<?php echo esc_html__( 'Shortcode', 'caldera-forms' ); ?>
+			<?php echo esc_html__( 'Shortcode', 'caldera-forms-community' ); ?>
 		</label>
 		<div class="caldera-config-field">
 			<input type="text" id="cf-shortcode-preview" value="<?php echo esc_attr( '[caldera_form id="' . $element[ 'ID' ] . '"]' ); ?>" style="width: 500px; background: #efefef; box-shadow: none; color: #8e8e8e;" readonly="readonly">
@@ -42,21 +42,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="caldera-config-group">
 		<fieldset>
 			<legend>
-				<?php esc_html_e( 'Scroll To Top On Submit', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Scroll To Top On Submit', 'caldera-forms-community' ); ?>
 			</legend>
 			<div class="caldera-config-field">
 				<label for="scroll_top-enable">
 					<input id="scroll_top-enable" type="radio" class="field-config" name="config[scroll_top]" value="1" <?php if ( ! empty( $element[ 'scroll_top' ] ) ){ ?>checked="checked"<?php } ?> aria-describedby="scroll_top-disable-description">
-					<?php esc_html_e( 'Enable', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Enable', 'caldera-forms-community' ); ?>
 					<p class="description" id="scroll_top-disable-description">
-						<?php esc_html_e( 'When form is submitted, scroll page to form message.', 'caldera-forms' ); ?>
+						<?php esc_html_e( 'When form is submitted, scroll page to form message.', 'caldera-forms-community' ); ?>
 					</p>
 				</label>
 				<label for="scroll_top-disable">
 					<input id="scroll_top-disable" type="radio" class="field-config" name="config[scroll_top]" value="0" <?php if ( empty( $element[ 'scroll_top' ] ) ){ ?>checked="checked"<?php } ?> aria-describedby="scroll_top-enable-description">
-					<?php esc_html_e( 'Disable', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Disable', 'caldera-forms-community' ); ?>
 					<p class="description" id="scroll_top-enable-description">
-						<?php esc_html_e( 'When form is submitted, do not scroll page.', 'caldera-forms' ); ?>
+						<?php esc_html_e( 'When form is submitted, do not scroll page.', 'caldera-forms-community' ); ?>
 					</p>
 				</label>
 			</div>
@@ -65,18 +65,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<div class="caldera-config-group" style="width:500px;">
 		<label for="cf-success-message">
-			<?php esc_html_e( 'Success Message', 'caldera-forms' ); ?>
+			<?php esc_html_e( 'Success Message', 'caldera-forms-community' ); ?>
 		</label>
 		<div class="caldera-config-field">
 			<textarea id="cf-success-message" class="field-config block-input magic-tag-enabled required" name="config[success]" required="required" aria-describedby="cf-success-message-description"><?php if ( ! empty( $element[ 'success' ] ) ) {
 					echo esc_html( $element[ 'success' ] );
 				} else {
-					esc_html_e( 'Form has been successfully submitted. Thank you.', 'caldera-forms' );
+					esc_html_e( 'Form has been successfully submitted. Thank you.', 'caldera-forms-community' );
 				} ?>
 			</textarea>
 		</div>
 		<p class="description" id="cf-success-message-description">
-			<?php esc_html_e( 'Message to show after form is submitted.', 'caldera-forms' ); ?>
+			<?php esc_html_e( 'Message to show after form is submitted.', 'caldera-forms-community' ); ?>
 		</p>
 	</div>
 
@@ -84,16 +84,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="caldera-config-group">
 		<fieldset>
 			<legend>
-				<?php esc_html_e( 'Capture Entries', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Capture Entries', 'caldera-forms-community' ); ?>
 			</legend>
 			<div class="caldera-config-field">
 				<label for="db_support-enable">
 					<input id="db_support-enable" type="radio" class="field-config" name="config[db_support]" value="1" <?php if ( ! empty( $element[ 'db_support' ] ) ){ ?>checked="checked"<?php } ?>>
-					<?php esc_html_e( 'Enable', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Enable', 'caldera-forms-community' ); ?>
 				</label>
 				<label for="db_support-disable">
 					<input id="db_support-disable" type="radio" class="field-config" name="config[db_support]" value="0" <?php if ( empty( $element[ 'db_support' ] ) ){ ?>checked="checked"<?php } ?>>
-					<?php esc_html_e( 'Disable', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Disable', 'caldera-forms-community' ); ?>
 				</label>
 			</div>
 		</fieldset>
@@ -101,7 +101,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
     <div class="caldera-config-group">
         <label id="caldera-forms-label-delete-all-entries" for="caldera-forms-delete-entries-field">
-            <?php esc_html_e( 'Delete Saved Entries', 'caldera-forms' ); ?>
+            <?php esc_html_e( 'Delete Saved Entries', 'caldera-forms-community' ); ?>
         </label>
         <div
             id="caldera-forms-delete-entries-field"
@@ -115,26 +115,26 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <?php //a used as button because that's the only way the JavaScript will work ?>
                 role="button"
             >
-                <?php esc_html_e('Delete All Saved Entries', 'caldera-forms'); ?>
+                <?php esc_html_e('Delete All Saved Entries', 'caldera-forms-community'); ?>
             </a>
             <div
                  id="caldera-forms-confirm-delete-all-form-entries"
                  style="display: none;"
             >
                 <p>
-                    <?php esc_html_e('Are you sure you want to delete all the entries saved for this form ?', 'caldera-forms'); ?>
+                    <?php esc_html_e('Are you sure you want to delete all the entries saved for this form ?', 'caldera-forms-community'); ?>
                 </p>
                 <button
                     id="caldera-forms-yes-confirm-delete-all-form-entries"
                     class="button"
                 >
-                    <?php esc_html_e('Yes', 'caldera-forms'); ?>
+                    <?php esc_html_e('Yes', 'caldera-forms-community'); ?>
                 </button>
                 <button
                         id="caldera-forms-no-confirm-delete-all-form-entries"
                         class="button"
                 >
-                    <?php esc_html_e( 'No', 'caldera-forms'); ?>
+                    <?php esc_html_e( 'No', 'caldera-forms-community'); ?>
                 </button>
                 <span id="caldera-forms-delete-entries-spinner" class="spinner"></span>
             </div>
@@ -142,7 +142,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 class="description"
                 id="caldera-forms-delete-entries-description"
             >
-                <?php esc_html_e( 'Delete all the entries saved for this form. This can NOT be undone.', 'caldera-forms' ); ?>
+                <?php esc_html_e( 'Delete all the entries saved for this form. This can NOT be undone.', 'caldera-forms-community' ); ?>
             </p>
         </div>
     </div>
@@ -150,20 +150,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="caldera-config-group">
 		<fieldset>
 			<legend>
-				<?php esc_html_e( 'Create sub-menu entry viewer', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Create sub-menu entry viewer', 'caldera-forms-community' ); ?>
 			</legend>
 			<div class="caldera-config-field">
 				<label for="pin-toggle-roles-enable">
 					<input  id="pin-toggle-roles-enable" type="radio" class="field-config pin-toggle-roles" name="config[pinned]" value="1"  <?php if ( ! empty( $element[ 'pinned' ] ) ){ ?>checked="checked"<?php } ?> aria-describedby="pin-toggle-roles-description">
-					<?php esc_html_e( 'Enable', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Enable', 'caldera-forms-community' ); ?>
 				</label>
 				<label for="pin-toggle-roles-disable">
 					<input id="pin-toggle-roles-disable" type="radio" class="field-config pin-toggle-roles" name="config[pinned]" value="0" <?php if ( empty( $element[ 'pinned' ] ) ){ ?>checked="checked"<?php } ?> aria-describedby="pin-toggle-roles-description">
-					<?php  esc_html_e( 'Disable', 'caldera-forms' ); ?>
+					<?php  esc_html_e( 'Disable', 'caldera-forms-community' ); ?>
 				</label>
 			</div>
 			<p class="description" id="pin-toggle-roles-description">
-				<?php esc_html_e( 'Creates a sub-menu item of the Caldera Forms menu and a page to show entries for this form.', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Creates a sub-menu item of the Caldera Forms menu and a page to show entries for this form.', 'caldera-forms-community' ); ?>
 			</p>
 		</fieldset>
 	</div>
@@ -174,7 +174,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="caldera-config-group">
 			<fieldset>
 				<legend>
-					<?php echo esc_html__( 'View Entries', 'caldera-forms' ); ?>
+					<?php echo esc_html__( 'View Entries', 'caldera-forms-community' ); ?>
 				</legend>
 				<div class="caldera-config-field" style="max-width: 500px;">
 					<label for="pin_role_all_roles">
@@ -183,7 +183,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						       name="config[pin_roles][all_roles]" <?php if ( ! empty( $element[ 'pin_roles' ][ 'all_roles' ] ) ) {
 							echo 'checked="checked"';
 						} ?>>
-						<?php esc_html_e( 'All', 'caldera-forms' ); ?>
+						<?php esc_html_e( 'All', 'caldera-forms-community' ); ?>
 					</label>
 					<hr>
 					<?php
@@ -217,12 +217,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="caldera-config-group">
 		<fieldset>
 			<legend>
-				<?php esc_html_e( 'State', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'State', 'caldera-forms-community' ); ?>
 			</legend>
 			<div class="caldera-config-field">
 				<label for="cf-forms-state">
 					<input type="checkbox" id="cf-forms-state" class="field-config" name="config[form_draft]" value="1" <?php if ( ! empty( $element[ 'form_draft' ] ) ){ ?>checked="checked"<?php } ?>>
-					<?php esc_html_e( 'Deactivate / Draft', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Deactivate / Draft', 'caldera-forms-community' ); ?>
 				</label>
 			</div>
 		</fieldset>
@@ -231,13 +231,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="caldera-config-group">
 		<fieldset>
 			<legend>
-				<?php esc_html_e( 'Hide Form', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Hide Form', 'caldera-forms-community' ); ?>
 			</legend>
 			<div class="caldera-config-field">
 				<label for="cf-hide-form">
 					<input id="cf-hide-form" type="checkbox" class="field-config" name="config[hide_form]" value="1" <?php if ( ! empty( $element[ 'hide_form' ] ) ){ ?>checked="checked"<?php } ?>>
-					<?php echo esc_html__( 'Enable', 'caldera-forms' ); ?>
-					: <?php echo esc_html__( 'Hide form after successful submission', 'caldera-forms' ); ?>
+					<?php echo esc_html__( 'Enable', 'caldera-forms-community' ); ?>
+					: <?php echo esc_html__( 'Hide form after successful submission', 'caldera-forms-community' ); ?>
 				</label>
 			</div>
 		</fieldset>
@@ -246,7 +246,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="caldera-config-group">
 		<fieldset>
 			<legend>
-				<?php esc_html_e( 'Honeypot', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Honeypot', 'caldera-forms-community' ); ?>
 			</legend>
 			<div class="caldera-config-field">
 				<label for="cf-honey">
@@ -259,8 +259,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 							aria-describedby="cf-honey-desc"
 					/>
 				
-					<?php esc_html_e('Enable', 'caldera-forms'); ?>
-					: <?php esc_html_e('Uses an anti-spam honeypot', 'caldera-forms'); ?>
+					<?php esc_html_e('Enable', 'caldera-forms-community'); ?>
+					: <?php esc_html_e('Uses an anti-spam honeypot', 'caldera-forms-community'); ?>
                 </label>
 			</div>
 		</fieldset>
@@ -269,7 +269,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<div class="caldera-config-group">
         <label for="cf-gravatar-field">
-            <?php esc_html_e( 'Gravatar Field', 'caldera-forms' ); ?>
+            <?php esc_html_e( 'Gravatar Field', 'caldera-forms-community' ); ?>
         </label>
         <div class="caldera-config-field">
             <select id="cf-gravatar-field" aria-describedby="cf-gravatar-field-description" style="width:500px;" class="field-config caldera-field-bind" name="config[avatar_field]"
@@ -283,7 +283,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 ?>
             </select>
             <p class="description" id="cf-gravatar-field-description">
-                <?php esc_html_e( 'Used when viewing an entry from a non-logged in user.', 'caldera-forms' ); ?>
+                <?php esc_html_e( 'Used when viewing an entry from a non-logged in user.', 'caldera-forms-community' ); ?>
             </p>
         </div>
     </div>

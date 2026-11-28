@@ -31,13 +31,13 @@ $cf_pro_active = caldera_forms_pro_is_active();
 ?>
 <div id="anti-spam-settings-panel">
     <h3>
-        <?php esc_html_e('AntiSpam Settings', 'caldera-forms'); ?>
+        <?php esc_html_e('AntiSpam Settings', 'caldera-forms-community'); ?>
     </h3>
 
     <div class="caldera-config-group">
         <fieldset>
             <legend>
-                <?php esc_html_e('Basic', 'caldera-forms'); ?>
+                <?php esc_html_e('Basic', 'caldera-forms-community'); ?>
             </legend>
             <div class="caldera-config-field">
                 <input
@@ -49,11 +49,11 @@ $cf_pro_active = caldera_forms_pro_is_active();
                         aria-describedby="cf-honey-desc"
                 />
                 <label for="cf-honey">
-                    <?php esc_html_e('Enable', 'caldera-forms'); ?>
+                    <?php esc_html_e('Enable', 'caldera-forms-community'); ?>
                 </label>
 
                 <p class="description" id="cf-honey-desc">
-                    <?php esc_html_e('Uses an anti-spam honeypot', 'caldera-forms'); ?>
+                    <?php esc_html_e('Uses an anti-spam honeypot', 'caldera-forms-community'); ?>
                 </p>
             </div>
         </fieldset>
@@ -61,7 +61,7 @@ $cf_pro_active = caldera_forms_pro_is_active();
     <div class="caldera-config-group">
         <fieldset>
             <legend>
-                <?php esc_html_e('Advanced', 'caldera-forms'); ?>
+                <?php esc_html_e('Advanced', 'caldera-forms-community'); ?>
             </legend>
             <div class="caldera-config-field">
                 <input
@@ -74,14 +74,14 @@ $cf_pro_active = caldera_forms_pro_is_active();
                         <?php if (!$cf_pro_active) { ?>disabled<?php } ?>
                 />
                 <label for="cf-pro-anti-spam">
-                    <?php esc_html_e('Enable', 'caldera-forms' ); ?>
+                    <?php esc_html_e('Enable', 'caldera-forms-community' ); ?>
                 </label>
                 <p class="description" id="cf-pro-anti-spam-desc">
                     <?php
                     esc_html_e('Uses Caldera Forms Pro for spam scan and email address blacklist check.',
-                        'caldera-forms');
+                        'caldera-forms-community');
                     if (!$cf_pro_active) {
-                        esc_html_e('Requires Caldera Forms Pro', 'caldera-forms');
+                        esc_html_e('Requires Caldera Forms Pro', 'caldera-forms-community');
                     }
                     ?>
                 </p>
@@ -93,7 +93,7 @@ $cf_pro_active = caldera_forms_pro_is_active();
     <div class="caldera-config-group" id="caldera-anti-spam-settings-wrap">
         <div class="caldera-config-group">
             <label for="cf-pro-anti-spam-sender-name">
-                <?php echo esc_html__('Sender Name', 'caldera-forms'); ?>
+                <?php echo esc_html__('Sender Name', 'caldera-forms-community'); ?>
             </label>
             <div class="caldera-config-field">
                 <input
@@ -109,13 +109,13 @@ $cf_pro_active = caldera_forms_pro_is_active();
                         id="cf-pro-anti-spam-sender-name-desc"
                         class="description"
                 >
-                    <?php esc_html_e('Field with the form submitter\'s name.', 'caldera-forms'); ?>
+                    <?php esc_html_e('Field with the form submitter\'s name.', 'caldera-forms-community'); ?>
                 </p>
             </div>
         </div>
         <div class="caldera-config-group">
             <label for="cf-pro-anti-spam-sender-name-email">
-                <?php echo esc_html__('Email', 'caldera-forms'); ?>
+                <?php echo esc_html__('Email', 'caldera-forms-community'); ?>
             </label>
             <div class="caldera-config-field">
                 <input
@@ -131,7 +131,7 @@ $cf_pro_active = caldera_forms_pro_is_active();
 
                         class="description"
                 >
-                    <?php esc_html_e('Field with the form submitter\'s email address', 'caldera-forms'); ?>
+                    <?php esc_html_e('Field with the form submitter\'s email address', 'caldera-forms-community'); ?>
                 </p>
             </div>
         </div>

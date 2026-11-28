@@ -24,26 +24,26 @@ class CreateFile extends File
             'permission_callback' => [$this, 'permissionsCallback' ],
             'args' => [
                 'hashes' => [
-                    'description' => __('MD5 has of files to upload, should have same order as files arg', 'caldera-forms')
+                    'description' => __('MD5 has of files to upload, should have same order as files arg', 'caldera-forms-community')
                 ],
                 'verify' => [
                     'type' => 'string',
-                    'description' => __('Verification token (nonce) for form', 'caldera-forms'),
+                    'description' => __('Verification token (nonce) for form', 'caldera-forms-community'),
                     'required' => true,
                 ],
                 'formId' => [
                     'type' => 'string',
-                    'description' => __('ID for form field belongs to', 'caldera-forms'),
+                    'description' => __('ID for form field belongs to', 'caldera-forms-community'),
                     'required' => true,
                 ],
                 'fieldId' => [
                     'type' => 'string',
-                    'description' => __('ID for field files are submitted to', 'caldera-forms'),
+                    'description' => __('ID for field files are submitted to', 'caldera-forms-community'),
                     'required' => true,
                 ],
                 'control' => [
                     'type' => 'string',
-                    'description' => __('Unique control string for field', 'caldera-forms'),
+                    'description' => __('Unique control string for field', 'caldera-forms-community'),
                     'required' => true,
                 ]
             ]

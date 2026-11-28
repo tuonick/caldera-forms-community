@@ -411,7 +411,7 @@ class Caldera_Forms
 	public function load_plugin_textdomain()
 	{
 
-		load_plugin_textdomain($this->plugin_slug, false, basename(CFCORE_PATH) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Fork not hosted on wordpress.org: it ships its own /languages folder, so the text domain must be loaded manually.
+		load_plugin_textdomain('caldera-forms-community', false, basename(CFCORE_PATH) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Fork not hosted on wordpress.org: it ships its own /languages folder, so the text domain must be loaded manually.
 	}
 
 	/**
@@ -692,8 +692,8 @@ class Caldera_Forms
 		if (empty($result->success)) {
 			return new WP_Error('error', __("The captcha wasn't entered correctly.",
 					// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs. Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
-					'caldera-forms') . ' <a href="#" class="reset_' . sanitize_text_field($_POST[$field['ID']]) . '">' . __('Reset',
-					'caldera-forms') . '<a>.');
+					'caldera-forms-community') . ' <a href="#" class="reset_' . sanitize_text_field($_POST[$field['ID']]) . '">' . __('Reset',
+					'caldera-forms-community') . '<a>.');
 		}
 
 
@@ -892,7 +892,7 @@ class Caldera_Forms
 							// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in Caldera_Forms::process_form_via_post() (_cf_verify) before this runs.
 							$entryid = sanitize_text_field( wp_unslash( $_POST['_cf_frm_edt'] ) );
 						} else {
-							return new WP_Error('error', __("Permission denied.", 'caldera-forms'));
+							return new WP_Error('error', __("Permission denied.", 'caldera-forms-community'));
 						}
 					}
 
@@ -1231,30 +1231,30 @@ class Caldera_Forms
 	{
 		$internal_processors = array(
 			'auto_responder' => array(
-				"name" => __('Auto Responder', 'caldera-forms'),
-				"description" => __('Sends out an auto response e-mail', 'caldera-forms'),
+				"name" => __('Auto Responder', 'caldera-forms-community'),
+				"description" => __('Sends out an auto response e-mail', 'caldera-forms-community'),
 				"post_processor" => array($this, 'send_auto_response'),
 				"template" => CFCORE_PATH . "processors/auto_responder/config.php",
 				"default" => array(
-					'subject' => __('Thank you for contacting us', 'caldera-forms')
+					'subject' => __('Thank you for contacting us', 'caldera-forms-community')
 				),
 			),
 			'form_redirect' => array(
-				"name" => __('Redirect', 'caldera-forms'),
-				"description" => __('Redirects user to URL on successful submit', 'caldera-forms'),
+				"name" => __('Redirect', 'caldera-forms-community'),
+				"description" => __('Redirects user to URL on successful submit', 'caldera-forms-community'),
 				"template" => CFCORE_PATH . "processors/redirect/config.php",
 				"single" => false
 			),
 			'conditional_recipient' => array(
-				"name" => __('Conditional Recipient', 'caldera-forms'),
-				"description" => __('Send email to different recipients depending on conditions', 'caldera-forms'),
+				"name" => __('Conditional Recipient', 'caldera-forms-community'),
+				"description" => __('Send email to different recipients depending on conditions', 'caldera-forms-community'),
 				"template" => CFCORE_PATH . "processors/conditional_recipient/config.php",
 				'post_processor' => array('Caldera_Forms_Processor_Conditional_Recipient', 'post_processor'),
 				"single" => false
 			),
 			'increment_capture' => array(
-				"name" => __('Increment Value', 'caldera-forms'),
-				"description" => __('Increment a value per entry.', 'caldera-forms'),
+				"name" => __('Increment Value', 'caldera-forms-community'),
+				"description" => __('Increment a value per entry.', 'caldera-forms-community'),
 				"processor" => array($this, 'increment_value'),
 				"template" => CFCORE_PATH . "processors/increment/config.php",
 				"single" => true,
@@ -1268,8 +1268,8 @@ class Caldera_Forms
 		$wp_api_key = get_option('wordpress_api_key');
 		if (!empty($wp_api_key)) {
 			$internal_processors['akismet'] = array(
-				"name" => __('Akismet', 'caldera-forms'),
-				"description" => __('Anti-spam filtering', 'caldera-forms'),
+				"name" => __('Akismet', 'caldera-forms-community'),
+				"description" => __('Anti-spam filtering', 'caldera-forms-community'),
 				"pre_processor" => array($this, 'akismet_scanner'),
 				"template" => CFCORE_PATH . "processors/akismet/config.php",
 				"single" => false,
@@ -1353,7 +1353,7 @@ class Caldera_Forms
 
 		$wp_api_key = get_option('wordpress_api_key');
 		if (empty($wp_api_key)) {
-			return array('type' => 'error', 'note' => __('Akismet not setup.', 'caldera-forms' ));
+			return array('type' => 'error', 'note' => __('Akismet not setup.', 'caldera-forms-community' ));
 		}
 		// set permalink
 		if ($post->ID) {
@@ -1490,7 +1490,7 @@ class Caldera_Forms
 			$message = sprintf(
 				'"%s" %s',
 				$deprecated,
-				__('has been deprecated in calculation fields for compatibility with PHP 7.2 or later', 'caldera-forms')
+				__('has been deprecated in calculation fields for compatibility with PHP 7.2 or later', 'caldera-forms-community')
 			);
 
 			/**
@@ -1569,7 +1569,7 @@ class Caldera_Forms
 
 		if (false !== strpos($formula, '/0')) {
 			return new WP_Error($field['ID'] . '-calculation',
-				__('Calculation is invalid (division by zero)', 'caldera-forms'));
+				__('Calculation is invalid (division by zero)', 'caldera-forms-community'));
 		}
 
 		//If PHP version is less than 7.2.0, continue using old function
@@ -1598,7 +1598,7 @@ class Caldera_Forms
 
 				} catch( Exception $e) {
 					//Return to old process if an Exception was returned and display a warning for admins
-					$total = self::calculation_deprecated_caught_process( $formula, __('A symbol in the formula', 'caldera-forms') );
+					$total = self::calculation_deprecated_caught_process( $formula, __('A symbol in the formula', 'caldera-forms-community') );
 				}
 
 			} else {
@@ -1609,7 +1609,7 @@ class Caldera_Forms
 		}
 
 		if (is_infinite($total) || !is_numeric($total)) {
-			return new WP_Error($field['ID'] . '-calculation', __('Calculation is invalid', 'caldera-forms'));
+			return new WP_Error($field['ID'] . '-calculation', __('Calculation is invalid', 'caldera-forms-community'));
 		}
 
 		$total = Caldera_Forms_Field_Util::format_calc_field($field, $total);
@@ -2158,7 +2158,7 @@ class Caldera_Forms
 		);
 
 		$tags['system'] = array(
-			'type' => __('System Tags', 'caldera-forms'),
+			'type' => __('System Tags', 'caldera-forms-community'),
 			'tags' => $system_tags,
 			'wrap' => array('{', '}')
 		);
@@ -2748,7 +2748,7 @@ class Caldera_Forms
 						// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Column of a custom plugin table, not post meta.
 						$meta['meta_value'] = '<pre>' . $meta['meta_value'] . '</pre>';
 						$entry_meta['debug'] = array(
-							'name' => __('Mailer Debug', 'caldera-forms'),
+							'name' => __('Mailer Debug', 'caldera-forms-community'),
 							'data' => array(
 								'_debug_log' => array(
 									'entry' => array(
@@ -2783,7 +2783,7 @@ class Caldera_Forms
 								$meta_name = $processors[$form['processors'][$meta['process_id']]['type']]['name'];
 							} else {
 								if ($meta['process_id'] == '_debug_log') {
-									$meta_name = __('Mailer Debug', 'caldera-forms');
+									$meta_name = __('Mailer Debug', 'caldera-forms-community');
 								} else {
 									$meta_name = $meta['process_id'];
 								}
@@ -2855,7 +2855,7 @@ class Caldera_Forms
 			$form_id = $form;
 			$form = Caldera_Forms_Forms::get_form($form);
 			if (!isset($form['ID']) || $form['ID'] !== $form_id) {
-				return new WP_Error('fail', __('Invalid form ID', 'caldera-forms'));
+				return new WP_Error('fail', __('Invalid form ID', 'caldera-forms-community'));
 			}
 		}
 
@@ -3132,19 +3132,19 @@ class Caldera_Forms
 
 				if (empty($user_id)) {
 					$transdata['error'] = true;
-					$transdata['note'] = __('Permission denied or entry does not exist.', 'caldera-forms');
+					$transdata['note'] = __('Permission denied or entry does not exist.', 'caldera-forms-community');
 				} else {
 
 					if (empty($details)) {
 						$transdata['error'] = true;
-						$transdata['note'] = __('Permission denied or entry does not exist.', 'caldera-forms');
+						$transdata['note'] = __('Permission denied or entry does not exist.', 'caldera-forms-community');
 					} else {
 						// check user can edit
 						if (current_user_can('edit_posts') || absint($details['user_id'] ) === $user_id) {
 							// can edit.
 						} else {
 							$transdata['error'] = true;
-							$transdata['note'] = __('Permission denied or entry does not exist.', 'caldera-forms');
+							$transdata['note'] = __('Permission denied or entry does not exist.', 'caldera-forms-community');
 						}
 					}
 
@@ -3226,7 +3226,7 @@ class Caldera_Forms
 					if (is_wp_error($entry)) {
 						$transdata['fields'][$field_id] = $entry->get_error_message();
 					} elseif ($entry === null) {
-						$transdata['fields'][$field_id] = $field['label'] . ' ' . __('is required', 'caldera-forms');
+						$transdata['fields'][$field_id] = $field['label'] . ' ' . __('is required', 'caldera-forms-community');
 					}
 				}
 			}
@@ -3965,7 +3965,7 @@ class Caldera_Forms
 			$form_id = $form;
 			$form = Caldera_Forms_Forms::get_form($form);
 			if (!is_array($form) || !isset($form['ID']) || $form['ID'] !== $form_id) {
-				return new WP_Error('fail', esc_html__('Invalid form ID', 'caldera-forms'));
+				return new WP_Error('fail', esc_html__('Invalid form ID', 'caldera-forms-community'));
 			}
 		}
 
@@ -4386,14 +4386,14 @@ class Caldera_Forms
 			if (!isset($_GET['cf_preview']) || $_GET['cf_preview'] != $form['ID']) {
 				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only selects the admin preview rendering mode; no state change.
 				if (isset($_POST['action']) && $_POST['action'] == 'cf_get_form_preview') {
-					echo '<p style="color: #cf0000;">' . esc_html__('Form is currently not active.', 'caldera-forms') . '</p>';
+					echo '<p style="color: #cf0000;">' . esc_html__('Form is currently not active.', 'caldera-forms-community') . '</p>';
 				} else {
 					return;
 				}
 
 			} else {
 				echo '<div class="caldera-grid"><p class="alert alert-error alert-danger">' . esc_html__('Form is currently not active.',
-						'caldera-forms') . '</p></div>';
+						'caldera-forms-community') . '</p></div>';
 			}
 		}
 
@@ -4578,7 +4578,7 @@ class Caldera_Forms
 				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only front-end display parameter; no state change.
 				$validated = Caldera_Forms_Entry_Token::verify_token(trim(sanitize_text_field( wp_unslash( $_GET['cf_et'] ) )), $entry_id, $form['ID']);
 				if (is_wp_error($validated)) {
-					$notices['error']['note'] = __('Permission denied or entry does not exist.', 'caldera-forms');
+					$notices['error']['note'] = __('Permission denied or entry does not exist.', 'caldera-forms-community');
 				} else {
 					$edit_token = Caldera_Forms_Entry_Token::create_entry_token($entry_id, $form);
 				}
@@ -4594,14 +4594,14 @@ class Caldera_Forms
 							$entry_id = (int)$details['id'];
 						} else {
 							$notices['error']['note'] = __('Permission denied or entry does not exist.',
-								'caldera-forms');
+								'caldera-forms-community');
 						}
 					} else {
-						$notices['error']['note'] = __('Permission denied or entry does not exist.', 'caldera-forms');
+						$notices['error']['note'] = __('Permission denied or entry does not exist.', 'caldera-forms-community');
 					}
 
 				} else {
-					$notices['error']['note'] = __('Permission denied or entry does not exist.', 'caldera-forms');
+					$notices['error']['note'] = __('Permission denied or entry does not exist.', 'caldera-forms-community');
 				}
 			}
 
@@ -4852,7 +4852,7 @@ class Caldera_Forms
 		// set debug notice
 		if (!empty($form['mailer']['enable_mailer']) && !empty($form['debug_mailer'])) {
 			$notices['error'] = array(
-				'note' => __('WARNING: Form is in Mailer Debug mode. Disable before going live.', 'caldera-forms')
+				'note' => __('WARNING: Form is in Mailer Debug mode. Disable before going live.', 'caldera-forms-community')
 			);
 		}
 
@@ -4971,7 +4971,7 @@ class Caldera_Forms
 					$qurystr['cf_pg'] = $page_key + 1;
 					// translators: %s: page name
 					$out .= "<li" . $tabclass . "><a aria-controls=\"form_page_" . $current_form_count . "_pg_" . ($page_key + 1) . "\" aria-expanded=\"" . $expanded . "\" id=\"breadcrumb_" . $current_form_count . "_pg_" . ($page_key + 1) . "\" href=\"?" . http_build_query($qurystr) . "\" data-page=\"" . ($page_key + 1) . "\" data-pagenav=\"caldera_form_" . $current_form_count . "\" title=\"" . sprintf(__('Navigate to %s',
-							'caldera-forms'), $page_name) . "\">" . $page_name . "</a></li>\r\n";
+							'caldera-forms-community'), $page_name) . "\">" . $page_name . "</a></li>\r\n";
 				}
 				$out .= "</ol></span>\r\n";
 			}
@@ -5331,7 +5331,7 @@ class Caldera_Forms
 			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified by Caldera_Forms_Render_Nonce::verify_nonce() in this function.
 			$form = Caldera_Forms_Forms::get_form(sanitize_text_field( wp_unslash( $_POST['_cf_frm_id'] ) ));
 			$notices = array();
-			$notices['error']['note'] = __('Submission rejected, token invalid', 'caldera-forms');
+			$notices['error']['note'] = __('Submission rejected, token invalid', 'caldera-forms-community');
 
 			$note_general_classes = Caldera_Forms_Render_Notices::get_note_general_classes($form);
 

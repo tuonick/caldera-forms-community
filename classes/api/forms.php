@@ -36,17 +36,17 @@ class Caldera_Forms_API_Forms extends  Caldera_Forms_API_CRUD {
             'args'                => [
                 'cf_edit_nonce' => [
                     'type' => 'string',
-                    'description' => __('Caldera Forms editor nonce', 'caldera-forms'),
+                    'description' => __('Caldera Forms editor nonce', 'caldera-forms-community'),
                     'required' => 'true'
                 ],
                 'config' => [
                     'type' => 'object',
-                    'description' => __('Caldera Forms editor nonce', 'caldera-forms'),
+                    'description' => __('Caldera Forms editor nonce', 'caldera-forms-community'),
                     'required' => 'true'
                 ],
                 'form' => [
                     'type' => 'string',
-                    'description' => __('ID of form', 'caldera-forms'),
+                    'description' => __('ID of form', 'caldera-forms-community'),
                     'required' => 'true'
                 ],
             ]
@@ -120,7 +120,7 @@ class Caldera_Forms_API_Forms extends  Caldera_Forms_API_CRUD {
 	public function save_form(\WP_REST_Request $request){
         $saved = Caldera_Forms_Admin::save_a_form(array_merge(['ID' => $request['form_id']],$request['config']));
         if( ! $saved ){
-           return new \WP_Error(500,__('Not saved', 'caldera-forms'));
+           return new \WP_Error(500,__('Not saved', 'caldera-forms-community'));
         }
         return new WP_REST_Response(['form_id' => $saved,'form' => \Caldera_Forms_Forms::get_form($saved)], 201 );
     }
@@ -154,19 +154,19 @@ class Caldera_Forms_API_Forms extends  Caldera_Forms_API_CRUD {
             'emailIdentifiers' => array(
                 'type' => 'array',
                 'required' => false,
-                'description' => esc_html__( 'Array of fields that can be used to find personally identifying information saved with this form.', 'caldera-forms' ),
+                'description' => esc_html__( 'Array of fields that can be used to find personally identifying information saved with this form.', 'caldera-forms-community' ),
                 'sanitize_callback' => array( 'Caldera_Forms_API_Util', 'validate_array_of_field_ids' )
             ),
             'piiFields' => array(
                 'type' => 'array',
                 'required' => false,
-                'description' => esc_html__( 'Array of fields that contain personally identifying information', 'caldera-forms' ),
+                'description' => esc_html__( 'Array of fields that contain personally identifying information', 'caldera-forms-community' ),
                 'sanitize_callback' => array( 'Caldera_Forms_API_Util', 'validate_array_of_field_ids' )
             ),
             'privacyExporterEnabled' => array(
                 'type' => 'boolean',
                 'required' => false,
-                'description' => esc_html__( 'Array of fields that contain personally identifying information', 'caldera-forms' ),
+                'description' => esc_html__( 'Array of fields that contain personally identifying information', 'caldera-forms-community' ),
                 'sanitize_callback' => 'rest_sanitize_boolean'
             )
         );
@@ -303,7 +303,7 @@ class Caldera_Forms_API_Forms extends  Caldera_Forms_API_CRUD {
 		    );
 	    }
 	    if( empty( $response_data ) ){
-		    return new Caldera_Forms_API_Response( array( 'message' => __( 'No Revisions Found For This Form', 'caldera-forms' ) ) );
+		    return new Caldera_Forms_API_Response( array( 'message' => __( 'No Revisions Found For This Form', 'caldera-forms-community' ) ) );
 
 	    }
 	    return new Caldera_Forms_API_Response( $response_data );
@@ -472,21 +472,21 @@ class Caldera_Forms_API_Forms extends  Caldera_Forms_API_CRUD {
         return [
             'ID' => [
                 'type' => 'string',
-                'description' => __( 'The desired form ID', 'caldera-forms' ),
+                'description' => __( 'The desired form ID', 'caldera-forms-community' ),
                 'required' => false,
                 'default' => '',
                 'sanitize_callback' => 'caldera_forms_very_safe_string'
             ],
             'name' => [
                 'type' => 'string',
-                'description' => __( 'The name for the form', 'caldera-forms' ),
+                'description' => __( 'The name for the form', 'caldera-forms-community' ),
                 'required' => false,
                 'default' => '',
                 'sanitize_callback' => 'caldera_forms_very_safe_string'
             ],
             'type' => [
                 'type' => 'string',
-                'description' => __( 'The type of form to create', 'caldera-forms' ),
+                'description' => __( 'The type of form to create', 'caldera-forms-community' ),
                 'required' => true,
                 'default' => 'primary',
                 'enum' => [
@@ -495,13 +495,13 @@ class Caldera_Forms_API_Forms extends  Caldera_Forms_API_CRUD {
                 ]
             ],
             'template' => [
-                'description' => __( 'The form template to use', 'caldera-forms' ),
+                'description' => __( 'The form template to use', 'caldera-forms-community' ),
                 'type' => 'string',
                 'required' => false,
                 'enum' => array_keys($templates)
             ],
             'clone' => [
-                'description' => __( 'The ID of a form to clone', 'caldera-forms' ),
+                'description' => __( 'The ID of a form to clone', 'caldera-forms-community' ),
                 'type' => 'string',
                 'required' => false,
             ]
@@ -575,11 +575,11 @@ class Caldera_Forms_API_Forms extends  Caldera_Forms_API_CRUD {
 	    $entry_list_defaults = array(
 	    	'id' => array(
 	    		'id' => 'id',
-			    'label' => __( 'ID', 'caldera-forms' )
+			    'label' => __( 'ID', 'caldera-forms-community' )
 		    ),
 		    'datestamp' => array(
 			    'id' => 'datestamp',
-			    'label' => __( 'Submitted', 'caldera-forms' )
+			    'label' => __( 'Submitted', 'caldera-forms-community' )
 		    ),
 	    );
 

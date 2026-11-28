@@ -32,7 +32,7 @@ if(!empty($field['config']['orientation']) && $field['config']['orientation'] ==
 			$field_value = Caldera_Forms_Field_Util::find_select_field_value( $field, $field_value );
 			if(empty($field['config']['option'])){ ?>
 					
-					<a id="<?php echo esc_attr( $field_id ); ?>_1" class="button" data-value="true" <?php echo $field_structure['aria']; ?>><?php  esc_html_e('Enable', 'caldera-forms'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?></a>
+					<a id="<?php echo esc_attr( $field_id ); ?>_1" class="button" data-value="true" <?php echo $field_structure['aria']; ?>><?php  esc_html_e('Enable', 'caldera-forms-community'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?></a>
 
 			<?php }else{
 				foreach($field['config']['option'] as $option_key=>$option){
@@ -44,7 +44,7 @@ if(!empty($field['config']['orientation']) && $field['config']['orientation'] ==
 					$selclass = $selectedClassName;
 				}
 
-					?><a id="<?php echo esc_attr(Caldera_Forms_Field_Util::opt_id_attr( $field_id, $option_key ) ); ?>" data-label="<?php echo esc_attr( $option['label'] );?>" data-field="<?php echo esc_attr( $field_base_id ); ?>" data-active="<?php echo $selectedClassName; ?>" data-default="<?php echo $defaultClassName; ?>" class="btn <?php echo $selclass; ?>" data-value="<?php echo esc_attr( $option['value'] ); ?>" <?php echo $field_structure['aria']; ?> title="<?php echo esc_attr( __( 'Choose Option', 'caldera-forms' ) .  $option['label']  ); ?>"><?php echo $option['label']; ?></a><?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Option label may intentionally contain HTML; attribute fragment built and escaped earlier in this template; Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure).
+					?><a id="<?php echo esc_attr(Caldera_Forms_Field_Util::opt_id_attr( $field_id, $option_key ) ); ?>" data-label="<?php echo esc_attr( $option['label'] );?>" data-field="<?php echo esc_attr( $field_base_id ); ?>" data-active="<?php echo $selectedClassName; ?>" data-default="<?php echo $defaultClassName; ?>" class="btn <?php echo $selclass; ?>" data-value="<?php echo esc_attr( $option['value'] ); ?>" <?php echo $field_structure['aria']; ?> title="<?php echo esc_attr( __( 'Choose Option', 'caldera-forms-community' ) .  $option['label']  ); ?>"><?php echo $option['label']; ?></a><?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Option label may intentionally contain HTML; attribute fragment built and escaped earlier in this template; Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure).
 				}
 			} ?>		
 		</div>

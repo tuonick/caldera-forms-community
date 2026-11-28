@@ -30,7 +30,7 @@ if( ! defined( 'ABSPATH' ) ){
 			active			= obj.rawData.active,
 			toggles			= jQuery('.status_toggles'),
 			exporter		= jQuery('.caldera-entry-exporter'),
-			tense			= ( total === 1 ? ' <?php esc_html_e('item', 'caldera-forms' ); ?>' : ' <?php esc_html_e('items', 'caldera-forms' ); ?>' ),
+			tense			= ( total === 1 ? ' <?php esc_html_e('item', 'caldera-forms-community' ); ?>' : ' <?php esc_html_e('items', 'caldera-forms-community' ); ?>' ),
 			pages			= obj.rawData.pages,
 			current			= obj.rawData.current_page,
 			form			= obj.params.trigger.data('form'),
@@ -305,8 +305,8 @@ if( ! defined( 'ABSPATH' ) ){
 			<thead>
 			<tr>
 				<th style="width:16px;"><input type="checkbox" class="cf-bulkcheck"></th>
-				<th><?php esc_html_e('ID', 'caldera-forms' ); ?></th>
-				<th><?php esc_html_e('Submitted', 'caldera-forms' ); ?></th>
+				<th><?php esc_html_e('ID', 'caldera-forms-community' ); ?></th>
+				<th><?php esc_html_e('Submitted', 'caldera-forms-community' ); ?></th>
 				{{#each fields}}
 				<th>{{this}}</th>
 				{{/each}}
@@ -331,13 +331,13 @@ if( ! defined( 'ABSPATH' ) ){
 			</tr>
 			{{/each}}
 			{{else}}
-			<tr><td colspan="100"><?php esc_html_e('No entries found', 'caldera-forms' ); ?></td></tr>
+			<tr><td colspan="100"><?php esc_html_e('No entries found', 'caldera-forms-community' ); ?></td></tr>
 			{{/if}}
 			</tbody>
 		</table>
 	</div>
 	{{else}}
-	<p class="description"><?php esc_html_e('No entries yet.', 'caldera-forms' ); ?></p>
+	<p class="description"><?php esc_html_e('No entries yet.', 'caldera-forms-community' ); ?></p>
 	{{/if}}
 </script>
 
@@ -348,9 +348,9 @@ if( ! defined( 'ABSPATH' ) ){
 	</div>
 	{{/if}}
 
-	<div id="main-entry-panel" class="tab-detail-panel" data-tab="<?php esc_html_e('Entry', 'caldera-forms' ); ?>">
+	<div id="main-entry-panel" class="tab-detail-panel" data-tab="<?php esc_html_e('Entry', 'caldera-forms-community' ); ?>">
 		<h4>
-			<?php  esc_html_e('Submitted', 'caldera-forms' ); ?> <small class="description">{{date}}</small>
+			<?php  esc_html_e('Submitted', 'caldera-forms-community' ); ?> <small class="description">{{date}}</small>
 		</h4>
 		<hr>
 		{{#each data}}

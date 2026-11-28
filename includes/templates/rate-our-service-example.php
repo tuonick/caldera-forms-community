@@ -5,10 +5,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
   '_last_updated' => 'Mon, 30 Jan 2017 13:53:00 +0000',
   'ID' => 'rate-our-service',
   'cf_version' => '1.5.0-b-2',
-  'name' => __( 'Rate our service', 'caldera-forms' ),
+  'name' => __( 'Rate our service', 'caldera-forms-community' ),
   'scroll_top' => 1,
   'description' => '														',
-  'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms' ),
+  'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms-community' ),
   'db_support' => 1,
   'pinned' => 0,
   'hide_form' => 1,
@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_9014900',
       'type' => 'text',
-      'label' => __( 'Full Name', 'caldera-forms' ),
+      'label' => __( 'Full Name', 'caldera-forms-community' ),
       'slug' => 'full_name',
       'conditions' => 
       array(
@@ -55,7 +55,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_8004623',
       'type' => 'email',
-      'label' => __( 'Email', 'caldera-forms' ),
+      'label' => __( 'Email', 'caldera-forms-community' ),
       'slug' => 'email',
       'conditions' => 
       array(
@@ -74,7 +74,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_841260',
       'type' => 'star_rating',
-      'label' => __( 'How would you rate your experience', 'caldera-forms' ),
+      'label' => __( 'How would you rate your experience', 'caldera-forms-community' ),
       'slug' => 'how_would_you_rate_your_experience',
       'conditions' => 
       array(
@@ -97,7 +97,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_4412757',
       'type' => 'paragraph',
-      'label' => __( 'Message / Comments', 'caldera-forms' ),
+      'label' => __( 'Message / Comments', 'caldera-forms-community' ),
       'slug' => 'messagecomments',
       'conditions' => 
       array(
@@ -116,7 +116,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_1889239',
       'type' => 'button',
-      'label' => __( 'Submit', 'caldera-forms' ),
+      'label' => __( 'Submit', 'caldera-forms-community' ),
       'slug' => 'submit',
       'conditions' => 
       array(
@@ -139,13 +139,13 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
   'mailer' => 
   array(
     'on_insert' => 1,
-    'sender_name' => __( 'Rate our service', 'caldera-forms' ),
+    'sender_name' => __( 'Rate our service', 'caldera-forms-community' ),
     'sender_email' => 'myemail@email.com',
     'reply_to' => '',
     'email_type' => 'html',
     'recipients' => '',
     'bcc_to' => '',
-    'email_subject' => __( 'Rate our service', 'caldera-forms' ),
+    'email_subject' => __( 'Rate our service', 'caldera-forms-community' ),
     'email_message' => '{summary}',
   ),
   'conditional_groups' => 

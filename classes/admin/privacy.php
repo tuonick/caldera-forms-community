@@ -54,7 +54,7 @@ class Caldera_Forms_Admin_Privacy{
 			$description_id_attr = $id_attr . '_description';
 			$is_personally_identifying = Caldera_Forms_Field_Util::is_personally_identifying($field_id, $this->form );
 			/* translators: it's abbreviation for Personally Identifying Information */
-			$pii_text = esc_html__( 'PII', 'caldera-forms' );
+			$pii_text = esc_html__( 'PII', 'caldera-forms-community' );
 			printf( '
 				<div class="caldera-config-group privacy-field personally-identifying-field">
 					<label for="%s">
@@ -87,9 +87,9 @@ class Caldera_Forms_Admin_Privacy{
 				$is_personally_identifying ? 'checked=checked' : '',
 				esc_attr($description_id_attr),
 				sprintf( '%s <a href="%s" target="_blank">%s</a>',
-					esc_html__( 'Does field contain Personally Identifying Information (PII)?', 'caldera-forms' ),
+					esc_html__( 'Does field contain Personally Identifying Information (PII)?', 'caldera-forms-community' ),
 					'https://calderaforms.com/gdpr#pii?utm_source=wp-admin&utm_medium=form-editor&utm_content=pii-learn-more',
-					esc_html__( 'Learn More', 'caldera-forms' )
+					esc_html__( 'Learn More', 'caldera-forms-community' )
 				)
 			);
 		}

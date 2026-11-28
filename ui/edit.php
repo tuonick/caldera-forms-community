@@ -10,7 +10,7 @@ global $field_type_list, $field_type_templates;
 
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing/display only; no state change.
 if( ! isset( $_GET[  Caldera_Forms_Admin::EDIT_KEY  ] ) || ! is_string(  Caldera_Forms_Admin::EDIT_KEY  ) ){
-	wp_die( esc_html__( 'Invalid form ID', 'caldera-forms'  ) );
+	wp_die( esc_html__( 'Invalid form ID', 'caldera-forms-community'  ) );
 }
 
 if( Caldera_Forms_Admin::is_revision_edit() ){
@@ -23,7 +23,7 @@ if( Caldera_Forms_Admin::is_revision_edit() ){
 }
 
 if( empty( $element ) || ! is_array( $element ) ){
-	wp_die( esc_html__( 'Invalid Form.', 'caldera-forms'  ) );
+	wp_die( esc_html__( 'Invalid Form.', 'caldera-forms-community'  ) );
 }
 /**
  * Runs before form editor is rendered, after form is gotten from DB.
@@ -46,7 +46,7 @@ do_action( 'caldera_forms_prerender_edit', $element );
 $magic_tags = apply_filters( 'caldera_forms_get_magic_tags', array(), $element['ID'] );
 
 if(empty($element['success'])){
-	$element['success'] = esc_html__( 'Form has been successfully submitted. Thank you.', 'caldera-forms' );
+	$element['success'] = esc_html__( 'Form has been successfully submitted. Thank you.', 'caldera-forms-community' );
 }
 
 if(!isset($element['db_support'])){
@@ -132,19 +132,19 @@ $field_options_template = "
 <div class=\"caldera-config-group caldera-config-group-full\">
 	<div class=\"caldera-config-group\">
 		<div class=\"caldera-config-field\">
-			<label><input id=\"{{_id}}_auto\" type=\"checkbox\" class=\"auto-populate-options field-config\" name=\"{{_name}}[auto]\" value=\"1\" {{#if auto}}checked=\"checked\"{{/if}}> ".esc_html__( 'Auto Populate', 'caldera-forms' )."</label>
+			<label><input id=\"{{_id}}_auto\" type=\"checkbox\" class=\"auto-populate-options field-config\" name=\"{{_name}}[auto]\" value=\"1\" {{#if auto}}checked=\"checked\"{{/if}}> ".esc_html__( 'Auto Populate', 'caldera-forms-community' )."</label>
 		</div>
 	</div>
 </div>
 {{#if auto}}{{#script}}jQuery('#{{_id}}_auto').trigger('change');{{/script}}{{/if}}
 <div class=\"caldera-config-group-auto-options\" style=\"display:none;\">
 	<div class=\"caldera-config-group\">
-		<label>". esc_html__( 'Source', 'caldera-forms' ) . "</label>
+		<label>". esc_html__( 'Source', 'caldera-forms-community' ) . "</label>
 		<div class=\"caldera-config-field\">
 			<select class=\"block-input field-config auto-populate-type\" name=\"{{_name}}[auto_type]\">
-				<option value=\"\">" . esc_html__( 'Select a source', 'caldera-forms' ) . "</option>
-				<option value=\"post_type\"{{#is auto_type value=\"post_type\"}} selected=\"selected\"{{/is}}>" . esc_html__( 'Post Type', 'caldera-forms' ) . "</option>
-				<option value=\"taxonomy\"{{#is auto_type value=\"taxonomy\"}} selected=\"selected\"{{/is}}>" . esc_html__( 'Taxonomy', 'caldera-forms' ) . "</option>";
+				<option value=\"\">" . esc_html__( 'Select a source', 'caldera-forms-community' ) . "</option>
+				<option value=\"post_type\"{{#is auto_type value=\"post_type\"}} selected=\"selected\"{{/is}}>" . esc_html__( 'Post Type', 'caldera-forms-community' ) . "</option>
+				<option value=\"taxonomy\"{{#is auto_type value=\"taxonomy\"}} selected=\"selected\"{{/is}}>" . esc_html__( 'Taxonomy', 'caldera-forms-community' ) . "</option>";
 				ob_start();
 
 				/**
@@ -161,7 +161,7 @@ $field_options_template = "
 	</div>
 	
 	<div class=\"caldera-config-group caldera-config-group-auto-taxonomy auto-populate-type-panel\" style=\"display:none;\">
-		<label>". esc_html__( 'Taxonomy', 'caldera-forms' )."</label>
+		<label>". esc_html__( 'Taxonomy', 'caldera-forms-community' )."</label>
 		<div class=\"caldera-config-field\">
 			<select class=\"block-input field-config\" name=\"{{_name}}[taxonomy]\">";
 
@@ -177,7 +177,7 @@ $field_options_template = "
 	</div>
 
 	<div class=\"caldera-config-group caldera-config-group-auto-post_type auto-populate-type-panel\" style=\"display:none;\">
-		<label>".esc_html__( 'Post Type', 'caldera-forms' ) ."</label>
+		<label>".esc_html__( 'Post Type', 'caldera-forms-community' ) ."</label>
 		<div class=\"caldera-config-field\">
 			<select class=\"block-input field-config\" name=\"{{_name}}[post_type]\">";
 
@@ -193,7 +193,7 @@ $field_options_template = "
 	</div>
 
 	<div class=\"caldera-config-group caldera-config-group-auto-taxonomy caldera-config-group-auto-post_type auto-populate-type-panel\" style=\"display:none;\">
-		<label>". esc_html__( 'Value', 'caldera-forms' )."</label>
+		<label>". esc_html__( 'Value', 'caldera-forms-community' )."</label>
 		<div class=\"caldera-config-field\">
 			<select class=\"block-input field-config\" name=\"{{_name}}[value_field]\">
 				<option value=\"name\" {{#is value_field value=\"name\"}}selected=\"selected\"{{/is}}>Name</option>\r\n
@@ -202,67 +202,67 @@ $field_options_template = "
 		</div>
 	</div>
 	<div class=\"caldera-config-group caldera-config-group-auto-taxonomy auto-populate-type-panel\" style=\"display:none;\">
-		<label>". esc_html__( 'Orderby', 'caldera-forms' )."</label>
+		<label>". esc_html__( 'Orderby', 'caldera-forms-community' )."</label>
 		<div class=\"caldera-config-field\">
 			<select class=\"block-input field-config\" name=\"{{_name}}[orderby_tax]\">
 				<option value=\"count\" {{#is value_field value=\"count\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Count', 'caldera-forms'  ) ."
+					" . __( 'Count', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"id\" {{#is value_field value=\"id\"}}selected=\"selected\"{{/is}}>
-					" . __( 'ID', 'caldera-forms'  ) ."
+					" . __( 'ID', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"name\" {{#is value_field value=\"name\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Name', 'caldera-forms'  ) ."
+					" . __( 'Name', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"slug\" {{#is value_field value=\"slug\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Slug', 'caldera-forms'  ) ."
+					" . __( 'Slug', 'caldera-forms-community'  ) ."
 				</option>\r\n
 	    	</select>
 		</div>
 	</div>
 	<div class=\"caldera-config-group caldera-config-group-auto-post_type auto-populate-type-panel\" style=\"display:none;\">
-		<label>". esc_html__( 'Orderby', 'caldera-forms' )."</label>
+		<label>". esc_html__( 'Orderby', 'caldera-forms-community' )."</label>
 		<div class=\"caldera-config-field\">
 			<select class=\"block-input field-config\" name=\"{{_name}}[orderby_post]\">
 				<option value=\"ID\" {{#is value_field value=\"ID\"}}selected=\"selected\"{{/is}}>
-					" . __( 'ID', 'caldera-forms'  ) ."
+					" . __( 'ID', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"name\" {{#is value_field value=\"name\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Name (post slug)', 'caldera-forms'  ) ."
+					" . __( 'Name (post slug)', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"author\" {{#is value_field value=\"author\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Author', 'caldera-forms'  ) ."
+					" . __( 'Author', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"title\" {{#is value_field value=\"title\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Title', 'caldera-forms'  ) ."
+					" . __( 'Title', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"date\" {{#is value_field value=\"date\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Publish Date', 'caldera-forms'  ) ."
+					" . __( 'Publish Date', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"modified\" {{#is value_field value=\"modified\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Modified Date', 'caldera-forms'  ) ."
+					" . __( 'Modified Date', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"parent\" {{#is value_field value=\"parent\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Parent ID', 'caldera-forms'  ) ."
+					" . __( 'Parent ID', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"comment_count\" {{#is value_field value=\"comment_count\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Comment Count', 'caldera-forms'  ) ."
+					" . __( 'Comment Count', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"menu_order\" {{#is value_field value=\"menu_order\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Menu Order', 'caldera-forms'  ) ."
+					" . __( 'Menu Order', 'caldera-forms-community'  ) ."
 				</option>\r\n
 	    	</select>
 		</div>
 	</div>
 	<div class=\"caldera-config-group caldera-config-group-auto-taxonomy caldera-config-group-auto-post_type auto-populate-type-panel\" style=\"display:none;\">
-		<label>". esc_html__( 'Order', 'caldera-forms' )."</label>
+		<label>". esc_html__( 'Order', 'caldera-forms-community' )."</label>
 		<div class=\"caldera-config-field\">
 			<select class=\"block-input field-config\" name=\"{{_name}}[order]\">
 				<option value=\"ASC\" {{#is value_field value=\"ASC\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Ascending', 'caldera-forms'  ) ."
+					" . __( 'Ascending', 'caldera-forms-community'  ) ."
 				</option>\r\n
 				<option value=\"DESC\" {{#is value_field value=\"DESC\"}}selected=\"selected\"{{/is}}>
-					" . __( 'Descending', 'caldera-forms'  ) ."
+					" . __( 'Descending', 'caldera-forms-community'  ) ."
 				</option>\r\n
 	    	</select>
 		</div>
@@ -305,21 +305,21 @@ $field_options_template = "
 </div>
 <div class=\"caldera-config-group-toggle-options\" {{#if auto}}style=\"display:none;\"{{/if}}>
 	<div class=\"caldera-config-group caldera-config-group-full\">
-		<button type=\"button\" class=\"button add-toggle-option add-option\" style=\"width: 180px;\">" . esc_html__( 'Add Option', 'caldera-forms' ) . "</button>
-		<button type=\"button\" data-bulk=\"#{{_id}}_bulkwrap\" class=\"button add-toggle-option\" style=\"width: 190px;\">" . esc_html__( 'Bulk Insert / Preset', 'caldera-forms' ) . "</button>
+		<button type=\"button\" class=\"button add-toggle-option add-option\" style=\"width: 180px;\">" . esc_html__( 'Add Option', 'caldera-forms-community' ) . "</button>
+		<button type=\"button\" data-bulk=\"#{{_id}}_bulkwrap\" class=\"button add-toggle-option\" style=\"width: 190px;\">" . esc_html__( 'Bulk Insert / Preset', 'caldera-forms-community' ) . "</button>
 		<div id=\"{{_id}}_bulkwrap\" style=\"display:none; margin-top:10px;\" class=\"bulk-preset-panel\">
 		<select data-bulk=\"#{{_id}}_batch\" class=\"preset_options block-input\" style=\"margin-bottom:6px;\">
-		<option value=\"\">" . esc_html__( 'Select a preset', 'caldera-forms' ) . "</option>
+		<option value=\"\">" . esc_html__( 'Select a preset', 'caldera-forms-community' ) . "</option>
 		" . $preset_options . "
 		</select>		
 		<textarea style=\"resize:vertical; height:200px;\" class=\"block-input\" id=\"{{_id}}_batch\"></textarea>
-		<p class=\"description\">" . esc_html__( 'Single option per line. These replace the current list.', 'caldera-forms' ) . "</p>
-		<button type=\"button\" data-options=\"#{{_id}}_batch\" class=\"button block-button add-toggle-option\" style=\"margin: 10px 0;\">" . esc_html__( 'Insert Options', 'caldera-forms' ) . "</button>
+		<p class=\"description\">" . esc_html__( 'Single option per line. These replace the current list.', 'caldera-forms-community' ) . "</p>
+		<button type=\"button\" data-options=\"#{{_id}}_batch\" class=\"button block-button add-toggle-option\" style=\"margin: 10px 0;\">" . esc_html__( 'Insert Options', 'caldera-forms-community' ) . "</button>
 		</div>
 	</div>
 	<div class=\"caldera-config-group caldera-config-group-full\">
-	<label style=\"padding: 10px;\"><input type=\"radio\" class=\"toggle_set_default field-config\" name=\"{{_name}}[default]\" value=\"\" {{#unless default}}checked=\"checked\"{{/unless}}> " . esc_html__( 'No Default', 'caldera-forms' ) . "</label>
-	<label class=\"pull-right\" style=\"padding: 10px;\"><input type=\"checkbox\" class=\"toggle_show_values field-config\" name=\"{{_name}}[show_values]\" value=\"1\" {{#if show_values}}checked=\"checked\"{{/if}}> " . esc_html__( 'Show Values', 'caldera-forms' ) . "</label>
+	<label style=\"padding: 10px;\"><input type=\"radio\" class=\"toggle_set_default field-config\" name=\"{{_name}}[default]\" value=\"\" {{#unless default}}checked=\"checked\"{{/unless}}> " . esc_html__( 'No Default', 'caldera-forms-community' ) . "</label>
+	<label class=\"pull-right\" style=\"padding: 10px;\"><input type=\"checkbox\" class=\"toggle_show_values field-config\" name=\"{{_name}}[show_values]\" value=\"1\" {{#if show_values}}checked=\"checked\"{{/if}}> " . esc_html__( 'Show Values', 'caldera-forms-community' ) . "</label>
 	</div>
 	
 	<div class=\"caldera-config-group caldera-config-group-full toggle-options field-options caldera-config-field\" data-field=\"{{_id}}\">
@@ -329,28 +329,28 @@ $field_options_template = "
 					
 					<input type=\"radio\" class=\"toggle_set_default field-config option-group-control\" name=\"{{../_name}}[default]\" value=\"{{@key}}\" {{#is ../default value=\"@key\"}}checked=\"checked\"{{/is}}>
 					
-					<a href=\"https://calderaforms.com/doc/select-options/?utm_source=wp-admin&utm_medium=form-editor&utm_content=select-options\" target=\"_blank\" class=\"dashicons dashicons-editor-help\" style=\"float:right;\" data-toggle=\"tooltip\" data-placement=\"bottom\"  title=\"" . esc_attr( __( 'Learn more about using select field options', 'caldera-forms' ) ) . "\"></a>
+					<a href=\"https://calderaforms.com/doc/select-options/?utm_source=wp-admin&utm_medium=form-editor&utm_content=select-options\" target=\"_blank\" class=\"dashicons dashicons-editor-help\" style=\"float:right;\" data-toggle=\"tooltip\" data-placement=\"bottom\"  title=\"" . esc_attr( __( 'Learn more about using select field options', 'caldera-forms-community' ) ) . "\"></a>
 		
 					<div class=\"caldera-config-group\">
 						<label class=\"option-setting-label option-setting-label-for-value\" for=\"opt-calc-val-{{@key}}\">
-							". esc_html__( 'Calculation Value', 'caldera-forms' ) . "
+							". esc_html__( 'Calculation Value', 'caldera-forms-community' ) . "
 						</label>
-						<input {{#unless ../show_values}} style=\"display:none;\"{{/unless}} type=\"text\" class=\"toggle_calc_value_field field-config option-setting \" name=\"{{../_name}}[option][{{@key}}][calc_value]\" value=\"{{#if ../show_values}}{{calc_value}}{{else}}{{label}}{{/if}}\" placeholder=\"" . esc_attr( __( 'Calculation Value', 'caldera-forms' ) ) . "\" id=\"opt-calc-val-{{@key}}\" data-opt=\"{{@key}}\" />
+						<input {{#unless ../show_values}} style=\"display:none;\"{{/unless}} type=\"text\" class=\"toggle_calc_value_field field-config option-setting \" name=\"{{../_name}}[option][{{@key}}][calc_value]\" value=\"{{#if ../show_values}}{{calc_value}}{{else}}{{label}}{{/if}}\" placeholder=\"" . esc_attr( __( 'Calculation Value', 'caldera-forms-community' ) ) . "\" id=\"opt-calc-val-{{@key}}\" data-opt=\"{{@key}}\" />
 					</div>
 					
 					<div class=\"caldera-config-group\">
 						<label class=\"option-setting-label option-setting-label-for-value\" for=\"opt-val-{{@key}}\">
-							". esc_html__( 'Value', 'caldera-forms' ) . " 
+							". esc_html__( 'Value', 'caldera-forms-community' ) . " 
 						</label>
-						<input  {{#unless ../show_values}} style=\"display:none;\"{{/unless}} type=\"text\" class=\"toggle_value_field option-setting field-config  required \" name=\"{{../_name}}[option][{{@key}}][value]\" value=\"{{#if ../show_values}}{{value}}{{else}}{{label}}{{/if}}\"" . esc_attr( __( 'Value', 'caldera-forms' ) ) . "\" id=\"opt-val-{{@key}}\" data-opt=\"{{@key}}\" />
+						<input  {{#unless ../show_values}} style=\"display:none;\"{{/unless}} type=\"text\" class=\"toggle_value_field option-setting field-config  required \" name=\"{{../_name}}[option][{{@key}}][value]\" value=\"{{#if ../show_values}}{{value}}{{else}}{{label}}{{/if}}\"" . esc_attr( __( 'Value', 'caldera-forms-community' ) ) . "\" id=\"opt-val-{{@key}}\" data-opt=\"{{@key}}\" />
 						
 					</div>
 					
 					<div class=\"caldera-config-group\">
 						<label class=\"option-setting-label option-setting-label-for-label\" for=\"opt-label-{{@key}}\">
-							". esc_html__( 'Label', 'caldera-forms' ) . "
+							". esc_html__( 'Label', 'caldera-forms-community' ) . "
 						</label>
-						<input {{#unless ../show_values}} style=\"width:245px;\"{{/unless}} type=\"text\" data-option=\"{{@key}}\" class=\"toggle_label_field option-setting field-config required\" name=\"{{../_name}}[option][{{@key}}][label]\" value=\"{{label}}\" placeholder=\"" . esc_attr( __( 'Label', 'caldera-forms' ) ) . "\" for=\"opt-label-{{@key}}\" data-opt=\"{{@key}}\" />
+						<input {{#unless ../show_values}} style=\"width:245px;\"{{/unless}} type=\"text\" data-option=\"{{@key}}\" class=\"toggle_label_field option-setting field-config required\" name=\"{{../_name}}[option][{{@key}}][label]\" value=\"{{label}}\" placeholder=\"" . esc_attr( __( 'Label', 'caldera-forms-community' ) ) . "\" for=\"opt-label-{{@key}}\" data-opt=\"{{@key}}\" />
 					</div>	
 				<button class=\"button button-small toggle-remove-option\" type=\"button\">
 					<i class=\"icn-delete\"></i>
@@ -361,14 +361,14 @@ $field_options_template = "
 	</div>
 	
 	<div style=\"display:none;\" class=\"notice error\">
-		<p>" . esc_html__( 'Option values must be unique.', 'caldera-forms' ) . "</p>
+		<p>" . esc_html__( 'Option values must be unique.', 'caldera-forms-community' ) . "</p>
 	</div>
 </div>
 ";
 
 $default_template = "
 <div class=\"caldera-config-group\">
-	<label>" . esc_html__( 'Default', 'caldera-forms' ) . "</label>
+	<label>" . esc_html__( 'Default', 'caldera-forms-community' ) . "</label>
 	<div class=\"caldera-config-field\">
 		<input type=\"text\" class=\"block-input field-config\" name=\"{{_name}}[default]\" value=\"{{default}}\">
 	</div>
@@ -378,12 +378,12 @@ $default_template = "
 
 // type list
 $field_type_list = array(
-	esc_html__( 'Basic', 'caldera-forms' )       => array(),
-	esc_html__( 'Select', 'caldera-forms' )         => array(),
-	esc_html__( 'eCommerce', 'caldera-forms' )         => array(),
-	esc_html__( 'File', 'caldera-forms' )      => array(),
-	esc_html__( 'Content', 'caldera-forms' )      => array(),
-	esc_html__( 'Special', 'caldera-forms' ) => array(),
+	esc_html__( 'Basic', 'caldera-forms-community' )       => array(),
+	esc_html__( 'Select', 'caldera-forms-community' )         => array(),
+	esc_html__( 'eCommerce', 'caldera-forms-community' )         => array(),
+	esc_html__( 'File', 'caldera-forms-community' )      => array(),
+	esc_html__( 'Content', 'caldera-forms-community' )      => array(),
+	esc_html__( 'Special', 'caldera-forms-community' ) => array(),
 	
 );
 
@@ -404,7 +404,7 @@ foreach($field_types as $field_slug=>$config){
 	}
 	foreach((array) $categories as $category){
 		if( !isset( $field_type_list[trim($category)] ) ){
-			$category = esc_html__( 'Special', 'caldera-forms' );
+			$category = esc_html__( 'Special', 'caldera-forms-community' );
 		}
 		$field_type_list[trim($category)][$field_slug] = $config;
 	}
@@ -532,7 +532,7 @@ $form = [];
         data-event="field.drop"
         data-load-class="none"
         data-modal="field_setup"
-        data-modal-title="<?php echo esc_html__( 'Fields', 'caldera-forms' ); ?>"
+        data-modal-title="<?php echo esc_html__( 'Fields', 'caldera-forms-community' ); ?>"
         data-template="#form-fields-selector-tmpl"
         data-modal-width="700"
         data-modal-height="680"
@@ -549,7 +549,7 @@ $form = [];
 		<div id="<?php echo esc_attr($field_id); ?>_settings_pane" class="wrapper-instance-pane">
 
             <div class="caldera-config-group">
-				<label for="<?php echo esc_attr($field_id); ?>_type"><?php echo esc_html__( 'Field Type', 'caldera-forms' ); ?></label>
+				<label for="<?php echo esc_attr($field_id); ?>_type"><?php echo esc_html__( 'Field Type', 'caldera-forms-community' ); ?></label>
 				<div class="caldera-config-field">
 					<select class="block-input caldera-select-field-type" data-field="<?php echo esc_attr($field_id); ?>" id="<?php echo esc_attr($field_id); ?>_type" name="config[fields][<?php echo esc_attr($field_id); ?>][type]" data-type="<?php echo esc_attr( $type ); ?>">
 						<?php
@@ -560,7 +560,7 @@ $form = [];
 			</div>
 
 			<div class="caldera-config-group">
-				<label for="<?php echo esc_attr($field_id); ?>_fid"><?php echo esc_html__( 'ID', 'caldera-forms' ); ?></label>
+				<label for="<?php echo esc_attr($field_id); ?>_fid"><?php echo esc_html__( 'ID', 'caldera-forms-community' ); ?></label>
 				<div class="caldera-config-field">
 					<input type="text" class="block-input field-id" id="<?php echo esc_attr($field_id); ?>_fid" value="<?php echo esc_attr($field_id); ?>" readonly="readonly">
 				</div>
@@ -568,21 +568,21 @@ $form = [];
 
 
 			<div class="caldera-config-group">
-				<label for="<?php echo esc_attr($field_id); ?>_lable"><?php echo esc_html__( 'Name', 'caldera-forms' ); ?></label>
+				<label for="<?php echo esc_attr($field_id); ?>_lable"><?php echo esc_html__( 'Name', 'caldera-forms-community' ); ?></label>
 				<div class="caldera-config-field">
 					<input type="text" class="block-input field-config field-label required" id="<?php echo esc_attr($field_id); ?>_lable" name="config[fields][<?php echo esc_attr($field_id); ?>][label]" value="<?php echo esc_attr( sanitize_text_field( $label ) ); ?>">
 				</div>
 			</div>
 
 			<div class="caldera-config-group hide-label-field">
-				<label for="<?php echo esc_attr($field_id); ?>_hide_label"><?php echo esc_html__( 'Hide Label', 'caldera-forms' ); ?></label>
+				<label for="<?php echo esc_attr($field_id); ?>_hide_label"><?php echo esc_html__( 'Hide Label', 'caldera-forms-community' ); ?></label>
 				<div class="caldera-config-field">
 					<input type="checkbox" class="field-config field-checkbox" id="<?php echo esc_attr($field_id); ?>_hide_label" name="config[fields][<?php echo esc_attr($field_id); ?>][hide_label]" value="1" <?php if($hide_label === 1){ echo 'checked="checked"'; }else{?>{{#if hide_label}}checked="checked"{{/if}}<?php } ?>>
 				</div>
 			</div>
 
 			<div class="caldera-config-group">
-				<label for="<?php echo esc_attr($field_id); ?>_slug"><?php echo esc_html__( 'Slug', 'caldera-forms' ); ?></label>
+				<label for="<?php echo esc_attr($field_id); ?>_slug"><?php echo esc_html__( 'Slug', 'caldera-forms-community' ); ?></label>
 				<div class="caldera-config-field">
 					<input type="text" class="block-input field-config field-slug required" id="<?php echo esc_attr($field_id); ?>_slug" name="config[fields][<?php echo esc_attr($field_id); ?>][slug]" value="<?php echo esc_attr( $slug ); ?>">
 				</div>
@@ -590,21 +590,21 @@ $form = [];
 			<div id="field-condition-type-<?php echo esc_attr($field_id); ?>"></div>
 
 			<div class="caldera-config-group required-field">
-				<label for="<?php echo esc_attr($field_id); ?>_required"><?php echo esc_html__( 'Required', 'caldera-forms' ); ?></label>
+				<label for="<?php echo esc_attr($field_id); ?>_required"><?php echo esc_html__( 'Required', 'caldera-forms-community' ); ?></label>
 				<div class="caldera-config-field">
 					<input type="checkbox" class="field-config field-required field-checkbox" id="<?php echo esc_attr($field_id); ?>_required" name="config[fields][<?php echo esc_attr($field_id); ?>][required]" value="1" <?php if($required === 1){ echo 'checked="checked"'; }else{?>{{#if required}}checked="checked"{{/if}}<?php } ?>>
 				</div>
 			</div>
 
 			<div class="caldera-config-group caption-field">
-				<label for="<?php echo esc_attr($field_id); ?>_caption"><?php echo esc_html__( 'Description', 'caldera-forms' ); ?></label>
+				<label for="<?php echo esc_attr($field_id); ?>_caption"><?php echo esc_html__( 'Description', 'caldera-forms-community' ); ?></label>
 				<div class="caldera-config-field">
 					<input type="text" class="block-input field-config" id="<?php echo esc_attr($field_id); ?>_caption" name="config[fields][<?php echo esc_attr($field_id); ?>][caption]" value="<?php echo esc_html( $caption ); ?>">
 				</div>
 			</div>
 			
 			<div class="caldera-config-group entrylist-field">
-				<label for="<?php echo esc_attr($field_id); ?>_entry_list"><?php echo esc_html__( 'Show in Entry List', 'caldera-forms' ); ?></label>
+				<label for="<?php echo esc_attr($field_id); ?>_entry_list"><?php echo esc_html__( 'Show in Entry List', 'caldera-forms-community' ); ?></label>
 				<div class="caldera-config-field">
 					<input type="checkbox" class="field-config field-checkbox" id="<?php echo esc_attr($field_id); ?>_entry_list" name="config[fields][<?php echo esc_attr($field_id); ?>][entry_list]" value="1" <?php if($entry_list === 1){ echo 'checked="checked"'; }else{?>{{#if entry_list}}checked="checked"{{/if}}<?php } ?>>
 				</div>
@@ -654,7 +654,7 @@ $form = [];
 			do_action( 'caldera_forms_field_wrapper_before_delete', $config, $type, $field_id );
 			?>
 
-			<button class="button delete-field block-button" data-confirm="<?php echo esc_html__( 'Are you sure you want to remove this field?. \'Cancel\' to stop. \'OK\' to delete', 'caldera-forms' ); ?>" type="button"><?php echo esc_html__( 'Delete Field', 'caldera-forms' ); ?></button>
+			<button class="button delete-field block-button" data-confirm="<?php echo esc_html__( 'Are you sure you want to remove this field?. \'Cancel\' to stop. \'OK\' to delete', 'caldera-forms-community' ); ?>" type="button"><?php echo esc_html__( 'Delete Field', 'caldera-forms-community' ); ?></button>
 
             <?php
 			/**
@@ -737,14 +737,14 @@ function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{g
 		</li>
 		<li>
 			<a href="#settings-panel">
-				<?php esc_html_e( 'Form Settings', 'caldera-forms'  ); ?>
+				<?php esc_html_e( 'Form Settings', 'caldera-forms-community'  ); ?>
 			</a>
 		</li>
 
 	</ul>
 
 	<div class="updated_notice_box">
-		<?php esc_html_e( 'Updated Successfully', 'caldera-forms'  ); ?>
+		<?php esc_html_e( 'Updated Successfully', 'caldera-forms-community'  ); ?>
 	</div>
 
 
@@ -753,7 +753,7 @@ function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{g
 		<div id="caldera-header-save-button"></div>
 
 		<a class="button caldera-header-preview-button" target="_blank" href="<?php echo esc_url( Caldera_Forms_Admin::preview_link( $element[ 'ID' ] ) ); ?>">
-			<?php esc_html_e( 'Preview Form', 'caldera-forms' ); ?>
+			<?php esc_html_e( 'Preview Form', 'caldera-forms-community' ); ?>
 		</a>
 	<?php
 	}else{ ?>
@@ -763,7 +763,7 @@ function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{g
 		    class="button caldera-header-return-button"
 			id="caldera-forms-return-from-revision"
 		>
-			<?php esc_html_e( 'Exit Revision', 'caldera-forms' ); ?>
+			<?php esc_html_e( 'Exit Revision', 'caldera-forms-community' ); ?>
 			
 		</a>
 
@@ -775,13 +775,13 @@ function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{g
 			data-revision="<?php echo esc_attr( $element[ 'db_id' ] ); ?>"
 		    data-edit-link="<?php echo esc_url( Caldera_Forms_Admin::form_edit_link($element[ 'ID' ] )); ?>"
 		>
-			<?php esc_html_e( 'Restore Form Revision', 'caldera-forms' ); ?>
+			<?php esc_html_e( 'Restore Form Revision', 'caldera-forms-community' ); ?>
 			<span id="save_indicator" class="spinner" style="position: absolute; right: -33px;"></span>
 
 		</a>
 
 		<a class="button caldera-header-preview-button" target="_blank" href="<?php echo esc_url( Caldera_Forms_Admin::preview_link( $element[ 'ID' ], $element[ 'db_id' ] ) ); ?>">
-			<?php esc_html_e( 'Preview Form Revision', 'caldera-forms' ); ?>
+			<?php esc_html_e( 'Preview Form Revision', 'caldera-forms-community' ); ?>
 		</a>
 
 	<?php } ?>
@@ -799,7 +799,7 @@ function field_line_template($id = '{{id}}', $label = '{{label}}', $group = '{{g
 			'cf-email-preview' => wp_create_nonce( $element[ 'ID' ] ),
 			'cf-email-preview-form' => $element[ 'ID' ]
 	),  get_home_url() ) ); ?>" <?php echo $has_email_preview; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute string set above (aria-hidden/style). ?>>
-		<?php esc_html_e( 'Preview Last Email', 'caldera-forms' ); ?>
+		<?php esc_html_e( 'Preview Last Email', 'caldera-forms-community' ); ?>
 	</a>
 </div>
 
@@ -874,12 +874,12 @@ foreach($panel_extensions as $panel){
 					printf( '<a href="%s" target="_blank" class="dashicons dashicons-editor-help caldera-forms-tab-help-bubble" data-toggle="tooltip" data-placement="top"  title="%s"><span class="screen-reader-text">%s</span></a>',
 						esc_url( $tab_setup[ 'tip' ][ 'link' ] ),
 						esc_attr( $tab_setup[ 'tip' ][ 'text'] ),
-						esc_html__( 'Click to view help doc on CalderaForms.com', 'caldera-forms' )
+						esc_html__( 'Click to view help doc on CalderaForms.com', 'caldera-forms-community' )
 					);
 				}
 				if( !empty( $tab_setup['repeat'] ) ){
 					// add a repeater button
-					echo " <a href=\"#" . esc_attr( $panel_slug ) . "_tag\" class=\"add-new-h2 caldera-add-group\" data-group=\"" . esc_attr( $panel_slug ) . "\">" . esc_html__( 'Add New', 'caldera-forms' ) . "</a>\r\n";
+					echo " <a href=\"#" . esc_attr( $panel_slug ) . "_tag\" class=\"add-new-h2 caldera-add-group\" data-group=\"" . esc_attr( $panel_slug ) . "\">" . esc_html__( 'Add New', 'caldera-forms-community' ) . "</a>\r\n";
 				}
 				// ADD ACTIONS
 				if(!empty($tab_setup['actions'])){
@@ -944,7 +944,7 @@ foreach($panel_extensions as $panel){
 
 					}
 					if( !empty( $tab_setup['repeat'] ) ){
-						echo "<a href=\"#remove_" . esc_attr( $panel_slug ) . "\" class=\"caldera-config-group-remove\">" . esc_html__( 'Remove', 'caldera-forms' ) . "</a>\r\n";
+						echo "<a href=\"#remove_" . esc_attr( $panel_slug ) . "\" class=\"caldera-config-group-remove\">" . esc_html__( 'Remove', 'caldera-forms-community' ) . "</a>\r\n";
 						echo "</div>\r\n";
 					}
 				}
@@ -978,7 +978,7 @@ foreach($panel_extensions as $panel){
 						$field_template .= "	</div>\r\n";
 
 					}
-					$field_template .= "	<a href=\"#remove-group\" class=\"caldera-config-group-remove\">" . esc_html__( 'Remove', 'caldera-forms' ) . "</a>\r\n";
+					$field_template .= "	<a href=\"#remove-group\" class=\"caldera-config-group-remove\">" . esc_html__( 'Remove', 'caldera-forms-community' ) . "</a>\r\n";
 					$field_template .= "	</div>\r\n";
 					$field_template .= "</script>\r\n";
 
@@ -1020,17 +1020,17 @@ do_action('caldera_forms_edit_end', $element);
 
 		
 		$sorted_field_types = array(
-			__( 'Basic', 'caldera-forms' ) => '',
-			__( 'Select', 'caldera-forms' ) => '',
-			__( 'File', 'caldera-forms' ) => '',
-			__( 'Content', 'caldera-forms' ) => '',
-			__( 'eCommerce', 'caldera-forms' )  => '',
-			__( 'Special', 'caldera-forms' ) => '',
+			__( 'Basic', 'caldera-forms-community' ) => '',
+			__( 'Select', 'caldera-forms-community' ) => '',
+			__( 'File', 'caldera-forms-community' ) => '',
+			__( 'Content', 'caldera-forms-community' ) => '',
+			__( 'eCommerce', 'caldera-forms-community' )  => '',
+			__( 'Special', 'caldera-forms-community' ) => '',
 			
 		);
 
 		if( defined( 'CFCORE_SHOW_DISCONTINUED_FIELDS' ) && CFCORE_SHOW_DISCONTINUED_FIELDS  ){
-			$sorted_field_types[ __( 'Discontinued', 'caldera-forms' ) ] = '';
+			$sorted_field_types[ __( 'Discontinued', 'caldera-forms-community' ) ] = '';
 		}
 
 		foreach($field_types as $field_slug=>$config){
@@ -1050,21 +1050,21 @@ do_action('caldera_forms_edit_end', $element);
 			}
 			foreach($cats as $cat){
 				$cat = trim($cat);
-				if(  __( 'Discontinued', 'caldera-forms' ) == $cat ){
+				if(  __( 'Discontinued', 'caldera-forms-community' ) == $cat ){
 					continue;
 				}
 				$template = '<div class="form-modal-add-line">';
-					$template .= '<button type="button" class="button info-button set-current-field" data-field="{{id}}" data-type="' . $field_slug . '">' . esc_html__( 'Set Field', 'caldera-forms' ) . '</button>';
+					$template .= '<button type="button" class="button info-button set-current-field" data-field="{{id}}" data-type="' . $field_slug . '">' . esc_html__( 'Set Field', 'caldera-forms-community' ) . '</button>';
 					$class = 'form-modal-lgo';
 					if( $svg ){
 						$class .= ' form-modal-lgo-svg';
 					}
 					$template .= '<img src="'. $icon .'" class="' . $class . '" width="45" height="45">';
 					$template .= '<strong>' . $config['field'] . '</strong>';
-					$template .= '<p class="description">' . (!empty($config['description']) ? esc_html( $config[ 'description' ] ) : esc_html__( 'No description given', 'caldera-forms' ) ) . '</p>';
+					$template .= '<p class="description">' . (!empty($config['description']) ? esc_html( $config[ 'description' ] ) : esc_html__( 'No description given', 'caldera-forms-community' ) ) . '</p>';
 				$template .= '</div>';
 				if(!isset($sorted_field_types[$cat])){
-					$cat = __( 'Special', 'caldera-forms' );
+					$cat = __( 'Special', 'caldera-forms-community' );
 				}
 				$sorted_field_types[$cat] .= $template;
 			}
@@ -1097,11 +1097,11 @@ do_action('caldera_forms_edit_end', $element);
 
 		<input type="radio" class="toggle_set_default field-config option-group-control" name="{{../_name}}[default]" value="{{@key}}" {{#is ../default value="@key"}}checked="checked"{{/is}}>
 
-		<a href="https://calderaforms.com/doc/select-options/?utm_source=wp-admin&utm_medium=form-editor&utm_content=discount" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php  esc_attr_e( 'Learn more about using select field options', 'caldera-forms'  ); ?>"></a>
+		<a href="https://calderaforms.com/doc/select-options/?utm_source=wp-admin&utm_medium=form-editor&utm_content=discount" target="_blank" class="dashicons dashicons-editor-help" style="float:right;" data-toggle="tooltip" data-placement="bottom"  title="<?php  esc_attr_e( 'Learn more about using select field options', 'caldera-forms-community'  ); ?>"></a>
 
 		<div class="caldera-config-group">
 			<label class="option-setting-label option-setting-label-for-value" for="opt-calc-val-{{@key}}">
-				<?php esc_html_e( 'Calculation Value', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Calculation Value', 'caldera-forms-community' ); ?>
 			</label>
 			<input
 				type="text"
@@ -1109,7 +1109,7 @@ do_action('caldera_forms_edit_end', $element);
 				name="{{../_name}}[option][{{@key}}][calc_value]"
                 data-field="{{../_name}}"
 				value="{{calc_value}}"
-				placeholder="<?php esc_attr_e( 'Calculation Value', 'caldera-forms'  ); ?>"
+				placeholder="<?php esc_attr_e( 'Calculation Value', 'caldera-forms-community'  ); ?>"
 				id="opt-calc-val-{{@key}}"
 				{{#unless ../show_values}} style="display:none;"{{/unless}}
 			/>
@@ -1117,14 +1117,14 @@ do_action('caldera_forms_edit_end', $element);
 
 		<div class="caldera-config-group">
 			<label class="option-setting-label option-setting-label-for-value" for="opt-val-{{@key}}">
-				<?php esc_html_e( 'Value', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Value', 'caldera-forms-community' ); ?>
 			</label>
 			<input
 				type="text"
 				class="toggle_value_field option-setting field-config  required "
 				name="{{../_name}}[option][{{@key}}][value]"
 				value="{{value}}"
-				placeholder="<?php esc_attr_e( 'Value', 'caldera-forms' ); ?>"
+				placeholder="<?php esc_attr_e( 'Value', 'caldera-forms-community' ); ?>"
 				id="opt-val-{{@key}}"
 				data-opt="{{@key}}"
 				{{#unless ../show_values}} style="display:none;"{{/unless}}
@@ -1133,14 +1133,14 @@ do_action('caldera_forms_edit_end', $element);
 
 		<div class="caldera-config-group">
 			<label class="option-setting-label option-setting-label-for-label" for="opt-label-{{@key}}">
-				<?php esc_html_e( 'Label', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Label', 'caldera-forms-community' ); ?>
 			</label>
 			<input
 				type="text"
 				data-option="{{@key}}"
 				class="toggle_label_field option-setting field-config required"
 				name="{{../_name}}[option][{{@key}}][label]" value="{{label}}"
-				placeholder="<?php esc_attr_e( 'Label', 'caldera-forms' ); ?>"
+				placeholder="<?php esc_attr_e( 'Label', 'caldera-forms-community' ); ?>"
 				for="opt-label-{{@key}}"
 				data-opt="{{@key}}"
 				{{#unless ../show_values}} style="width:245px;"{{/unless}}
@@ -1155,7 +1155,7 @@ do_action('caldera_forms_edit_end', $element);
 </script>
 <script type="text/html" id="noconfig_field_templ" class="cf-editor-template">
 <div class="caldera-config-group">
-	<label><?php esc_html_e( 'Default', 'caldera-forms' ); ?></label>
+	<label><?php esc_html_e( 'Default', 'caldera-forms-community' ); ?></label>
 	<div class="caldera-config-field">
 		<input type="text" class="block-input field-config" name="{{_name}}[default]" value="{{default}}">
 	</div>

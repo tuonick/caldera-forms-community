@@ -22,19 +22,19 @@ class FileFieldType extends FieldType
 	/** @inheritdoc */
 	public static function getCategory ()
 	{
-		return __( 'File', 'caldera-forms' );
+		return __( 'File', 'caldera-forms-community' );
 	}
 
 	/** @inheritdoc */
 	public static function getDescription ()
 	{
-		return __( 'File upload field with more features than standard HTML5 input.', 'caldera-forms' );
+		return __( 'File upload field with more features than standard HTML5 input.', 'caldera-forms-community' );
 	}
 
 	/** @inheritdoc */
 	public static function getName ()
 	{
-		return __( 'Advanced File Uploader (2.0)', 'caldera-forms' );
+		return __( 'Advanced File Uploader (2.0)', 'caldera-forms-community' );
 	}
 
 	/** @inheritdoc */

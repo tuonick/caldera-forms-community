@@ -180,7 +180,7 @@ class Caldera_Forms_Admin {
 				{{{ data.html }}}
 				<# } else { #>
 					<div class="wpview-error">
-						<div class="dashicons dashicons-cf-logo"></div><p style="font-size: 13px;"><?php esc_html_e( 'Invalid Form.', 'caldera-forms' ); ?></p>
+						<div class="dashicons dashicons-cf-logo"></div><p style="font-size: 13px;"><?php esc_html_e( 'Invalid Form.', 'caldera-forms-community' ); ?></p>
 					</div>
 					<# } #>
 		</script>
@@ -200,15 +200,15 @@ class Caldera_Forms_Admin {
 
 	 	$internal = array_merge( $presets, array(
 	 		'countries_iso_alpha_2' => array(
-	 			'name' => __( 'Countries (ISO Alpha-2)', 'caldera-forms'),
+	 			'name' => __( 'Countries (ISO Alpha-2)', 'caldera-forms-community'),
 	 			'data' => file_get_contents( CFCORE_PATH . 'includes/presets/countries_iso_alpha_2.txt' ),
 	 		),
 			'countries_names' => array(
-				'name' => __( 'Countries (Names Only)', 'caldera-forms'),
+				'name' => __( 'Countries (Names Only)', 'caldera-forms-community'),
 				'data' => file_get_contents( CFCORE_PATH . 'includes/presets/countries_names.txt' ),
 			),
 			'continents' => array(
-				'name' => __( 'Continents', 'caldera-forms'),
+				'name' => __( 'Continents', 'caldera-forms-community'),
 				'data' => array(
 					"Africa",
 					"Antarctica",
@@ -220,7 +220,7 @@ class Caldera_Forms_Admin {
 				),
 			),
 			'canadian_provinces_territories' => array(
-				'name' => __( 'Canadian Provinces & Territories', 'caldera-forms'),
+				'name' => __( 'Canadian Provinces & Territories', 'caldera-forms-community'),
 				'data' => array(
 					"Alberta",
 					"British Columbia",
@@ -238,7 +238,7 @@ class Caldera_Forms_Admin {
 				),
 			),
 		    'us_states' => array(
-			    'name' => __( 'US States', 'caldera-forms'),
+			    'name' => __( 'US States', 'caldera-forms-community'),
 			    'data' => file_get_contents( CFCORE_PATH . 'includes/presets/us_states.txt' ),
 		    ),
 	    ));
@@ -257,27 +257,27 @@ class Caldera_Forms_Admin {
 
 		$internal_templates = array(
 			'starter_contact_form' => array(
-				'name'     => esc_html__( 'Contact Form', 'caldera-forms' ),
+				'name'     => esc_html__( 'Contact Form', 'caldera-forms-community' ),
 				'template' => include CFCORE_PATH . 'includes/templates/starter-contact-form.php'
 			),
 			'variable_price_example' => array(
-				'name'     => esc_html__( 'Variable Pricing Form - with add-on products', 'caldera-forms' ),
+				'name'     => esc_html__( 'Variable Pricing Form - with add-on products', 'caldera-forms-community' ),
 				'template' => include CFCORE_PATH . 'includes/templates/variable-price-example.php'
 			),
 			'registration' => array(
-				'name'     => esc_html__( 'Registration Form - with optional additional participants', 'caldera-forms' ),
+				'name'     => esc_html__( 'Registration Form - with optional additional participants', 'caldera-forms-community' ),
 				'template' => include CFCORE_PATH . 'includes/templates/registration-form-example.php'
 			),
 			'simple_booking_form_example' => array(
-				'name'     => esc_html__( 'Simple Booking Form', 'caldera-forms' ),
+				'name'     => esc_html__( 'Simple Booking Form', 'caldera-forms-community' ),
 				'template' => include CFCORE_PATH . 'includes/templates/simple-booking-form-example.php'
 			),
 			'rate-our-service-example' => array(
-				'name'     => esc_html__( 'Rate Our Service Form - with star review', 'caldera-forms' ),
+				'name'     => esc_html__( 'Rate Our Service Form - with star review', 'caldera-forms-community' ),
 				'template' => include CFCORE_PATH . 'includes/templates/rate-our-service-example.php'
 			),
 			'job-application-form-example' => array(
-				'name'     => esc_html__( 'Job Application Form - with Gravatar preview', 'caldera-forms' ),
+				'name'     => esc_html__( 'Job Application Form - with Gravatar preview', 'caldera-forms-community' ),
 				'template' => include CFCORE_PATH . 'includes/templates/job-application-form-example.php'
 			),
 
@@ -320,7 +320,7 @@ class Caldera_Forms_Admin {
 							continue;
 						}
 						if( empty( $template['template']['layout_grid'] ) || empty( $template['template']['layout_grid']['structure'] ) || empty( $template['template']['layout_grid']['fields'] ) ){
-							echo '<p class="description" style="padding: 50px 0px; text-align: center;">' . esc_html__( 'Preview not available', 'caldera-forms' ) . '</p></label>';
+							echo '<p class="description" style="padding: 50px 0px; text-align: center;">' . esc_html__( 'Preview not available', 'caldera-forms-community' ) . '</p></label>';
 							continue;
 						}
 
@@ -366,17 +366,17 @@ class Caldera_Forms_Admin {
 
 			?>
 			<label class="caldera-grid cf-form-template">
-				<small><?php echo esc_html__( 'Blank Form', 'caldera-forms' ); ?></small>
+				<small><?php echo esc_html__( 'Blank Form', 'caldera-forms-community' ); ?></small>
 				<input type="radio" name="template" value="" class="cf-template-select">
 			</label>
 			<div class="caldera-grid cf-form-create" style="display:none; visibility: hidden;" aria-hidden="true">
 				<div class="cf-template-title"></div>
 
 				<div class="caldera-config-field">
-					<input type="text" class="new-form-name block-input field-config" name="name" value="" required="required" autofocus="true" autocomplete="off" placeholder="<?php echo esc_html__('Form Name', 'caldera-forms' ); ?>">
+					<input type="text" class="new-form-name block-input field-config" name="name" value="" required="required" autofocus="true" autocomplete="off" placeholder="<?php echo esc_html__('Form Name', 'caldera-forms-community' ); ?>">
 				</div>
 
-				<button type="button" class="cf-change-template-button"><span class="dashicons dashicons-arrow-left-alt"></span> <?php echo esc_html__( 'Change Template', 'caldera-forms' ); ?></button>
+				<button type="button" class="cf-change-template-button"><span class="dashicons dashicons-arrow-left-alt"></span> <?php echo esc_html__( 'Change Template', 'caldera-forms-community' ); ?></button>
 				<button type="button" class="cf-create-form-button ajax-trigger"
 				 data-action="create_form"
 				 data-active-class="disabled"
@@ -385,7 +385,7 @@ class Caldera_Forms_Admin {
 				 data-before="serialize_modal_form"
 				 data-modal-autoclose="new_form"
 				 data-nonce=<?php echo esc_attr( wp_create_nonce( 'cf_create_form' ) ); ?>
-				><?php echo esc_html__( 'Create Form', 'caldera-forms' ); ?> <span class="dashicons dashicons-yes"></span><span class="spinner"></span></button>
+				><?php echo esc_html__( 'Create Form', 'caldera-forms-community' ); ?> <span class="dashicons dashicons-yes"></span><span class="spinner"></span></button>
 
 			</div>
 
@@ -514,8 +514,8 @@ class Caldera_Forms_Admin {
 
 				if( $result ){
 					$out[ 'status' ]    = $do_action;
-					$out[ 'undo' ]      = ( $do_action === 'trash' ? 'active' : esc_html_x( 'Trash', 'Verb: Action of moving to trash', 'caldera-forms' ) );
-					$out[ 'undo_text' ] = ( $do_action === 'trash' ? esc_html__( 'Restore', 'caldera-forms' ) : esc_html_x( 'Trash', 'Verb: Action of moving to trash', 'caldera-forms' ) );
+					$out[ 'undo' ]      = ( $do_action === 'trash' ? 'active' : esc_html_x( 'Trash', 'Verb: Action of moving to trash', 'caldera-forms-community' ) );
+					$out[ 'undo_text' ] = ( $do_action === 'trash' ? esc_html__( 'Restore', 'caldera-forms-community' ) : esc_html_x( 'Trash', 'Verb: Action of moving to trash', 'caldera-forms-community' ) );
 
 					// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- Nonce verified by self::verify_ajax_action(). Key presence is checked earlier in the flow and the value is sanitized/cast immediately.
 					$form             = wp_strip_all_tags( sanitize_text_field( wp_unslash( $_POST[ 'form' ] ) ) );
@@ -568,7 +568,7 @@ class Caldera_Forms_Admin {
 	 *
 	 */
 	public function load_plugin_textdomain() {
-		load_plugin_textdomain( $this->plugin_slug, plugin_rel_path: basename( CFCORE_PATH ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Fork not hosted on wordpress.org: it ships its own /languages folder, so the text domain must be loaded manually.
+		load_plugin_textdomain( 'caldera-forms-community', plugin_rel_path: basename( CFCORE_PATH ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Fork not hosted on wordpress.org: it ships its own /languages folder, so the text domain must be loaded manually.
 	}
 
 
@@ -633,14 +633,14 @@ class Caldera_Forms_Admin {
 	public static function set_viewer_buttons($buttons){
 
 		$buttons[ 'close_panel' ] = array(
-			'label'  => esc_html__( 'Close', 'caldera-forms' ),
+			'label'  => esc_html__( 'Close', 'caldera-forms-community' ),
 			'config' => 'dismiss',
 			'class'  => 'right'
 		);
 
 		if ( current_user_can( Caldera_Forms::get_manage_cap( 'edit-entry' ) ) ) {
 			$buttons[ 'edit_entry' ] = array(
-				'label'  => esc_html__( 'Edit Entry', 'caldera-forms' ),
+				'label'  => esc_html__( 'Edit Entry', 'caldera-forms-community' ),
 				'config' => array(
 					'data-trigger' => '#edit-entry-{{_entry_id}}',
 					'onClick'	=>	'baldrickTriggers()'
@@ -658,7 +658,7 @@ class Caldera_Forms_Admin {
 	public static function set_editor_buttons($buttons){
 
 		$buttons['submit_form'] = array(
-			'label'		=>	esc_html__( 'Save Changes', 'caldera-forms' ),
+			'label'		=>	esc_html__( 'Save Changes', 'caldera-forms-community' ),
 			'config'	=>	array(
 				"data-for" => "#view_entry_baldrickModalBody .caldera_forms_form",
 				'onclick'	=> 'baldrickTriggers()'
@@ -666,7 +666,7 @@ class Caldera_Forms_Admin {
 			'class'		=>	'right button-primary ajax-trigger'
 		);
 		$buttons['view_entry'] = array(
-			'label'		=>	esc_html__( 'View Entry', 'caldera-forms' ),
+			'label'		=>	esc_html__( 'View Entry', 'caldera-forms-community' ),
 			'config'	=>	array(
 				"data-for" => ".view-entry-btn.current-view",
 				'onclick'	=> 'baldrickTriggers()'
@@ -734,8 +734,8 @@ class Caldera_Forms_Admin {
 		}
 		global $post;
 		if(!empty($post)){
-			echo "<a id=\"caldera-forms-form-insert\" title=\"". esc_attr__( 'Add Form to Page', 'caldera-forms' ) . "\" class=\"button caldera-forms-insert-button\" href=\"#inst\">\n";
-			echo "	<img src=\"". esc_url( CFCORE_URL . 'assets/images/caldera-globe-logo-sm.png' ) . "\" alt=\"". esc_attr__( 'Insert Form Shortcode' , 'caldera-forms') . "\" style=\"padding: 0px 2px 0px 0px; width: 16px; margin: -2px 0px 0px;\" /> ".esc_html__('Caldera Form', 'caldera-forms' )."\n";
+			echo "<a id=\"caldera-forms-form-insert\" title=\"". esc_attr__( 'Add Form to Page', 'caldera-forms-community' ) . "\" class=\"button caldera-forms-insert-button\" href=\"#inst\">\n";
+			echo "	<img src=\"". esc_url( CFCORE_URL . 'assets/images/caldera-globe-logo-sm.png' ) . "\" alt=\"". esc_attr__( 'Insert Form Shortcode' , 'caldera-forms-community') . "\" style=\"padding: 0px 2px 0px 0px; width: 16px; margin: -2px 0px 0px;\" /> ".esc_html__('Caldera Form', 'caldera-forms-community' )."\n";
 			echo "</a>\n";
 		}
 	}
@@ -744,7 +744,7 @@ class Caldera_Forms_Admin {
 	function shortcode_insert_button_fs($buttons){
 
 		$buttons['caldera-forms'] = array(
-			"title"		=>	__( 'Add Form to Page', 'caldera-forms' ),
+			"title"		=>	__( 'Add Form to Page', 'caldera-forms-community' ),
 			"both"		=> true
 		);
 		return $buttons;
@@ -777,11 +777,11 @@ class Caldera_Forms_Admin {
 			unset( $forms[ $form['ID'] ]['form_draft'] );
 			Caldera_Forms_Forms::form_state( $form );
 			$state = 'active-form';
-			$label = esc_html__( 'Disable', 'caldera-forms' );
+			$label = esc_html__( 'Disable', 'caldera-forms-community' );
 		}else{
 			Caldera_Forms_Forms::form_state( $form , false );
 			$state = 'draft-form';
-			$label = esc_html__( 'Enable', 'caldera-forms' );
+			$label = esc_html__( 'Enable', 'caldera-forms-community' );
 		}
 
 		add_filter( 'caldera_forms_save_revision', '__return_true' );
@@ -1091,8 +1091,8 @@ class Caldera_Forms_Admin {
 		if( current_user_can( Caldera_Forms::get_manage_cap() ) ){
 
 			$this->screen_prefix[] = add_menu_page(
-				__('Caldera Forms', 'caldera-forms' ),
-				__('Caldera Forms', 'caldera-forms' ),
+				__('Caldera Forms', 'caldera-forms-community' ),
+				__('Caldera Forms', 'caldera-forms-community' ),
 				Caldera_Forms::get_manage_cap(),
 				$this->plugin_slug, array( $this, 'render_admin' ),
 				'dashicons-cf-logo',
@@ -1100,8 +1100,8 @@ class Caldera_Forms_Admin {
 			);
 			add_submenu_page(
 				$this->plugin_slug,
-				__('Caldera Forms Admin', 'caldera-forms' ),
-				'<span class="caldera-forms-menu-dashicon"><span class="dashicons dashicons-feedback"></span>' . __('Forms', 'caldera-forms' ) . '</span>',
+				__('Caldera Forms Admin', 'caldera-forms-community' ),
+				'<span class="caldera-forms-menu-dashicon"><span class="dashicons dashicons-feedback"></span>' . __('Forms', 'caldera-forms-community' ) . '</span>',
 				Caldera_Forms::get_manage_cap(),
 				$this->plugin_slug, array( $this, 'render_admin' ) );
 
@@ -1111,7 +1111,7 @@ class Caldera_Forms_Admin {
 
 						$this->screen_prefix[] 	 = add_submenu_page(
 							$this->plugin_slug,
-							__('Caldera Forms', 'caldera-forms' ).' - ' . $form['name'], '- '.$form['name'],
+							__('Caldera Forms', 'caldera-forms-community' ).' - ' . $form['name'], '- '.$form['name'],
 							Caldera_Forms::get_manage_cap(), $this->plugin_slug . '-pin-' . $form_id, array( $this, 'render_admin' )
 						);
 					}
@@ -1121,8 +1121,8 @@ class Caldera_Forms_Admin {
 
 			$this->screen_prefix[] = add_submenu_page(
 				$this->plugin_slug,
-				__( 'Add-ons', 'caldera-forms' ),
-				'<span class="caldera-forms-menu-dashicon"><span class="dashicons dashicons-admin-plugins"></span>' . __( 'Add-ons', 'caldera-forms' ) . '</span>',
+				__( 'Add-ons', 'caldera-forms-community' ),
+				'<span class="caldera-forms-menu-dashicon"><span class="dashicons dashicons-admin-plugins"></span>' . __( 'Add-ons', 'caldera-forms-community' ) . '</span>',
 				Caldera_Forms::get_manage_cap(),
 				$this->plugin_slug . '-extend',
 				array( $this, 'render_admin' )
@@ -1170,11 +1170,11 @@ class Caldera_Forms_Admin {
 						if( empty( $this->screen_prefix ) ){
 							// make top menu
 							$main_slug = $this->plugin_slug . '-pin-' . $form_id;
-							$this->screen_prefix[] = add_menu_page( __('Caldera Forms', 'caldera-forms' ), __('Caldera Forms', 'caldera-forms' ), $capability, $main_slug, array( $this, 'render_admin' ), 'dashicons-cf-logo', 52.999 );
+							$this->screen_prefix[] = add_menu_page( __('Caldera Forms', 'caldera-forms-community' ), __('Caldera Forms', 'caldera-forms-community' ), $capability, $main_slug, array( $this, 'render_admin' ), 'dashicons-cf-logo', 52.999 );
 
 						}
 
-						$this->screen_prefix[] 	 = add_submenu_page( $main_slug, __('Caldera Forms', 'caldera-forms' ).' - ' . $form['name'], $form['name'], $capability, $this->plugin_slug . '-pin-' . $form_id, array( $this, 'render_admin' ) );
+						$this->screen_prefix[] 	 = add_submenu_page( $main_slug, __('Caldera Forms', 'caldera-forms-community' ).' - ' . $form['name'], $form['name'], $capability, $this->plugin_slug . '-pin-' . $form_id, array( $this, 'render_admin' ) );
 
 					}
 				}
@@ -1317,14 +1317,14 @@ class Caldera_Forms_Admin {
 
 			if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['cal_del'] ) ), 'cf_del_frm' ) ) {
 				// This nonce is not valid.
-				wp_die( esc_html__('Sorry, please try again', 'caldera-forms' ), esc_html__('Form Delete Error', 'caldera-forms' ) );
+				wp_die( esc_html__('Sorry, please try again', 'caldera-forms-community' ), esc_html__('Form Delete Error', 'caldera-forms-community' ) );
 			}else{
 				$deleted = Caldera_Forms_Forms::delete_form( wp_strip_all_tags( sanitize_text_field( wp_unslash( $_GET['delete'] ) ) ) );
 				if ( $deleted ) {
 					wp_safe_redirect( 'admin.php?page=caldera-forms' );
 					exit;
 				} else {
-					wp_die( esc_html__('Form could not be deleted.', 'caldera-forms' ) );
+					wp_die( esc_html__('Form could not be deleted.', 'caldera-forms-community' ) );
 				}
 
 			}
@@ -1351,16 +1351,16 @@ class Caldera_Forms_Admin {
                     }
 
 					if( ! 'json' === $type_check[ 'ext'] ){
-						wp_die( esc_html__( 'Form could not be imported. File type must be JSON.', 'caldera-forms' ) );
+						wp_die( esc_html__( 'Form could not be imported. File type must be JSON.', 'caldera-forms-community' ) );
 					}
 
 					if ( is_uploaded_file( $temp_name ) ) {
 						$data = json_decode( file_get_contents( $temp_name ), true  );
 						if( ! is_array( $data ) ){
-							wp_die( esc_html__( 'File is not a valid Caldera Form Import', 'caldera-forms' ) );
+							wp_die( esc_html__( 'File is not a valid Caldera Form Import', 'caldera-forms-community' ) );
 						}
 						if( ! isset( $_POST[ 'name' ] ) ){
-							wp_die( esc_html__( 'Form must have a name.', 'caldera-forms' ) );
+							wp_die( esc_html__( 'Form must have a name.', 'caldera-forms-community' ) );
 						}
 
 						$data[ 'name' ] = wp_strip_all_tags( sanitize_text_field( wp_unslash( $_POST[ 'name' ] ) ) );
@@ -1376,7 +1376,7 @@ class Caldera_Forms_Admin {
 							exit;
 
 						}else{
-							wp_die( esc_html__( 'Form could not be imported.', 'caldera-forms' ) );
+							wp_die( esc_html__( 'Form could not be imported.', 'caldera-forms-community' ) );
 						}
 
 
@@ -1384,12 +1384,12 @@ class Caldera_Forms_Admin {
 
 					}
 				} else {
-					wp_die( esc_html__( 'Sorry, File not uploaded.', 'caldera-forms' ), esc_html__( 'Form Import Error', 'caldera-forms' ) );
+					wp_die( esc_html__( 'Sorry, File not uploaded.', 'caldera-forms-community' ), esc_html__( 'Form Import Error', 'caldera-forms-community' ) );
 				}
 
 			} else {
 
-				wp_die( esc_html__( 'Sorry, please try again', 'caldera-forms' ), esc_html__( 'Form Import Error', 'caldera-forms' ) );
+				wp_die( esc_html__( 'Sorry, please try again', 'caldera-forms-community' ), esc_html__( 'Form Import Error', 'caldera-forms-community' ) );
 			}
 
 		}
@@ -1399,7 +1399,7 @@ class Caldera_Forms_Admin {
 			$form = Caldera_Forms_Forms::get_form( sanitize_text_field( wp_unslash( $_GET['export-form'] ) ) );
 
 			if(empty($form)){
-				wp_die( esc_html__('Form does not exist.', 'caldera-forms' ) );
+				wp_die( esc_html__('Form does not exist.', 'caldera-forms-community' ) );
 			}
 
 			header("Pragma: public");
@@ -1500,7 +1500,7 @@ class Caldera_Forms_Admin {
 					Caldera_Forms_Transient::delete_transient( sanitize_text_field( wp_unslash( $_GET[ 'tid' ] ) ) );
 					$filter = ' AND `entry`.`id` IN (' . implode(',', array_map('absint', (array) $items)) . ') ';
 				}else{
-					wp_die( esc_html__('Export selection has expired', 'caldera-forms' ) , esc_html__('Export Expired', 'caldera-forms' ) );
+					wp_die( esc_html__('Export selection has expired', 'caldera-forms-community' ) , esc_html__('Export Expired', 'caldera-forms-community' ) );
 				}
 			}
 
@@ -1543,7 +1543,7 @@ class Caldera_Forms_Admin {
 			}
 
 			if( empty( $headers ) ){
-				wp_die( esc_html__( 'Could not process export. This is most likely due to a problem with the form configuration.', 'caldera-forms' ) );
+				wp_die( esc_html__( 'Could not process export. This is most likely due to a problem with the form configuration.', 'caldera-forms-community' ) );
 			}
 			$encoding = Caldera_Forms_CSV_Util::character_encoding( $form );
 
@@ -1735,7 +1735,7 @@ class Caldera_Forms_Admin {
 
 		$internal_panels = array(
 			'form_layout' => array(
-				"name"			=>	__( 'Layout', 'caldera-forms' ),
+				"name"			=>	__( 'Layout', 'caldera-forms-community' ),
 				"setup"		=>	array(
 					"scripts"	=>	array(
 						'jquery-ui-sortable',
@@ -1749,9 +1749,9 @@ class Caldera_Forms_Admin {
 				),
 				"tabs"		=>	array(
 					"layout" => array(
-						"name" => __( 'Layout', 'caldera-forms' ),
+						"name" => __( 'Layout', 'caldera-forms-community' ),
 						"location" => "lower",
-						"label" => __( 'Layout Builder', 'caldera-forms' ),
+						"label" => __( 'Layout Builder', 'caldera-forms-community' ),
 						"active" => true,
 						"actions" => array(
 							$path . "layout_toolbar.php"
@@ -1761,90 +1761,90 @@ class Caldera_Forms_Admin {
 						"side_panel" => $path . "layout_side.php",
 						'tip' => array(
 							'link' => 'https://calderaforms.com/doc/form-layout-grid-builder/?utm_source=wp-admin&utm_medium=form-editor&utm_term=email-tab',
-							'text' => __( 'Caldera Forms layout builder getting started guide', 'caldera-forms' ),
+							'text' => __( 'Caldera Forms layout builder getting started guide', 'caldera-forms-community' ),
 						)
 					),
 					"pages" => array(
-						"name" => __( 'Pages', 'caldera-forms' ),
+						"name" => __( 'Pages', 'caldera-forms-community' ),
 						"location" => "lower",
-						"label" => __( 'Form Pages', 'caldera-forms' ),
+						"label" => __( 'Form Pages', 'caldera-forms-community' ),
 						"canvas" => $path . "pages.php",
 						'tip' => array(
 							'link' => 'https://calderaforms.com/doc/using-multi-page-forms/?utm_source=wp-admin&utm_medium=form-editor&utm_term=tabs',
-							'text' => __( 'Using multi-page forms.', 'caldera-forms' ),
+							'text' => __( 'Using multi-page forms.', 'caldera-forms-community' ),
 						)
 					),
 					"mailer" => array(
-						"name" => __( 'Email', 'caldera-forms' ),
+						"name" => __( 'Email', 'caldera-forms-community' ),
 						"location" => "lower",
-						"label" => __( 'Email Notification Settings', 'caldera-forms' ),
+						"label" => __( 'Email Notification Settings', 'caldera-forms-community' ),
 						"canvas" => $path . "emailer.php",
 						'tip' => array(
 							'link' => 'https://calderaforms.com/caldera-forms-emails/?utm_source=wp-admin&utm_medium=form-editor&utm_term=tabs',
-							'text' => __( 'Learn to use the Caldera Forms email notification', 'caldera-forms' )
+							'text' => __( 'Learn to use the Caldera Forms email notification', 'caldera-forms-community' )
 						)
 					),
 					"processors" => array(
-						"name" => __( 'Processors', 'caldera-forms' ),
+						"name" => __( 'Processors', 'caldera-forms-community' ),
 						"location" => "lower",
-						"label" => __( 'Form Processors', 'caldera-forms' ),
+						"label" => __( 'Form Processors', 'caldera-forms-community' ),
 						"canvas" => $path . "processors.php",
 						'tip' => array(
 							'link' => 'https://calderaforms.com/doc/using-form-processors/?utm_source=wp-admin&utm_medium=form-editor&utm_term=tabs',
-							'text' => __( 'Processors getting started guide', 'caldera-forms' )
+							'text' => __( 'Processors getting started guide', 'caldera-forms-community' )
 						)
 					),
 					"conditions" => array(
-						"name" => __( 'Conditions', 'caldera-forms' ),
+						"name" => __( 'Conditions', 'caldera-forms-community' ),
 						"location" => "lower",
-						"label" => __( 'Conditions', 'caldera-forms' ),
+						"label" => __( 'Conditions', 'caldera-forms-community' ),
 						"canvas" => $path . "conditions.php",
 						'tip' => array(
 							'link' => 'https://calderaforms.com/doc/using-form-conditionals/?utm_source=wp-admin&utm_medium=form-editor&utm_term=tabs',
-							'text' => __( 'Conditionals getting started guide', 'caldera-forms' )
+							'text' => __( 'Conditionals getting started guide', 'caldera-forms-community' )
 						)
 					),
 					"revisions" => array(
-						"name" => __( 'Revisions', 'caldera-forms' ),
+						"name" => __( 'Revisions', 'caldera-forms-community' ),
 						"location" => "lower",
-						"label" => __( 'Revisions', 'caldera-forms' ),
+						"label" => __( 'Revisions', 'caldera-forms-community' ),
 						"canvas" => $path . "revisions.php",
 						'tip' => array(
 							'link' => 'https://calderaforms.com/doc/form-revisions-drafts/?utm_source=wp-admin&utm_medium=form-editor&utm_term=tabs',
-							'text' => __( 'Working with form revisions and drafts', 'caldera-forms' )
+							'text' => __( 'Working with form revisions and drafts', 'caldera-forms-community' )
 						)
 					),
 
 					"variables" => array(
-						"name" => __( 'Variables', 'caldera-forms' ),
+						"name" => __( 'Variables', 'caldera-forms-community' ),
 						"location" => "lower",
-						"label" => __( 'Variables', 'caldera-forms' ),
+						"label" => __( 'Variables', 'caldera-forms-community' ),
 						"canvas" => $path . "variables.php",
 						"actions" => array(
 							$path . "variable_add.php"
 						),
 						'tip' => array(
 							'link' => 'https://calderaforms.com/doc/using-form-variables/?utm_source=wp-admin&utm_medium=form-editor&utm_term=tabs',
-							'text' => __( 'Variables getting started guide', 'caldera-forms' )
+							'text' => __( 'Variables getting started guide', 'caldera-forms-community' )
 						)
 					),
 					"responsive" => array(
-						"name" => __( 'Responsive', 'caldera-forms' ),
+						"name" => __( 'Responsive', 'caldera-forms-community' ),
 						"location" => "lower",
-						"label" => __( 'Responsive Settings', 'caldera-forms' ),
+						"label" => __( 'Responsive Settings', 'caldera-forms-community' ),
 						"repeat" => 0,
 						"fields" => array(
 							"break_point" => array(
-								"label" => __( 'Grid Collapse', 'caldera-forms' ),
+								"label" => __( 'Grid Collapse', 'caldera-forms-community' ),
 								"slug" => "break_point",
-								"caption" => __( 'Set the smallest screen size at which to collapse the grid. (based on Bootstrap 3.0)', 'caldera-forms' ),
+								"caption" => __( 'Set the smallest screen size at which to collapse the grid. (based on Bootstrap 3.0)', 'caldera-forms-community' ),
 								"type" => "radio",
 								"config" => array(
 									"default" => "sm",
 									"option"	=> array(
 										"xs"	=> array(
 											'value'	=> 'xs',
-											'label'	=> __('Maintain grid always', 'caldera-forms' ),
+											'label'	=> __('Maintain grid always', 'caldera-forms-community' ),
 										),
 										"sm"	=> array(
 											'value'	=> 'sm',
@@ -1864,7 +1864,7 @@ class Caldera_Forms_Admin {
 						),
 						'tip' => array(
 							'link' => 'https://calderaforms.com/doc/configure-responsive-settings/?utm_source=wp-admin&utm_medium=form-editor&utm_term=tabs',
-							'text' => __( 'Responsive settings getting started guide', 'caldera-forms' )
+							'text' => __( 'Responsive settings getting started guide', 'caldera-forms-community' )
 						)
 					),
 				),
@@ -1874,13 +1874,13 @@ class Caldera_Forms_Admin {
 		if( Caldera_Forms_Admin::show_pro_ui() ){
 			
 			$internal_panels['form_layout']["tabs"]["antispam"] = array(
-				"name" => __( 'Anti-Spam', 'caldera-forms' ),
+				"name" => __( 'Anti-Spam', 'caldera-forms-community' ),
 				"location" => "lower",
-				"label" => __( 'Anti Spam', 'caldera-forms' ),
+				"label" => __( 'Anti Spam', 'caldera-forms-community' ),
 				"canvas" => $path . "anti-spam.php",
 				'tip' => array(
 					'link' => 'https://calderaforms.com/doc/protect-form-spam-caldera-forms/?utm_source=wp-admin&utm_medium=form-editor&utm_term=tabs',
-					'text' => __( 'Anti-spam documentation', 'caldera-forms' )
+					'text' => __( 'Anti-spam documentation', 'caldera-forms-community' )
 				)
 			);
 
@@ -2158,7 +2158,7 @@ class Caldera_Forms_Admin {
 			return;
 		}
 
-        Caldera_Forms_Admin_Factory::menu_page('privacy', __('Privacy Settings', 'caldera-forms'), '<div id="caldera-forms-privacy-settings"></div>', [
+        Caldera_Forms_Admin_Factory::menu_page('privacy', __('Privacy Settings', 'caldera-forms-community'), '<div id="caldera-forms-privacy-settings"></div>', [
             'scripts' => [
                 'privacy',
                 'admin',
@@ -2181,13 +2181,13 @@ class Caldera_Forms_Admin {
      */
     protected static function core_privacy_content() {
         return
-            '<h2>' . esc_html__( 'Caldera Forms: Data Collection', 'caldera-forms') . '</h2>' .
-            '<em>' . esc_html__( 'Suggested Text (if you have entry tracking enabled) -', 'caldera-forms' ) . '</em>' .
-            '<p>' . esc_html__( 'Caldera Forms stores a record of all form submissions. Your data may be deleted by the site administrator. You may request a report of saved data related to your email address.', 'caldera-forms' ) . '</p>' .
-            '<em>' . esc_html__( 'Suggested Text (if you do not have entry tracking enabled) -', 'caldera-forms' ) . '</em>' .
-            '<p>' . esc_html__( 'Caldera Forms stores data only briefly for each submission. Uploaded media files may remain on the server', 'caldera-forms' ) . '</p>' .
-            '<em>' . esc_html__( 'Suggested Text (if you use add-ons that interact with third party services) -', 'caldera-forms' ) . '</em>' .
-            '<p>' . esc_html__( 'Some data may be shared with other services including [list services such as MailChimp, PayPal]', 'caldera-forms' ) . '</p>';
+            '<h2>' . esc_html__( 'Caldera Forms: Data Collection', 'caldera-forms-community') . '</h2>' .
+            '<em>' . esc_html__( 'Suggested Text (if you have entry tracking enabled) -', 'caldera-forms-community' ) . '</em>' .
+            '<p>' . esc_html__( 'Caldera Forms stores a record of all form submissions. Your data may be deleted by the site administrator. You may request a report of saved data related to your email address.', 'caldera-forms-community' ) . '</p>' .
+            '<em>' . esc_html__( 'Suggested Text (if you do not have entry tracking enabled) -', 'caldera-forms-community' ) . '</em>' .
+            '<p>' . esc_html__( 'Caldera Forms stores data only briefly for each submission. Uploaded media files may remain on the server', 'caldera-forms-community' ) . '</p>' .
+            '<em>' . esc_html__( 'Suggested Text (if you use add-ons that interact with third party services) -', 'caldera-forms-community' ) . '</em>' .
+            '<p>' . esc_html__( 'Some data may be shared with other services including [list services such as MailChimp, PayPal]', 'caldera-forms-community' ) . '</p>';
     }
 
     /**
@@ -2199,10 +2199,10 @@ class Caldera_Forms_Admin {
      */
     protected static function pro_privacy_content() {
         return
-            '<h2>' . esc_html__( 'Caldera Forms Pro: Data Collection', 'caldera-forms') . '</h2>' .
-            '<p>' . esc_html__( 'This site uses a third-party service to deliver some emails.', 'caldera-forms' ) . '</p>' .
-            '<p>' . esc_html__( 'This data will be stored on servers controlled by CalderaWP LLC, the makers of Caldera Forms, and operated by Linode and Amazon Web Services. Meta data about emails will be stored by SendGrid and Amazon Web Services', 'caldera-forms' ) . '</p>';
-            '<p>' . esc_html__( 'If you request that personal data shared with this site is deleted, the corresponding data shared with CalderaWP will also be deleted when the request is fulfilled.', 'caldera-forms' ) . '</p>';
+            '<h2>' . esc_html__( 'Caldera Forms Pro: Data Collection', 'caldera-forms-community') . '</h2>' .
+            '<p>' . esc_html__( 'This site uses a third-party service to deliver some emails.', 'caldera-forms-community' ) . '</p>' .
+            '<p>' . esc_html__( 'This data will be stored on servers controlled by CalderaWP LLC, the makers of Caldera Forms, and operated by Linode and Amazon Web Services. Meta data about emails will be stored by SendGrid and Amazon Web Services', 'caldera-forms-community' ) . '</p>';
+            '<p>' . esc_html__( 'If you request that personal data shared with this site is deleted, the corresponding data shared with CalderaWP will also be deleted when the request is fulfilled.', 'caldera-forms-community' ) . '</p>';
     }
 
 
@@ -2216,9 +2216,9 @@ class Caldera_Forms_Admin {
      */
     public static function add_suggested_privacy_content() {
         if( function_exists( 'wp_add_privacy_policy_content' ) ){
-            wp_add_privacy_policy_content( esc_html__( 'Caldera Forms', 'caldera-forms' ), self::core_privacy_content() );
+            wp_add_privacy_policy_content( esc_html__( 'Caldera Forms', 'caldera-forms-community' ), self::core_privacy_content() );
             if ( caldera_forms_pro_is_active() ) {
-                wp_add_privacy_policy_content(esc_html__('Caldera Forms Pro', 'caldera-forms'), self::pro_privacy_content());
+                wp_add_privacy_policy_content(esc_html__('Caldera Forms Pro', 'caldera-forms-community'), self::pro_privacy_content());
             }
         }
     }

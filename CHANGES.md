@@ -5,6 +5,7 @@ This file is a summary. The repository history holds the exact changes: the firs
 ## 2.0.0 (Caldera Forms Community)
 
 ### Compatibility
+- Own slug and text domain: `caldera-forms-community` (installed in `wp-content/plugins/caldera-forms-community/`). Translation files renamed to `languages/caldera-forms-community-*.po|mo`, and a `Domain Path: /languages` header added so that WordPress actually loads these bundled translations (before, they were not found). Forms, entries, settings, shortcodes, hooks and admin pages are unchanged.
 - Requires PHP 8.4+ and WordPress 6.2+. The plugin refuses to load on older versions and shows an admin notice.
 - Fixed PHP 8.1 – 8.4 deprecations and warnings across the plugin. Code comments mark these fixes with `PHP84-FIX`. They include:
   - `null` passed to string functions (`preg_replace`, `str_replace`) in `classes/sanitize.php` and `classes/magic/doer.php`;

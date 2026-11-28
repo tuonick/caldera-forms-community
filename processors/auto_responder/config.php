@@ -1,7 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
 	<label for="cf-autoresponder-send-name-{{_id}}">
-		<?php esc_html_e('From Name', 'caldera-forms'); ?>
+		<?php esc_html_e('From Name', 'caldera-forms-community'); ?>
 	</label>
 	<div class="caldera-config-field">
 		<input
@@ -12,7 +12,7 @@
 </div>
 <div class="caldera-config-group">
 	<label for="cf-autoresponder-from-email-{{_id}}">
-        <?php esc_html_e('From Email', 'caldera-forms'); ?>
+        <?php esc_html_e('From Email', 'caldera-forms-community'); ?>
     </label>
 	<div class="caldera-config-field">
 		<input
@@ -24,7 +24,7 @@
 
 <div class="caldera-config-group">
     <label for="cf-autoresponder-reply-to-{{_id}}">
-        <?php esc_html_e( 'Reply To', 'caldera-forms'); ?>
+        <?php esc_html_e( 'Reply To', 'caldera-forms-community'); ?>
     </label>
     <div class="caldera-config-field">
         <input
@@ -36,7 +36,7 @@
 
 <div class="caldera-config-group">
     <label for="cf-autoresponder-cc-{{_id}}">
-        <?php esc_html_e( 'CC', 'caldera-forms'); ?>
+        <?php esc_html_e( 'CC', 'caldera-forms-community'); ?>
     </label>
     <div class="caldera-config-field">
         <input
@@ -48,7 +48,7 @@
 
 <div class="caldera-config-group">
     <label for="cf-autoresponder-bcc-{{_id}}">
-        <?php esc_html_e( 'BCC', 'caldera-forms'); ?>
+        <?php esc_html_e( 'BCC', 'caldera-forms-community'); ?>
     </label>
     <div class="caldera-config-field">
         <input
@@ -62,7 +62,7 @@
 
 <div class="caldera-config-group">
 	<label for="cf-autoresponder-subject-{{_id}}">
-		<?php esc_html_e('Email Subject', 'caldera-forms'); ?>
+		<?php esc_html_e('Email Subject', 'caldera-forms-community'); ?>
 	</label>
 	<div class="caldera-config-field">
 		<input
@@ -73,7 +73,7 @@
 </div>
 <div class="caldera-config-group">
 	<label for="cf-autoresponder-to-name-{{_id}}">
-		<?php esc_html_e('Recipient Name', 'caldera-forms'); ?>
+		<?php esc_html_e('Recipient Name', 'caldera-forms-community'); ?>
 	</label>
 	<div class="caldera-config-field">
 		<input
@@ -84,7 +84,7 @@
 </div>
 <div class="caldera-config-group">
 	<label for="cf-autoresponder-to-email-{{_id}}">
-		<?php esc_html_e('Recipient Email', 'caldera-forms'); ?>
+		<?php esc_html_e('Recipient Email', 'caldera-forms-community'); ?>
 	</label>
 	<div class="caldera-config-field">
 		<input
@@ -95,7 +95,7 @@
 </div>
 <div class="caldera-config-group">
 	<label for="cf-autoresponder-message-{{_id}}">
-		<?php esc_html_e('Message', 'caldera-forms'); ?>
+		<?php esc_html_e('Message', 'caldera-forms-community'); ?>
 	</label>
 	<div class="caldera-config-field">
 		<textarea

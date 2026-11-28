@@ -233,11 +233,11 @@ class Caldera_Forms_Field_JS implements JsonSerializable {
 		$args =  array(
 			'options' => $this->better_phone_field_js_options( $field ),
 			'messages' => array(
-				'generic' => __( 'Invalid number', 'caldera-forms' ),
-				'1' => __( 'Invalid country code', 'caldera-forms' ),
-				'4' => __( 'Not a number', 'caldera-forms' ),
-				'3' => __( 'Number is too long', 'caldera-forms' ),
-				'2' => __( 'Number is too short', 'caldera-forms' )
+				'generic' => __( 'Invalid number', 'caldera-forms-community' ),
+				'1' => __( 'Invalid country code', 'caldera-forms-community' ),
+				'4' => __( 'Not a number', 'caldera-forms-community' ),
+				'3' => __( 'Number is too long', 'caldera-forms-community' ),
+				'2' => __( 'Number is too short', 'caldera-forms-community' )
 
 			)
 		);
@@ -511,7 +511,7 @@ class Caldera_Forms_Field_JS implements JsonSerializable {
 	protected function credit_card_number( $field_id, $field ){
 
 		$this->data[ $field_id ] = $this->create_config_array( $field_id, __FUNCTION__, array(
-			'invalid' => __( 'Invalid Card Number', 'caldera-forms' ),
+			'invalid' => __( 'Invalid Card Number', 'caldera-forms-community' ),
 			'cvc' => false,
 			'exp' => false,
 		) );
@@ -543,7 +543,7 @@ class Caldera_Forms_Field_JS implements JsonSerializable {
 	protected function credit_card_exp( $field_id, $field ){
 
 		$this->data[ $field_id ] = $this->create_config_array( $field_id, __FUNCTION__, array(
-			'invalid' => __( 'Invalid Expiration Date', 'caldera-forms' ),
+			'invalid' => __( 'Invalid Expiration Date', 'caldera-forms-community' ),
 			'ccField' => false
 		) );
 
@@ -565,7 +565,7 @@ class Caldera_Forms_Field_JS implements JsonSerializable {
 	protected function credit_card_cvc( $field_id, $field ){
 
 		$this->data[ $field_id ] = $this->create_config_array( $field_id, __FUNCTION__, array(
-			'invalid' => __( 'Invalid Security Code', 'caldera-forms' ),
+			'invalid' => __( 'Invalid Security Code', 'caldera-forms-community' ),
 			'ccField' => false
 		) );
 

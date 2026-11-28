@@ -78,7 +78,7 @@ class Caldera_Forms_Processor_Get_Data implements Caldera_Forms_Processor_Data{
 	 */
 	protected function set_fields( $fields, $config, $form ) {
 		// translators: %s: field name
-		$message_pattern = __( '%s is required', 'caldera-forms' );
+		$message_pattern = __( '%s is required', 'caldera-forms-community' );
 		$default_args = array(
 			'message' => false,
 			'default' => false,

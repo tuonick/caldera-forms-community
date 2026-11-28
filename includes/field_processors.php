@@ -117,7 +117,7 @@ function cf_handle_file_upload( $entry, $field, $form ){ // phpcs:ignore WordPre
 			}
 			$filetype = wp_check_filetype( basename( $file_name ), null );
 			if( empty( $field['config']['allowed'][ strtolower( $filetype['ext'] ) ] ) ){
-				return new WP_Error( 'fail', __('This file type is not allowed. Please try another.', 'caldera-forms') );
+				return new WP_Error( 'fail', __('This file type is not allowed. Please try another.', 'caldera-forms-community') );
 			}
 		}
 
@@ -158,7 +158,7 @@ function cf_handle_file_upload( $entry, $field, $form ){ // phpcs:ignore WordPre
 				$upload = call_user_func( $uploader, $file, $upload_args );
 			}else{
 				// translators: %s: documentation URL
-				return new WP_Error( 'invalid-upload-handler', sprintf( __( 'Invalid file upload handler. See %s', 'caldera-forms'), 'https://calderaforms.com/doc/alternative-file-upload-directory/') );
+				return new WP_Error( 'invalid-upload-handler', sprintf( __( 'Invalid file upload handler. See %s', 'caldera-forms-community'), 'https://calderaforms.com/doc/alternative-file-upload-directory/') );
 			}
 
 			if( !empty( $upload['error'] ) ){
@@ -241,7 +241,7 @@ function caldera_forms_validate_phone_better( $entry, $field, $form ){
 	}
 
 	if( false !== strpos( $entry, '+' ) && 4 >= strlen( $entry ) ){
-		return new WP_Error( 400, __( 'Country code is required', 'caldera-forms' ) );
+		return new WP_Error( 400, __( 'Country code is required', 'caldera-forms-community' ) );
 	}
 
 	return $entry;
@@ -265,7 +265,7 @@ add_filter( 'caldera_forms_validate_field_star_rating', 'caldera_forms_validate_
  */
 function caldera_forms_validate_field_star_rating( $entry, $field, $form ){
 	if( ! empty( $field[ 'required' ] ) && empty( $entry ) ){
-		return new WP_Error( 400, __( 'Value is required', 'caldera-forms' ) );
+		return new WP_Error( 400, __( 'Value is required', 'caldera-forms-community' ) );
 	}
 
 	return $entry;
@@ -292,7 +292,7 @@ function caldera_forms_validate_field_email( $entry, $field, $form ){
     }
 
     if( ! is_email( $entry ) ){
-        return new WP_Error( 400, __( 'Not a valid email address', 'caldera-forms' ) );
+        return new WP_Error( 400, __( 'Not a valid email address', 'caldera-forms-community' ) );
     }
 
     return $entry;
@@ -318,7 +318,7 @@ function caldera_forms_validate_field_number( $entry, $field, $form ){
     }
 
     if( ! is_numeric( $entry ) ){
-        return new WP_Error( 400, __( 'Not a number', 'caldera-forms' ) );
+        return new WP_Error( 400, __( 'Not a number', 'caldera-forms-community' ) );
     }
 
     return $entry;

@@ -12,7 +12,7 @@ if( ! defined( 'ABSPATH' ) ){
 		<?php if( current_user_can( Caldera_Forms::get_manage_cap( 'admin' ) ) && empty( $form['_external_form'] ) ){ ?>
 			<li class="caldera-forms-toolbar-item">
 				<a class="button" href="admin.php?page=caldera-forms&edit=<?php echo esc_attr( $form['ID'] ); ?>">
-					<?php esc_html_e('Edit', 'caldera-forms' ); ?>
+					<?php esc_html_e('Edit', 'caldera-forms-community' ); ?>
 				</a>
 			</li>
 		<?php } ?>

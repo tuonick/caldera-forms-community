@@ -24,7 +24,7 @@ foreach($form_processors as $processor=>$config){
 function processor_line_template($id = '{{id}}', $type = null){ // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public API kept for backward compatibility with add-ons.
 	global $form_processors;
 
-	$type_name = __('New Form Processor', 'caldera-forms');
+	$type_name = __('New Form Processor', 'caldera-forms-community');
 	if(!empty($type)){
 		if(empty($form_processors[$type])){
 			return;
@@ -54,7 +54,7 @@ function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_
 		);
 	}
 	
-	$type_name = __('New Form Processor', 'caldera-forms');
+	$type_name = __('New Form Processor', 'caldera-forms-community');
 	if(!empty($type) && $type != '{{type}}'){
 		if(empty($form_processors[$type])){
 			return;
@@ -106,16 +106,16 @@ function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_
 	<div class="caldera-editor-processor-config-wrapper caldera-editor-config-wrapper processor-<?php echo esc_attr( $type ); ?>" id="<?php echo esc_attr( $id ); ?>" data-type="<?php echo esc_attr( $type ); ?>" style="display:none;">
 
 		<div class="toggle_option_tab" data-pid="<?php echo esc_attr($id); ?>">
-			<a href="<?php echo  esc_attr('#' .$id . '_settings_pane' ); ?>" class="button button-primary"><?php echo esc_html__( 'Settings', 'caldera-forms' ); ?></a>
+			<a href="<?php echo  esc_attr('#' .$id . '_settings_pane' ); ?>" class="button button-primary"><?php echo esc_html__( 'Settings', 'caldera-forms-community' ); ?></a>
 			<a href="<?php echo  esc_attr('#' .$id . '_conditions_pane' ); ?>" class="button set-conditions" data-pid="<?php echo  esc_attr($id); ?>">
-                <?php echo esc_html__( 'Conditions', 'caldera-forms' ); ?>
+                <?php echo esc_html__( 'Conditions', 'caldera-forms-community' ); ?>
             </a>
 		</div>
-		<h3 data-title="<?php esc_attr_e( 'New Form Processor', 'caldera-forms'); ?>" class="caldera-editor-processor-title"><?php echo esc_html( $type_name ); ?></h3>
+		<h3 data-title="<?php esc_attr_e( 'New Form Processor', 'caldera-forms-community'); ?>" class="caldera-editor-processor-title"><?php echo esc_html( $type_name ); ?></h3>
 		<div id="<?php echo esc_attr( $id . "_settings_pane"); ?>" class="wrapper-instance-pane">
 			<div class="toggle_processor_event">
 				<label
-                    title="<?php echo esc_attr( __('Enable / Disable Processor', 'caldera-forms') ); ?>"
+                    title="<?php echo esc_attr( __('Enable / Disable Processor', 'caldera-forms-community') ); ?>"
                     class="button button-small <?php if( !empty( $run_times['insert'] )){ echo 'activated'; } ?>"
                     data-pid="<?php echo esc_attr($id); ?>"
                 >
@@ -130,24 +130,24 @@ function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_
                         class="is_active"
                         style="<?php if( ! $enabled ){ ?> display:none;<?php } ?>"
                     >
-                        <?php esc_html_e( 'Disable Processor', 'caldera-forms' ); ?>
+                        <?php esc_html_e( 'Disable Processor', 'caldera-forms-community' ); ?>
                     </span>
                     <span
                         class="not_active"
                         style="<?php if(  $enabled ){ ?> display:none;<?php } ?>"
                     >
-                        <?php esc_html_e( 'Enable Processor', 'caldera-forms' ); ?>
+                        <?php esc_html_e( 'Enable Processor', 'caldera-forms-community' ); ?>
                     </span>
 				</label>
             </div>
 			<div class="caldera-config-processor-notice" style="<?php if( $enabled ){ ?> display:none;<?php } ?>clear: both; padding: 20px 0px 0px;">
 				<p style="padding:12px; text-align:center;background:#e7e7e7;" class="description">
-                    <?php esc_html_e('Processor is currently disabled', 'caldera-forms'); ?>
+                    <?php esc_html_e('Processor is currently disabled', 'caldera-forms-community'); ?>
                 </p>
 			</div>
 			<div class="caldera-config-group" style="display:none;">
 				<label for="<?php echo esc_attr($id . "_type" ); ?>">
-                    <?php esc_html_e( 'Processor Type', 'caldera-forms'); ?>
+                    <?php esc_html_e( 'Processor Type', 'caldera-forms-community'); ?>
                 </label>
 				<div class="caldera-config-field">
 					<select class="block-input caldera-select-processor-type" id="<?php echo esc_attr($id . "_type" ); ?>" name="config[processors][<?php echo esc_attr($id); ?>][type]" data-type="<?php echo esc_attr($type); ?>">
@@ -162,8 +162,8 @@ function processor_wrapper_template($id = '{{id}}', $type = '{{type}}', $config_
 			<input type="hidden" class="processor_config_string block-input" value="<?php echo htmlentities( $config_str ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Value escaped with htmlentities() (double-encoding preserved on purpose for the JS config round trip). ?>" />
 			<br>
 			<br>
-			<button class="button block-button delete-processor" data-confirm="<?php esc_html_e( 'Are you sure you want to remove this processor?', 'caldera-forms'); ?>" type="button">
-                <?php esc_html_e( 'Remove Processor', 'caldera-forms'); ?>
+			<button class="button block-button delete-processor" data-confirm="<?php esc_html_e( 'Are you sure you want to remove this processor?', 'caldera-forms-community'); ?>" type="button">
+                <?php esc_html_e( 'Remove Processor', 'caldera-forms-community'); ?>
             </button>
 		</div>
 		<div id="<?php echo esc_attr( $id . '_conditions_pane' );?>" style="display:none;" class="wrapper-instance-pane">
@@ -202,12 +202,12 @@ function build_processor_types($default = null){ // phpcs:ignore WordPress.Namin
 		data-request="new_form_processor" 
 		data-modal="form_processor"
 		data-load-class="none"
-		data-modal-title="<?php esc_html_e( 'Form Processors', 'caldera-forms'); ?>"
+		data-modal-title="<?php esc_html_e( 'Form Processors', 'caldera-forms-community'); ?>"
 		data-modal-height="700"
 		data-modal-width="600"
 		data-template="#form-processors-tmpl"
 		data-callback="hide_single_processors"
-		><?php esc_html_e( 'Add Processor', 'caldera-forms'); ?></button>
+		><?php esc_html_e( 'Add Processor', 'caldera-forms-community'); ?></button>
 		<ul class="active-processors-list">
 			<?php
 				// build processors list
@@ -271,12 +271,12 @@ function build_processor_types($default = null){ // phpcs:ignore WordPress.Namin
 			}
 
 			echo '<div class="form-modal-add-line'. ( !empty($processor['single']) ? ' is_single_processor' : null ) . '" data-type="' . esc_attr( $processor_id ) . '">';
-				echo '<button type="button" class="button info-button add-new-processor" data-type="' . esc_attr( $processor_id ) . '">' . esc_html__('Use Processor', 'caldera-forms') . '</button>';
+				echo '<button type="button" class="button info-button add-new-processor" data-type="' . esc_attr( $processor_id ) . '">' . esc_html__('Use Processor', 'caldera-forms-community') . '</button>';
 				echo '<img src="'. esc_url( $icon ) .'" class="form-modal-lgo" width="45" height="45">';
 				echo '<strong>' . esc_html( $processor['name'] ) .'</strong> ';
 				if(!empty($processor['author'])){
 					echo '<small><span class="description">';
-					echo '&nbsp' . esc_html__( 'by', 'caldera-forms' ) . '&nbsp';
+					echo '&nbsp' . esc_html__( 'by', 'caldera-forms-community' ) . '&nbsp';
 					if(!empty($processor['author_url'])){
 						echo '<a href="' . esc_url( $processor[ 'author_url' ] ) .'" target="_blank">';
 						echo esc_html( $processor[ 'author' ] );
@@ -338,7 +338,7 @@ foreach($form_processors as $processor=>$config){
 	}elseif( isset($config['html'])){
 		echo esc_html( $config['html'] );
 	}else{
-		echo '<p>' . esc_html__('This processor has no configurable options.', 'caldera-forms') . '</p>';
+		echo '<p>' . esc_html__('This processor has no configurable options.', 'caldera-forms-community') . '</p>';
 	}
 	echo "\r\n</script>\r\n";
 

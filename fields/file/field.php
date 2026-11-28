@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			$is_multiple = true;
 		}
 		if( empty( $field['config']['multi_upload_text'] ) ){
-			$field['config']['multi_upload_text'] = __( 'Add Files', 'caldera-forms' );
+			$field['config']['multi_upload_text'] = __( 'Add Files', 'caldera-forms-community' );
 		}
 	}
     $uniqu_code = uniqid('trupl');

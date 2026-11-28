@@ -13,10 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
   '_last_updated' => 'Tue, 31 Jan 2017 13:03:37 +0000',
   'ID' => 'job-application',
   'cf_version' => '1.5.0-b-2',
-  'name' => __( 'Job Application', 'caldera-forms' ),
+  'name' => __( 'Job Application', 'caldera-forms-community' ),
   'scroll_top' => 1,
   'description' => '							',
-  'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms' ),
+  'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms-community' ),
   'db_support' => 1,
   'pinned' => 0,
   'hide_form' => 1,
@@ -51,7 +51,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_1529543',
       'type' => 'dropdown',
-      'label' => __( 'Title', 'caldera-forms' ),
+      'label' => __( 'Title', 'caldera-forms-community' ),
       'slug' => 'title',
       'conditions' => 
       array(
@@ -75,32 +75,32 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
           'opt1421110' => 
           array(
             'value' => 'Choose One',
-            'label' => __( 'Choose One', 'caldera-forms' ),
+            'label' => __( 'Choose One', 'caldera-forms-community' ),
           ),
           'opt1521658' => 
           array(
             'value' => 'Mr.',
-            'label' => __( 'Mr.', 'caldera-forms' ),
+            'label' => __( 'Mr.', 'caldera-forms-community' ),
           ),
           'opt1664029' => 
           array(
             'value' => 'Ms.',
-            'label' => __( 'Ms.', 'caldera-forms' ),
+            'label' => __( 'Ms.', 'caldera-forms-community' ),
           ),
           'opt1467463' => 
           array(
             'value' => 'Mrs.',
-            'label' => __( 'Mrs.', 'caldera-forms' ),
+            'label' => __( 'Mrs.', 'caldera-forms-community' ),
           ),
           'opt1876827' => 
           array(
             'value' => 'Prof.',
-            'label' => __( 'Prof.', 'caldera-forms' ),
+            'label' => __( 'Prof.', 'caldera-forms-community' ),
           ),
           'opt1641302' => 
           array(
             'value' => 'Dr.',
-            'label' => __( 'Dr.', 'caldera-forms' ),
+            'label' => __( 'Dr.', 'caldera-forms-community' ),
           ),
         ),
       ),
@@ -109,7 +109,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_3688899',
       'type' => 'text',
-      'label' => __( 'First Name', 'caldera-forms' ),
+      'label' => __( 'First Name', 'caldera-forms-community' ),
       'slug' => 'first_name',
       'conditions' => 
       array(
@@ -130,7 +130,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_6829296',
       'type' => 'text',
-      'label' => __( 'Last Name', 'caldera-forms' ),
+      'label' => __( 'Last Name', 'caldera-forms-community' ),
       'slug' => 'last_name',
       'conditions' => 
       array(
@@ -151,7 +151,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_6830845',
       'type' => 'email',
-      'label' => __( 'Email Address', 'caldera-forms' ),
+      'label' => __( 'Email Address', 'caldera-forms-community' ),
       'slug' => 'user_email',
       'conditions' => 
       array(
@@ -170,7 +170,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_645468',
       'type' => 'phone_better',
-      'label' => __( 'Contact Number', 'caldera-forms' ),
+      'label' => __( 'Contact Number', 'caldera-forms-community' ),
       'slug' => 'home_number',
       'conditions' => 
       array(
@@ -190,7 +190,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_193439',
       'type' => 'phone_better',
-      'label' => __( 'Alternate Contact Number', 'caldera-forms' ),
+      'label' => __( 'Alternate Contact Number', 'caldera-forms-community' ),
       'slug' => 'alternate_contact_number',
       'conditions' => 
       array(
@@ -210,7 +210,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_1720034',
       'type' => 'advanced_file',
-      'label' => __( 'Upload CV', 'caldera-forms' ),
+      'label' => __( 'Upload CV', 'caldera-forms-community' ),
       'slug' => 'cv',
       'conditions' => 
       array(
@@ -229,7 +229,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_6566084',
       'type' => 'paragraph',
-      'label' => __( 'Message / Comments', 'caldera-forms' ),
+      'label' => __( 'Message / Comments', 'caldera-forms-community' ),
       'slug' => 'messagecomments',
       'conditions' => 
       array(
@@ -248,7 +248,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_7007738',
       'type' => 'button',
-      'label' => __( 'Preview Information', 'caldera-forms' ),
+      'label' => __( 'Preview Information', 'caldera-forms-community' ),
       'slug' => 'preview_info',
       'conditions' => 
       array(
@@ -284,7 +284,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_3540500',
       'type' => 'live_gravatar',
-      'label' => __( 'Profile', 'caldera-forms' ),
+      'label' => __( 'Profile', 'caldera-forms-community' ),
       'slug' => 'profile',
       'conditions' => 
       array(
@@ -306,7 +306,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_8862269',
       'type' => 'summary',
-      'label' => __( 'Summary', 'caldera-forms' ),
+      'label' => __( 'Summary', 'caldera-forms-community' ),
       'hide_label' => 1,
       'slug' => 'summary',
       'conditions' => 
@@ -323,7 +323,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_3202325',
       'type' => 'button',
-      'label' => __( 'Edit information', 'caldera-forms' ),
+      'label' => __( 'Edit information', 'caldera-forms-community' ),
       'slug' => 'edit_information',
       'conditions' => 
       array(
@@ -342,7 +342,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_8728190',
       'type' => 'button',
-      'label' => __( 'Submit', 'caldera-forms' ),
+      'label' => __( 'Submit', 'caldera-forms-community' ),
       'slug' => 'submit',
       'conditions' => 
       array(

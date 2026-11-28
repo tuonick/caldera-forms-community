@@ -1,7 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 <div class="caldera-config-group">
     <label for="{{_id}}_allow_multiple_text">
-        <?php echo esc_html__('Button Text', 'caldera-forms'); ?>
+        <?php echo esc_html__('Button Text', 'caldera-forms-community'); ?>
     </label>
     <div class="caldera-config-field">
         <input id="{{_id}}_allow_multiple_text" type="text" class="field-config" name="{{_name}}[multi_upload_text]"
@@ -14,7 +14,7 @@
     <div class="caldera-config-field">
         <label for="{{_id}}_attach"><input id="{{_id}}_attach" type="checkbox" class="field-config"
                                            name="{{_name}}[attach]" value="1" {{#if attach}}checked="checked" {{/if}}>
-			<?php echo esc_html__('Attach to Mailer', 'caldera-forms'); ?>
+			<?php echo esc_html__('Attach to Mailer', 'caldera-forms-community'); ?>
         </label>
     </div>
 </div>
@@ -25,7 +25,7 @@
         <label for="{{_id}}_allow_multiple"><input id="{{_id}}_allow_multiple" type="checkbox" class="field-config"
                                                    name="{{_name}}[multi_upload]" value="1" {{#if
                                                    multi_upload}}checked="checked" {{/if}}>
-			<?php echo esc_html__('Allow Multiple', 'caldera-forms'); ?>
+			<?php echo esc_html__('Allow Multiple', 'caldera-forms-community'); ?>
         </label>
     </div>
 </div>
@@ -36,14 +36,14 @@
         <label for="{{_id}}_media_library"><input id="{{_id}}_media_library" type="checkbox" class="field-config"
                                                   name="{{_name}}[media_lib]" value="1" {{#if
                                                   media_lib}}checked="checked" {{/if}}>
-			<?php echo esc_html__('Add to Media Library', 'caldera-forms'); ?>
+			<?php echo esc_html__('Add to Media Library', 'caldera-forms-community'); ?>
         </label>
     </div>
 </div>
 
 
 <div class="caldera-config-group">
-    <label for="{{_id}}_allowed"><?php echo esc_html__('Allowed Types', 'caldera-forms'); ?></label>
+    <label for="{{_id}}_allowed"><?php echo esc_html__('Allowed Types', 'caldera-forms-community'); ?></label>
     <div class="caldera-config-field">
         <input
             id="{{_id}}_allowed"
@@ -54,13 +54,13 @@
             aria-describedby="{{_id}}_allowed-desc"
         >
         <p class="description" id="{{_id}}_allowed-desc">
-            <?php echo esc_html__('Comma separated eg. jpg,pdf,txt', 'caldera-forms'); ?>
+            <?php echo esc_html__('Comma separated eg. jpg,pdf,txt', 'caldera-forms-community'); ?>
         </p>
     </div>
 </div>
 
 <div class="caldera-config-group">
-    <label for="{{_id}}_max_upload"><?php echo esc_html__('Max Upload Size', 'caldera-forms'); ?></label>
+    <label for="{{_id}}_max_upload"><?php echo esc_html__('Max Upload Size', 'caldera-forms-community'); ?></label>
     <div class="caldera-config-field">
         <input
                 id="{{_id}}_max_upload"
@@ -74,7 +74,7 @@
 
         >
         <p class="description" id="{{_id}}_max_upload-desc" >
-            <?php echo esc_html__('Max file size in bytes. If 0, any file size is allowed.', 'caldera-forms'); ?>
+            <?php echo esc_html__('Max file size in bytes. If 0, any file size is allowed.', 'caldera-forms-community'); ?>
         </p>
     </div>
 </div>
@@ -86,7 +86,7 @@
         <label for="{{_id}}_use_image_previews"><input id="{{_id}}_use_image_previews" type="checkbox" class="field-config"
                                                   name="{{_name}}[use_image_previews]" value="1" {{#if
                                                        use_image_previews}}checked="checked" {{/if}}>
-            <?php echo esc_html__('Use image previews', 'caldera-forms'); ?>
+            <?php echo esc_html__('Use image previews', 'caldera-forms-community'); ?>
         </label>
     </div>
 </div>
@@ -94,7 +94,7 @@
 
 <div class="caldera-config-group" id="{{_id}}_previews_height_wrap">
     <label for="{{_id}}preview_height">
-		<?php echo esc_html__('Image Preview Height', 'caldera-forms'); ?>
+		<?php echo esc_html__('Image Preview Height', 'caldera-forms-community'); ?>
     </label>
     <div class="caldera-config-field">
         <input
@@ -113,7 +113,7 @@
 
 <div class="caldera-config-group" id="{{_id}}_previews_width_wrap">
     <label for="{{_id}}preview_width">
-		<?php echo esc_html__('Image Preview Width', 'caldera-forms'); ?>
+		<?php echo esc_html__('Image Preview Width', 'caldera-forms-community'); ?>
     </label>
     <div class="caldera-config-field">
         <input

@@ -790,19 +790,19 @@ class Caldera_Forms_Render_Assets
 				],
 				'strings' => [
 					'cf2FileField' => [
-						'removeFile' => esc_attr__('Remove file', 'caldera-forms'),
+						'removeFile' => esc_attr__('Remove file', 'caldera-forms-community'),
 						'defaultButtonText' => esc_attr__('Drop files or click to select files to Upload',
-							'caldera-forms'),
-						'fileUploadError1' => esc_attr__('Error: ', 'caldera-forms'),
-						'fileUploadError2' => esc_attr__(' could not be processed', 'caldera-forms'),
-						'invalidFiles' => esc_attr__('These Files have been rejected : ', 'caldera-forms'),
-						'checkMessage' => esc_attr__('Please check files type and size', 'caldera-forms'),
-						'invalidFileResponse' => esc_attr__('Unknown File Process Error', 'caldera-forms'),
-						'fieldIsRequired' => esc_attr__('Field is required', 'caldera-forms'),
-						'filesUnit' => esc_attr__('bytes', 'caldera-forms'),
-						'maxSizeAlert' => esc_attr__('This file is too large. Maximum size is ', 'caldera-forms'),
+							'caldera-forms-community'),
+						'fileUploadError1' => esc_attr__('Error: ', 'caldera-forms-community'),
+						'fileUploadError2' => esc_attr__(' could not be processed', 'caldera-forms-community'),
+						'invalidFiles' => esc_attr__('These Files have been rejected : ', 'caldera-forms-community'),
+						'checkMessage' => esc_attr__('Please check files type and size', 'caldera-forms-community'),
+						'invalidFileResponse' => esc_attr__('Unknown File Process Error', 'caldera-forms-community'),
+						'fieldIsRequired' => esc_attr__('Field is required', 'caldera-forms-community'),
+						'filesUnit' => esc_attr__('bytes', 'caldera-forms-community'),
+						'maxSizeAlert' => esc_attr__('This file is too large. Maximum size is ', 'caldera-forms-community'),
 						'wrongTypeAlert' => esc_attr__('This file type is not allowed. Allowed types are ',
-							'caldera-forms'),
+							'caldera-forms-community'),
 					],
 				],
 				'nonce' => [
@@ -996,37 +996,37 @@ class Caldera_Forms_Render_Assets
 			}
 			if ($print_strings) {
 				wp_localize_script(self::make_slug('validator'), 'CF_VALIDATOR_STRINGS', [
-					'defaultMessage' => __( "This value seems to be invalid.", 'caldera-forms' ),
+					'defaultMessage' => __( "This value seems to be invalid.", 'caldera-forms-community' ),
 					'type' => [
-						'email' => __("This value should be a valid email.", 'caldera-forms' ),
-						'url' => __("This value should be a valid url.", 'caldera-forms' ),
-						'number' => __("This value should be a valid number.", 'caldera-forms' ),
-						'integer' => __("This value should be a valid integer.", 'caldera-forms' ),
-						'digits' => __("This value should be digits.", 'caldera-forms' ),
-						'alphanum' => __("This value should be alphanumeric.", 'caldera-forms' ),
+						'email' => __("This value should be a valid email.", 'caldera-forms-community' ),
+						'url' => __("This value should be a valid url.", 'caldera-forms-community' ),
+						'number' => __("This value should be a valid number.", 'caldera-forms-community' ),
+						'integer' => __("This value should be a valid integer.", 'caldera-forms-community' ),
+						'digits' => __("This value should be digits.", 'caldera-forms-community' ),
+						'alphanum' => __("This value should be alphanumeric.", 'caldera-forms-community' ),
 					],
-					'notblank' => __("This value should not be blank.", 'caldera-forms' ),
-					'required' => __("This value is required", 'caldera-forms' ),
-					'pattern' => __("This value seems to be invalid.", 'caldera-forms' ),
+					'notblank' => __("This value should not be blank.", 'caldera-forms-community' ),
+					'required' => __("This value is required", 'caldera-forms-community' ),
+					'pattern' => __("This value seems to be invalid.", 'caldera-forms-community' ),
 					// translators: %s: minimum value.
-					'min' =>__( "This value should be greater than or equal to %s.", 'caldera-forms' ),
+					'min' =>__( "This value should be greater than or equal to %s.", 'caldera-forms-community' ),
 					// translators: %s: maximum value.
-					'max' => __("This value should be lower than or equal to %s.", 'caldera-forms' ),
+					'max' => __("This value should be lower than or equal to %s.", 'caldera-forms-community' ),
 					// translators: %s: minimum and maximum value (the two %s are replaced by the validator).
-					'range' =>__( "This value should be between %s and %s.", 'caldera-forms' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- Parsley JS messages must keep the sequential %s placeholders consumed by the JS library.
+					'range' =>__( "This value should be between %s and %s.", 'caldera-forms-community' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- Parsley JS messages must keep the sequential %s placeholders consumed by the JS library.
 					// translators: %s: minimum number of characters.
-					'minlength' => __("This value is too short. It should have %s characters or more.", 'caldera-forms' ),
+					'minlength' => __("This value is too short. It should have %s characters or more.", 'caldera-forms-community' ),
 					// translators: %s: maximum number of characters.
-					'maxlength' => __("This value is too long. It should have %s characters or fewer.", 'caldera-forms' ),
+					'maxlength' => __("This value is too long. It should have %s characters or fewer.", 'caldera-forms-community' ),
 					// translators: %s: minimum and maximum number of characters (the two %s are replaced by the validator).
-					'length' => __("This value length is invalid. It should be between %s and %s characters long.", 'caldera-forms' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- Parsley JS messages must keep the sequential %s placeholders consumed by the JS library.
+					'length' => __("This value length is invalid. It should be between %s and %s characters long.", 'caldera-forms-community' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- Parsley JS messages must keep the sequential %s placeholders consumed by the JS library.
 					// translators: %s: minimum number of choices.
-					'mincheck' => __("You must select at least %s choices.", 'caldera-forms' ),
+					'mincheck' => __("You must select at least %s choices.", 'caldera-forms-community' ),
 					// translators: %s: maximum number of choices.
-					'maxcheck' => __("You must select %s choices or fewer.", 'caldera-forms' ),
+					'maxcheck' => __("You must select %s choices or fewer.", 'caldera-forms-community' ),
 					// translators: %s: minimum and maximum number of choices (the two %s are replaced by the validator).
-					'check' => __("You must select between %s and %s choices.", 'caldera-forms' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- Parsley JS messages must keep the sequential %s placeholders consumed by the JS library.
-					'equalto' => __("This value should be the same.", 'caldera-forms' ),
+					'check' => __("You must select between %s and %s choices.", 'caldera-forms-community' ), // phpcs:ignore WordPress.WP.I18n.UnorderedPlaceholdersText -- Parsley JS messages must keep the sequential %s placeholders consumed by the JS library.
+					'equalto' => __("This value should be the same.", 'caldera-forms-community' ),
 				]);
 				$script = "<script>window.Parsley.addMessages( '$code', CF_VALIDATOR_STRINGS ); window.Parsley.setLocale( '$locale' );</script>";
 				wp_dequeue_script( self::make_slug( 'validator-i18n' ) );

@@ -5,20 +5,20 @@
 &nbsp;
 <a class="add-new-h2 caldera-add-group caldera-add-page ajax-trigger" 
 	
-	data-addtitle="<?php echo esc_attr__('Page', 'caldera-forms'); ?>"
+	data-addtitle="<?php echo esc_attr__('Page', 'caldera-forms-community'); ?>"
 	data-template="#grid-page-tmpl"
 	data-target-insert="append"
 	data-request="add_new_grid_page"
 	data-target="#grid-pages-panel"
 	data-callback="add_page_grid"
 
- href="#code_panels_tag"><?php echo esc_html__('Add Page', 'caldera-forms'); ?></a>
-<div id="newfield-tool" class="button button-primary button-small layout-new-form-field" title="<?php esc_attr_e( 'Drag this box onto the layout grid where you want the field to appear', 'caldera-forms'); ?>">
+ href="#code_panels_tag"><?php echo esc_html__('Add Page', 'caldera-forms-community'); ?></a>
+<div id="newfield-tool" class="button button-primary button-small layout-new-form-field" title="<?php esc_attr_e( 'Drag this box onto the layout grid where you want the field to appear', 'caldera-forms-community'); ?>">
 	<i class="icon-edit" style="display:none;"></i>
 	<i class="dashicons dashicons-admin-page" style="display:none;"></i>
 	<i class="dashicons dashicons-menu" style="display:none;"></i>
 	<span id="new-form-element" class="layout_field_name"><span class="dashicons dashicons-move" style="margin: 1px 0px 0px -5px;"></span>
-		<?php esc_html_e( 'Add Field', 'caldera-forms' ); ?>
+		<?php esc_html_e( 'Add Field', 'caldera-forms-community' ); ?>
 	</span>
 	<div class="drag-handle">
 		<div class="field_preview"></div>
@@ -38,7 +38,7 @@ if(empty($haspointer)){ ?>
 	
 	jQuery(document).ready( function($) {
 		$( '#new-form-element' ).pointer( {
-			content: '<h3><?php _e( 'Form Elements & Fields', 'caldera-forms' ); // phpcs:ignore WordPress.Security.EscapeOutput.UnsafePrintingFunction -- Translated heading is injected into an HTML string; escaping would turn the literal ampersand into an entity. ?></h3><p><img src="<?php echo esc_attr( CFCORE_URL . 'assets/images/howto.gif' ); ?>"></p>',
+			content: '<h3><?php _e( 'Form Elements & Fields', 'caldera-forms-community' ); // phpcs:ignore WordPress.Security.EscapeOutput.UnsafePrintingFunction -- Translated heading is injected into an HTML string; escaping would turn the literal ampersand into an entity. ?></h3><p><img src="<?php echo esc_attr( CFCORE_URL . 'assets/images/howto.gif' ); ?>"></p>',
 			position: {
 				edge: 'top',
 				align: 'left'

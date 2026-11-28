@@ -6,7 +6,8 @@
   Version: 2.0.0
   License: GPLv2 or later
   License URI: https://www.gnu.org/licenses/gpl-2.0.html
-  Text Domain: caldera-forms
+  Text Domain: caldera-forms-community
+  Domain Path: /languages
   Requires at least: 6.2
   Requires PHP: 8.4
   Update URI: false
@@ -28,9 +29,9 @@ if ( !version_compare(PHP_VERSION, '8.4.0', '>=') ) {
         <div class="notice notice-error">
             <p>
 				<?php esc_html_e('Your version of PHP is incompatible with Caldera Forms and can not be used.',
-					'caldera-forms'); ?>
+					'caldera-forms-community'); ?>
 				<?php printf(' <a href="https://calderaforms.com/php?utm_source=wp-admin&utm_campaign=php_deprecated&utm_source=admin-nag" target="__blank">%s</a>',
-					esc_html__('Learn More', 'caldera-forms')
+					esc_html__('Learn More', 'caldera-forms-community')
 				) ?></p>
         </div>
 		<?php
@@ -44,7 +45,7 @@ if ( !version_compare(PHP_VERSION, '8.4.0', '>=') ) {
 		?>
 		<div class="notice notice-error">
 		    <p>
-			<?php esc_html_e('Your version of WordPress is incompatible with Caldera Forms and can not be used.', 'caldera-forms'); ?>
+			<?php esc_html_e('Your version of WordPress is incompatible with Caldera Forms and can not be used.', 'caldera-forms-community'); ?>
 		    </p>
 		</div>
 		<?php
@@ -152,7 +153,7 @@ if ( !version_compare(PHP_VERSION, '8.4.0', '>=') ) {
 			add_action('admin_notices', function () {
 				if ( current_user_can('activate_plugins') ) {
 					echo '<div class="notice notice-warning"><p>'
-						. esc_html__('Le shortcode [cf_entries] est maintenant intégré à Caldera Forms : désactivez puis supprimez l\'extension « Caldera Entries Shortcode (table + modal) ».', 'caldera-forms')
+						. esc_html__('Le shortcode [cf_entries] est maintenant intégré à Caldera Forms : désactivez puis supprimez l\'extension « Caldera Entries Shortcode (table + modal) ».', 'caldera-forms-community')
 						. '</p></div>';
 				}
 			});
@@ -185,9 +186,9 @@ if ( !version_compare(PHP_VERSION, '8.4.0', '>=') ) {
 function caldera_forms_fallback_shortcode()
 {
 	if ( current_user_can('edit_posts') ) {
-		return esc_html__('Your version of WordPress or PHP is incompatible with Caldera Forms.', 'caldera-forms');
+		return esc_html__('Your version of WordPress or PHP is incompatible with Caldera Forms.', 'caldera-forms-community');
 	}
 
-	return esc_html__('Form could not be loaded. Contact the site administrator.', 'caldera-forms');
+	return esc_html__('Form could not be loaded. Contact the site administrator.', 'caldera-forms-community');
 
 }

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="caldera-forms-clippy-zone" style="background-image: url( '<?php echo esc_url( CFCORE_URL . 'assets/images/caldera-globe-logo-sm.png' ); ?>' );">
 		<div class="caldera-forms-clippy-zone-inner-wrap">
 			<div class="caldera-forms-clippy">
-				<h2><?php esc_html_e( 'Documentation', 'caldera-forms' ); ?></h2>
+				<h2><?php esc_html_e( 'Documentation', 'caldera-forms-community' ); ?></h2>
 				<div>
 					<ul v-for="result in important">
 						<li>
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</ul>
 				</div>
 				<a href="https://calderaforms.com/documentation/caldera-forms-documentation?utm-source=wp-admin&utm_campaign=clippy&utm_term=docs" target="_blank" class="bt-btn btn btn-green">
-					<?php esc_html_e( 'All Documentation', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'All Documentation', 'caldera-forms-community' ); ?>
 				</a>
 			</div>
 		</div>
@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<h4 v-if="product.name != 'Caldera Forms Pro'">{{product.name}}</h4>
 				<p v-html="product.excerpt"></p>
 				<a v-bind:href="link( product, 'extend' )" target="_blank" class="bt-btn btn btn-orange">
-					<?php esc_html_e( 'Learn More', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Learn More', 'caldera-forms-community' ); ?>
 				</a>
 			</div>
 

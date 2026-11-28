@@ -173,7 +173,7 @@ class Caldera_Forms_Save_Final {
 
 		// do mailer!
 		if ( empty( $settings ) ) {
-			$sendername = __( 'Caldera Forms Notification', 'caldera-forms' );
+			$sendername = __( 'Caldera Forms Notification', 'caldera-forms-community' );
 			if ( ! empty( $form['mailer']['sender_name'] ) ) {
 				$sendername = Caldera_Forms::do_magic_tags( $form['mailer']['sender_name'] );
 				if ( false !== strpos( $sendername, '%' ) ) {

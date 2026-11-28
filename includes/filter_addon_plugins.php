@@ -52,7 +52,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			if( $status == 'caldera_forms' ){
 				$class = 'current';
 			}
-			$views['caldera_forms'] = '<a class="' . $class . '" href="plugins.php?plugin_status=caldera_forms">' . __('Caldera Forms', 'caldera-forms') .' <span class="count">(' . count( $plugins['caldera_forms'] ) . ')</span></a>';
+			$views['caldera_forms'] = '<a class="' . $class . '" href="plugins.php?plugin_status=caldera_forms">' . __('Caldera Forms', 'caldera-forms-community') .' <span class="count">(' . count( $plugins['caldera_forms'] ) . ')</span></a>';
 		}
 		return $views;
 	}

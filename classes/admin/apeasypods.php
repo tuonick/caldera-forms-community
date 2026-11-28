@@ -16,7 +16,7 @@ class Caldera_Forms_Admin_APEasyPods extends Caldera_Forms_Admin_APSetup {
 	 */
 	public function add_type() {
 		if( class_exists( 'Caldera_Easy_Pods' ) ){
-			printf( '<option value="easy-pod"{{#is auto_type value="easy-pod"}} selected="selected"{{/is}}>%s</option>', esc_html__( 'Easy Pod', 'caldera-forms' ) );
+			printf( '<option value="easy-pod"{{#is auto_type value="easy-pod"}} selected="selected"{{/is}}>%s</option>', esc_html__( 'Easy Pod', 'caldera-forms-community' ) );
 		}
 	}
 
@@ -31,7 +31,7 @@ class Caldera_Forms_Admin_APEasyPods extends Caldera_Forms_Admin_APSetup {
 		?>
 		<div class="caldera-config-group caldera-config-group-auto-easy-pod auto-populate-type-panel" style="display:none;">
 			<label for="cf-auto-populate-easy-pods">
-				<?php esc_html_e( 'Easy Pod', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Easy Pod', 'caldera-forms-community' ); ?>
 			</label>
 			<div class="caldera-config-field">
 				<select id="cf-auto-populate-easy-pods" class="block-input field-config" name="{{_name}}[easy-pod]">";

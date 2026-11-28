@@ -70,7 +70,7 @@ class papertrail
 		if ( empty($destination) || 2 != count($destination) || empty($destination[ 'hostname' ]) ) {
 			return new WP_Error('papertrail-invalid-destination',
 				/* translators: 1: destination, 2: hostname, 3: port */
-				sprintf(__('Invalid Papertrail destination (%1$s >> %2$s:%3$s).', 'caldera-forms'), self::$destination,
+				sprintf(__('Invalid Papertrail destination (%1$s >> %2$s:%3$s).', 'caldera-forms-community'), self::$destination,
 					$destination[ 'hostname' ], $destination[ 'port' ]));
 		}
 

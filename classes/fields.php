@@ -102,14 +102,14 @@ class Caldera_Forms_Fields {
 	 * @return array
 	 */
 	public static function internal_types() {
-		$deprecated = __( 'Discontinued', 'caldera-forms' );
+		$deprecated = __( 'Discontinued', 'caldera-forms-community' );
 		$internal_fields = array(
 			//basic
 			'text'             => array(
-				"field"       => __( 'Single Line Text', 'caldera-forms' ),
-				"description" => __( 'Single Line Text', 'caldera-forms' ),
+				"field"       => __( 'Single Line Text', 'caldera-forms-community' ),
+				"description" => __( 'Single Line Text', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/text/config.php",
 					"preview"  => CFCORE_PATH . "fields/text/preview.php"
@@ -117,10 +117,10 @@ class Caldera_Forms_Fields {
 
 			),
 			'hidden'           => array(
-				"field"       => __( 'Hidden', 'caldera-forms' ),
-				"description" => __( 'Hidden', 'caldera-forms' ),
+				"field"       => __( 'Hidden', 'caldera-forms-community' ),
+				"description" => __( 'Hidden', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/hidden/field.php",
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				"static"      => true,
 				"setup"       => array(
 					"preview"       => CFCORE_PATH . "fields/hidden/preview.php",
@@ -133,21 +133,21 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'email'            => array(
-				"field"       => __( 'Email Address', 'caldera-forms' ),
-				"description" => __( 'Email Address', 'caldera-forms' ),
+				"field"       => __( 'Email Address', 'caldera-forms-community' ),
+				"description" => __( 'Email Address', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/envelope-o.svg',
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				"setup"       => array(
 					"preview"  => CFCORE_PATH . "fields/email/preview.php",
 					"template" => CFCORE_PATH . "fields/email/config.php"
 				)
 			),
 			'button'           => array(
-				"field"       => __( 'Button', 'caldera-forms' ),
-				"description" => __( 'Button, Submit and Reset types', 'caldera-forms' ),
+				"field"       => __( 'Button', 'caldera-forms-community' ),
+				"description" => __( 'Button, Submit and Reset types', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/button/field.php",
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				"capture"     => false,
 				"setup"       => array(
 					"template"      => CFCORE_PATH . "fields/button/config_template.php",
@@ -165,10 +165,10 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'phone_better'     => array(
-				"field"       => __( 'Phone Number (Better)', 'caldera-forms' ),
-				"description" => __( 'Phone number with advanced options and international formatting', 'caldera-forms' ),
+				"field"       => __( 'Phone Number (Better)', 'caldera-forms-community' ),
+				"description" => __( 'Phone number with advanced options and international formatting', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/mobile.svg',
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/phone_better/config.php",
@@ -186,21 +186,21 @@ class Caldera_Forms_Fields {
 				),
 			),
 			'number'            => array(
-				"field"       => __( 'Number', 'caldera-forms' ),
-				"description" => __( 'Number with minimum and maximum controls', 'caldera-forms' ),
+				"field"       => __( 'Number', 'caldera-forms-community' ),
+				"description" => __( 'Number with minimum and maximum controls', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				"setup"       => array(
 					"preview"  => CFCORE_PATH . "fields/number/preview.php",
 					"template" => CFCORE_PATH . "fields/number/config.php"
 				)
 			),
 			'phone'            => array(
-				"field"       => __( 'Phone Number (Basic)', 'caldera-forms' ),
-				"description" => __( 'Phone number with masking', 'caldera-forms' ),
+				"field"       => __( 'Phone Number (Basic)', 'caldera-forms-community' ),
+				"description" => __( 'Phone number with masking', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/volume-control-phone.svg',
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/phone/config.php",
 					"preview"  => CFCORE_PATH . "fields/phone/preview.php",
@@ -212,10 +212,10 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'paragraph'        => array(
-				"field"       => __( 'Paragraph Textarea', 'caldera-forms' ),
-				"description" => __( 'Paragraph Textarea', 'caldera-forms' ),
+				"field"       => __( 'Paragraph Textarea', 'caldera-forms-community' ),
+				"description" => __( 'Paragraph Textarea', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/paragraph/field.php",
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/paragraph/config_template.php",
 					"preview"  => CFCORE_PATH . "fields/paragraph/preview.php",
@@ -225,11 +225,11 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'wysiwyg'          => array(
-				"field"       => __( 'Rich Editor', 'caldera-forms' ),
-				"description" => __( 'TinyMCE WYSIWYG editor', 'caldera-forms' ),
+				"field"       => __( 'Rich Editor', 'caldera-forms-community' ),
+				"description" => __( 'TinyMCE WYSIWYG editor', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/wysiwyg/field.php",
 				'icon'          => CFCORE_URL . 'assets/build/images/align-justify.svg',
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/wysiwyg/config_template.php",
 					"preview"  => CFCORE_PATH . "fields/wysiwyg/preview.php",
@@ -242,11 +242,11 @@ class Caldera_Forms_Fields {
 				),
 			),
 			'url'            => array(
-				"field"       => __( 'URL', 'caldera-forms' ),
+				"field"       => __( 'URL', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/chain.svg',
-				"description" => __( 'URL input for website addresses', 'caldera-forms' ),
+				"description" => __( 'URL input for website addresses', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
-				"category"    => __( 'Basic', 'caldera-forms' ),
+				"category"    => __( 'Basic', 'caldera-forms-community' ),
 				"setup"       => array(
 					"preview"  => CFCORE_PATH . "fields/url/preview.php",
 					"template" => CFCORE_PATH . "fields/url/config.php"
@@ -255,10 +255,10 @@ class Caldera_Forms_Fields {
 
 			//eCommerce
 			'credit_card_number' => array(
-				"field"       => __( 'Credit Card Number', 'caldera-forms' ),
-				"description" => __( 'Credit Card Number With Validation', 'caldera-forms' ),
+				"field"       => __( 'Credit Card Number', 'caldera-forms-community' ),
+				"description" => __( 'Credit Card Number With Validation', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
-				"category"    => __( 'eCommerce', 'caldera-forms' ),
+				"category"    => __( 'eCommerce', 'caldera-forms-community' ),
 				'icon'        => CFCORE_URL . 'assets/build/images/credit-card.svg',
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/credit_card_number/config.php",
@@ -269,11 +269,11 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'credit_card_exp' => array(
-				"field"       => __( 'Credit Card Expiration Date', 'caldera-forms' ),
-				"description" => __( 'Credit Card Expiration Date With Validation', 'caldera-forms' ),
+				"field"       => __( 'Credit Card Expiration Date', 'caldera-forms-community' ),
+				"description" => __( 'Credit Card Expiration Date With Validation', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
 				'icon'        => CFCORE_URL . 'assets/build/images/credit-card.svg',
-				"category"    => __( 'eCommerce', 'caldera-forms' ),
+				"category"    => __( 'eCommerce', 'caldera-forms-community' ),
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/credit_card_exp/config.php",
 					"preview"  => CFCORE_PATH . "fields/credit_card_exp/preview.php"
@@ -283,11 +283,11 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'credit_card_cvc' => array(
-				"field"       => __( 'Credit Card CVC', 'caldera-forms' ),
-				"description" => __( 'Credit Card CVC With Validation', 'caldera-forms' ),
+				"field"       => __( 'Credit Card CVC', 'caldera-forms-community' ),
+				"description" => __( 'Credit Card CVC With Validation', 'caldera-forms-community' ),
 				'icon'        => CFCORE_URL . 'assets/build/images/credit-card.svg',
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
-				"category"    => __( 'eCommerce', 'caldera-forms' ),
+				"category"    => __( 'eCommerce', 'caldera-forms-community' ),
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/credit_card_cvc/config.php",
 					"preview"  => CFCORE_PATH . "fields/credit_card_cvc/preview.php"
@@ -300,29 +300,29 @@ class Caldera_Forms_Fields {
 
 			//special
 			'calculation'      => array(
-				"field"       => __( 'Calculation', 'caldera-forms' ),
+				"field"       => __( 'Calculation', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/calculation/field.php",
 				"handler"     => array( Caldera_Forms::get_instance(), "run_calculation" ),
 				'icon'          => CFCORE_URL . 'assets/build/images/calculator.svg',
-				"category"    => __( 'Special', 'caldera-forms' ),
-				"description" => __( 'Calculate values', 'caldera-forms' ),
+				"category"    => __( 'Special', 'caldera-forms-community' ),
+				"description" => __( 'Calculate values', 'caldera-forms-community' ),
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/calculation/config.php",
 					"preview"  => CFCORE_PATH . "fields/calculation/preview.php",
 					"default"  => array(
 						'element' => 'h3',
 						'classes' => 'total-line',
-						'before'  => __( 'Total', 'caldera-forms' ) . ':',
+						'before'  => __( 'Total', 'caldera-forms-community' ) . ':',
 						'after'   => ''
 					),
 
 				),
 			),
 			'range_slider'     => array(
-				"field"       => __( 'Range Slider', 'caldera-forms' ),
+				"field"       => __( 'Range Slider', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/range_slider/field.php",
-				"category"    => __( 'Special', 'caldera-forms' ),
-				"description" => __( 'Range Slider input field', 'caldera-forms' ),
+				"category"    => __( 'Special', 'caldera-forms-community' ),
+				"description" => __( 'Range Slider input field', 'caldera-forms-community' ),
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/range_slider/config.php",
 					"preview"  => CFCORE_PATH . "fields/range_slider/preview.php",
@@ -348,11 +348,11 @@ class Caldera_Forms_Fields {
 				),
 			),
 			'star_rating'      => array(
-				"field"       => __( 'Star Rating', 'caldera-forms' ),
+				"field"       => __( 'Star Rating', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/star-rate/field.php",
-				"category"    => __( 'Special', 'caldera-forms' ),
+				"category"    => __( 'Special', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/star.svg',
-				"description" => __( 'Star rating input for feedback', 'caldera-forms' ),
+				"description" => __( 'Star rating input for feedback', 'caldera-forms-community' ),
 				"viewer"      => array( Caldera_Forms::get_instance(), 'star_rating_viewer' ),
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/star-rate/config.php",
@@ -374,10 +374,10 @@ class Caldera_Forms_Fields {
 				),
 			),
 			'utm' => array(
-				'field'       => __( 'UTM', 'caldera-forms' ),
+				'field'       => __( 'UTM', 'caldera-forms-community' ),
 				'file'        => CFCORE_PATH . 'fields/utm/field.php',
-				'category'    => __( 'Special', 'caldera-forms' ),
-				'description' => __( 'Capture all UTM tags', 'caldera-forms' ),
+				'category'    => __( 'Special', 'caldera-forms-community' ),
+				'description' => __( 'Capture all UTM tags', 'caldera-forms-community' ),
 				'setup'       => array(
 					'template'      => CFCORE_PATH . 'fields/utm/config.php',
 					'preview'       => CFCORE_PATH . 'fields/utm/preview.php',
@@ -390,10 +390,10 @@ class Caldera_Forms_Fields {
 				'handler'     => array( 'Caldera_Forms_Field_Utm', 'handler' )
 			),
             'gdpr' => array(
-                "field"       => __( 'Consent Field', 'caldera-forms' ),
-                "description" => __( 'Record consent to collect personally identifying information (PII).', 'caldera-forms' ),
+                "field"       => __( 'Consent Field', 'caldera-forms-community' ),
+                "description" => __( 'Record consent to collect personally identifying information (PII).', 'caldera-forms-community' ),
                 "file"        => CFCORE_PATH . "fields/gdpr/field.php",
-                "category"    => __( 'Special', 'caldera-forms' ),
+                "category"    => __( 'Special', 'caldera-forms-community' ),
                 "setup"       => array(
                     "template" => CFCORE_PATH . "fields/gdpr/config_template.php",
                     "preview"  => CFCORE_PATH . "fields/gdpr/preview.php",
@@ -406,21 +406,21 @@ class Caldera_Forms_Fields {
             ),
 			//file
 			'file'             => array(
-				"field"       => __( 'File', 'caldera-forms' ),
-				"description" => __( 'Basic HTML5 File Uploader', 'caldera-forms' ),
+				"field"       => __( 'File', 'caldera-forms-community' ),
+				"description" => __( 'Basic HTML5 File Uploader', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/file/field.php",
 				'icon'          => CFCORE_URL . 'assets/build/images/cloud-upload.svg',
 				"viewer"      => array( Caldera_Forms::get_instance(), 'handle_file_view' ),
-				"category"    => __( 'File', 'caldera-forms' ),
+				"category"    => __( 'File', 'caldera-forms-community' ),
 				"setup"       => array(
 					"preview"  => CFCORE_PATH . "fields/file/preview.php",
 					"template" => CFCORE_PATH . "fields/file/config_template.php"
 				)
 			),
 			'advanced_file'    => array(
-				"field"       => __( 'Advanced File Uploader (1.0)', 'caldera-forms' ),
+				"field"       => __( 'Advanced File Uploader (1.0)', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/cloud-upload.svg',
-				"description" => __( 'File upload field with more features than standard HTML5 input.', 'caldera-forms' ),
+				"description" => __( 'File upload field with more features than standard HTML5 input.', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/advanced_file/field.php",
 				"viewer"      => array( Caldera_Forms::get_instance(), 'handle_file_view' ),
 				"category"    => $deprecated,
@@ -436,10 +436,10 @@ class Caldera_Forms_Fields {
 
 			//content
 			'html'             => array(
-				"field"       => __( 'HTML', 'caldera-forms' ),
-				"description" => __( 'Add text/html content', 'caldera-forms' ),
+				"field"       => __( 'HTML', 'caldera-forms-community' ),
+				"description" => __( 'Add text/html content', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/html/field.php",
-				"category"    => __( 'Content', 'caldera-forms' ),
+				"category"    => __( 'Content', 'caldera-forms-community' ),
 				"icon"        => CFCORE_URL . "fields/html/icon.png",
 				"capture"     => false,
 				"setup"       => array(
@@ -454,10 +454,10 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'summary'             => array(
-				"field"       => __( 'Summary', 'caldera-forms' ),
-				"description" => __( 'Live updating summary of submission', 'caldera-forms' ),
+				"field"       => __( 'Summary', 'caldera-forms-community' ),
+				"description" => __( 'Live updating summary of submission', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/summary/field.php",
-				"category"    => __( 'Content', 'caldera-forms' ),
+				"category"    => __( 'Content', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/list.svg',
 				"capture"     => false,
 				"setup"       => array(
@@ -470,10 +470,10 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'section_break'    => array(
-				"field"       => __( 'Section Break', 'caldera-forms' ),
-				"description" => __( 'An HR tag to separate sections of your form.', 'caldera-forms' ),
+				"field"       => __( 'Section Break', 'caldera-forms-community' ),
+				"description" => __( 'An HR tag to separate sections of your form.', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/section-break/section-break.php",
-				"category"    => __( 'Content', 'caldera-forms' ),
+				"category"    => __( 'Content', 'caldera-forms-community' ),
 				"capture"     => false,
 				"setup"       => array(
 					"template"      => CFCORE_PATH . "fields/section-break/config.php",
@@ -488,11 +488,11 @@ class Caldera_Forms_Fields {
 
 			//select
 			'dropdown'         => array(
-				"field"       => __( 'Dropdown Select', 'caldera-forms' ),
-				"description" => __( 'Dropdown Select', 'caldera-forms' ),
+				"field"       => __( 'Dropdown Select', 'caldera-forms-community' ),
+				"description" => __( 'Dropdown Select', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/plus.svg',
 				"file"        => CFCORE_PATH . "fields/dropdown/field.php",
-				"category"    => __( 'Select', 'caldera-forms' ),
+				"category"    => __( 'Select', 'caldera-forms-community' ),
 				"options"     => "single",
 				"static"      => true,
 				"viewer"      => array( Caldera_Forms::get_instance(), 'filter_options_calculator' ),
@@ -503,11 +503,11 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'checkbox'         => array(
-				"field"       => __( 'Checkbox', 'caldera-forms' ),
-				"description" => __( 'Checkbox', 'caldera-forms' ),
+				"field"       => __( 'Checkbox', 'caldera-forms-community' ),
+				"description" => __( 'Checkbox', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/plus.svg',
 				"file"        => CFCORE_PATH . "fields/checkbox/field.php",
-				"category"    => __( 'Select', 'caldera-forms' ),
+				"category"    => __( 'Select', 'caldera-forms-community' ),
 				"options"     => "multiple",
 				"static"      => true,
 				"viewer"      => array( Caldera_Forms::get_instance(), 'filter_options_calculator' ),
@@ -518,11 +518,11 @@ class Caldera_Forms_Fields {
 				),
 			),
 			'radio'            => array(
-				"field"       => __( 'Radio', 'caldera-forms' ),
-				"description" => __( 'Radio', 'caldera-forms' ),
+				"field"       => __( 'Radio', 'caldera-forms-community' ),
+				"description" => __( 'Radio', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/plus.svg',
 				"file"        => CFCORE_PATH . "fields/radio/field.php",
-				"category"    => __( 'Select', 'caldera-forms' ),
+				"category"    => __( 'Select', 'caldera-forms-community' ),
 				"options"     => true,
 				"static"      => true,
 				"viewer"      => array( Caldera_Forms::get_instance(), 'filter_options_calculator' ),
@@ -532,10 +532,10 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'filtered_select2' => array(
-				"field"       => __( 'Autocomplete', 'caldera-forms' ),
+				"field"       => __( 'Autocomplete', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/select2/field/field.php",
 				'icon'          => CFCORE_URL . 'assets/build/images/plus.svg',
-				"category"    => __( 'Select', 'caldera-forms' ),
+				"category"    => __( 'Select', 'caldera-forms-community' ),
 				"description" => 'Select2 dropdown',
 				"options"     => "multiple",
 				"static"      => true,
@@ -551,11 +551,11 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'date_picker'      => array(
-				"field"       => __( 'Date Picker', 'caldera-forms' ),
-				"description" => __( 'Date Picker', 'caldera-forms' ),
+				"field"       => __( 'Date Picker', 'caldera-forms-community' ),
+				"description" => __( 'Date Picker', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/plus.svg',
 				"file"        => CFCORE_PATH . "fields/date_picker/datepicker.php",
-				"category"    => __( 'Select', 'caldera-forms' ),
+				"category"    => __( 'Select', 'caldera-forms-community' ),
 				"setup"       => array(
 					"preview"  => CFCORE_PATH . "fields/date_picker/preview.php",
 					"template" => CFCORE_PATH . "fields/date_picker/setup.php",
@@ -571,9 +571,9 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'toggle_switch'    => array(
-				"field"       => __( 'Toggle Switch', 'caldera-forms' ),
-				"description" => __( 'Toggle Switch', 'caldera-forms' ),
-				"category"    => __( 'Select', 'caldera-forms' ),
+				"field"       => __( 'Toggle Switch', 'caldera-forms-community' ),
+				"description" => __( 'Toggle Switch', 'caldera-forms-community' ),
+				"category"    => __( 'Select', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/plus.svg',
 				"file"        => CFCORE_PATH . "fields/toggle_switch/field.php",
 				"viewer"      => array( Caldera_Forms::get_instance(), 'filter_options_calculator' ),
@@ -585,10 +585,10 @@ class Caldera_Forms_Fields {
 				),
 			),
 			'color_picker'     => array(
-				"field"       => __( 'Color Picker', 'caldera-forms' ),
-				"description" => __( 'Color Picker', 'caldera-forms' ),
+				"field"       => __( 'Color Picker', 'caldera-forms-community' ),
+				"description" => __( 'Color Picker', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/paint-brush.svg',
-				"category"    => __( 'Select', 'caldera-forms' ),
+				"category"    => __( 'Select', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/generic-input.php",
 				"setup"       => array(
 					"preview"  => CFCORE_PATH . "fields/color_picker/preview.php",
@@ -605,11 +605,11 @@ class Caldera_Forms_Fields {
 				)
 			),
 			'states'           => array(
-				"field"       => __( 'State/ Province Select', 'caldera-forms' ),
+				"field"       => __( 'State/ Province Select', 'caldera-forms-community' ),
 				'icon'          => CFCORE_URL . 'assets/build/images/plus.svg',
-				"description" => __( 'Dropdown select for US states and Canadian provinces.', 'caldera-forms' ),
+				"description" => __( 'Dropdown select for US states and Canadian provinces.', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/states/field.php",
-				"category"    => __( 'Select', 'caldera-forms' ),
+				"category"    => __( 'Select', 'caldera-forms-community' ),
 				"placeholder" => false,
 				"setup"       => array(
 					"template" => CFCORE_PATH . "fields/states/config_template.php",
@@ -621,8 +621,8 @@ class Caldera_Forms_Fields {
 
 			//discontinued
 			'recaptcha'        => array(
-				"field"       => __( 'reCAPTCHA', 'caldera-forms' ),
-				"description" => __( 'reCAPTCHA anti-spam field', 'caldera-forms' ),
+				"field"       => __( 'reCAPTCHA', 'caldera-forms-community' ),
+				"description" => __( 'reCAPTCHA anti-spam field', 'caldera-forms-community' ),
 				"file"        => CFCORE_PATH . "fields/recaptcha/field.php",
 				"category"    => $deprecated,
 				"handler"     => array( Caldera_Forms::get_instance(), 'captcha_check' ),

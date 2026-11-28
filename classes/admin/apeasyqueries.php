@@ -16,7 +16,7 @@ class Caldera_Forms_Admin_APEasyQueries extends Caldera_Forms_Admin_APSetup {
 	 */
 	public function add_type() {
 		if( defined( 'CAEQ_PATH' ) ){
-			printf( '<option value="easy-query"{{#is auto_type value="easy-query"}} selected="selected"{{/is}}>%s</option>', esc_html__( 'Easy Query', 'caldera-forms' ) );
+			printf( '<option value="easy-query"{{#is auto_type value="easy-query"}} selected="selected"{{/is}}>%s</option>', esc_html__( 'Easy Query', 'caldera-forms-community' ) );
 		}
 	}
 
@@ -31,7 +31,7 @@ class Caldera_Forms_Admin_APEasyQueries extends Caldera_Forms_Admin_APSetup {
 		?>
 		<div class="caldera-config-group caldera-config-group-auto-easy-query auto-populate-type-panel" style="display:none;">
 			<label for="cf-auto-populate-easy-queries">
-				<?php esc_html_e( 'Easy Queries', 'caldera-forms' ); ?>
+				<?php esc_html_e( 'Easy Queries', 'caldera-forms-community' ); ?>
 			</label>
 			<div class="caldera-config-field">
 				<select id="cf-auto-populate-easy-queries" class="block-input field-config" name="{{_name}}[easy-query]">";

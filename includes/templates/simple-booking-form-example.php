@@ -5,10 +5,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
   '_last_updated' => 'Mon, 30 Jan 2017 13:27:42 +0000',
   'ID' => 'simple-booking-form',
   'cf_version' => '1.5.0-b-2',
-  'name' => __( 'Simple Booking Form', 'caldera-forms' ),
+  'name' => __( 'Simple Booking Form', 'caldera-forms-community' ),
   'scroll_top' => 1,
   'description' => '																												',
-  'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms' ),
+  'success' => __( 'Form has been successfully submitted. Thank you.', 'caldera-forms-community' ),
   'db_support' => 1,
   'pinned' => 0,
   'hide_form' => 1,
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_185917',
       'type' => 'text',
-      'label' => __( 'First Name', 'caldera-forms' ),
+      'label' => __( 'First Name', 'caldera-forms-community' ),
       'slug' => 'first_name',
       'conditions' => 
       array(
@@ -60,7 +60,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_6892512',
       'type' => 'text',
-      'label' => __( 'Last Name', 'caldera-forms' ),
+      'label' => __( 'Last Name', 'caldera-forms-community' ),
       'slug' => 'last_name',
       'conditions' => 
       array(
@@ -81,7 +81,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_2254781',
       'type' => 'phone_better',
-      'label' => __( 'Mobile Number', 'caldera-forms' ),
+      'label' => __( 'Mobile Number', 'caldera-forms-community' ),
       'slug' => 'mobile_number',
       'conditions' => 
       array(
@@ -102,7 +102,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_7900587',
       'type' => 'email',
-      'label' => __( 'Email Address', 'caldera-forms' ),
+      'label' => __( 'Email Address', 'caldera-forms-community' ),
       'slug' => 'email_address',
       'conditions' => 
       array(
@@ -121,7 +121,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_9356744',
       'type' => 'text',
-      'label' => __( 'Check in date', 'caldera-forms' ),
+      'label' => __( 'Check in date', 'caldera-forms-community' ),
       'slug' => 'check_in_date',
       'conditions' => 
       array(
@@ -142,7 +142,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_9099709',
       'type' => 'text',
-      'label' => __( 'Check out date', 'caldera-forms' ),
+      'label' => __( 'Check out date', 'caldera-forms-community' ),
       'slug' => 'check_out_date',
       'conditions' => 
       array(
@@ -163,7 +163,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_6496615',
       'type' => 'number',
-      'label' => __( 'Number of adults', 'caldera-forms' ),
+      'label' => __( 'Number of adults', 'caldera-forms-community' ),
       'slug' => 'number_of_adults',
       'conditions' => 
       array(
@@ -185,7 +185,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_5630664',
       'type' => 'number',
-      'label' => __( 'Number of children', 'caldera-forms' ),
+      'label' => __( 'Number of children', 'caldera-forms-community' ),
       'slug' => 'number_of_children',
       'conditions' => 
       array(
@@ -206,7 +206,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_4089741',
       'type' => 'paragraph',
-      'label' => __( 'Comments', 'caldera-forms' ),
+      'label' => __( 'Comments', 'caldera-forms-community' ),
       'slug' => 'comments',
       'conditions' => 
       array(
@@ -225,7 +225,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
     array(
       'ID' => 'fld_7167496',
       'type' => 'button',
-      'label' => __( 'Submit', 'caldera-forms' ),
+      'label' => __( 'Submit', 'caldera-forms-community' ),
       'slug' => 'submit',
       'conditions' => 
       array(
@@ -248,13 +248,13 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
   'mailer' => 
   array(
     'on_insert' => 1,
-    'sender_name' => __( 'Caldera Forms Notification', 'caldera-forms' ),
+    'sender_name' => __( 'Caldera Forms Notification', 'caldera-forms-community' ),
     'sender_email' => 'admin@admin.admin',
     'reply_to' => '',
     'email_type' => 'html',
     'recipients' => '',
     'bcc_to' => '',
-    'email_subject' => __( 'Simple Booking Form', 'caldera-forms' ),
+    'email_subject' => __( 'Simple Booking Form', 'caldera-forms-community' ),
     'email_message' => '{summary}',
   ),
   'conditional_groups' => 

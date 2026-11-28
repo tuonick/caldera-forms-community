@@ -9,10 +9,10 @@
 			<?php wp_nonce_field( 'cf_toolbar', 'cf_toolbar_actions' ); ?>
 			<span class="cf-tools-row">
 				<?php if( empty( $is_pinned ) ){ ?>
-				<button id="cf_forms_toggle" type="button" class="button hide-forms" title="<?php esc_attr_e( 'Click to close entry viewer', 'caldera-forms' ); ?>" style="padding: 3px; margin-top: 1px; margin-right: 18px; color: rgb(143, 143, 143);">				
+				<button id="cf_forms_toggle" type="button" class="button hide-forms" title="<?php esc_attr_e( 'Click to close entry viewer', 'caldera-forms-community' ); ?>" style="padding: 3px; margin-top: 1px; margin-right: 18px; color: rgb(143, 143, 143);">				
 					<span class="dashicons dashicons-admin-collapse"></span>
 					<span class="screen-reader-text">
-						<?php esc_html_e( 'Close', 'caldera-forms' ); ?>
+						<?php esc_html_e( 'Close', 'caldera-forms-community' ); ?>
 					</span>
 				</button>
 				<?php } ?>				
@@ -32,7 +32,7 @@
 					    data-nonce="<?php echo esc_attr( wp_create_nonce( 'view_entries' ) ); ?>"
 						data-status="active"
 					    data-perpage="<?php echo esc_attr( Caldera_Forms_Entry_Viewer::entries_per_page() ); ?>"
-					><?php esc_html_e('Active', 'caldera-forms'); ?> <span class="current-status-count"></span></button>
+					><?php esc_html_e('Active', 'caldera-forms-community'); ?> <span class="current-status-count"></span></button>
 					<button type="button" class="status_toggles button ajax-trigger" style="margin-top: 1px; margin-right: 10px;"
 						data-before="cf_set_limits"
 						data-action="browse_entries"
@@ -47,30 +47,30 @@
 						data-perpage="<?php echo esc_attr( Caldera_Forms_Entry_Viewer::entries_per_page() ); ?>"
 						data-nonce="<?php echo esc_attr( wp_create_nonce( 'view_entries' ) ); ?>"
 				        data-status="trash"
-					><?php echo esc_html_x( 'Trash', 'Status: In trash', 'caldera-forms' ); ?> <span class="current-status-count"></span></button>
+					><?php echo esc_html_x( 'Trash', 'Status: In trash', 'caldera-forms-community' ); ?> <span class="current-status-count"></span></button>
 				</span>
 				<a href="" role="button" class="button caldera-forms-entry-exporter">
-					<?php esc_html_e( 'Export All', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Export All', 'caldera-forms-community' ); ?>
 				</a>
 				
 			</span>
 			<span class="cf-tools-row cf-tools-row-second">
 				<label for="cf_bulk_action" class="screen-reader-text">
-					<?php esc_html_e( 'Bulk Action For Entries', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Bulk Action For Entries', 'caldera-forms-community' ); ?>
 				</label>
 				<select id="cf_bulk_action" name="action" style="vertical-align: top;">
 					<option selected="selected" value="">
-						<?php esc_html_e( 'Bulk Actions', 'caldera-forms' ); ?>
+						<?php esc_html_e( 'Bulk Actions', 'caldera-forms-community' ); ?>
 					</option>
 					<option value="export">
-						<?php esc_html_e( 'Export Selected', 'caldera-forms' ); ?>
+						<?php esc_html_e( 'Export Selected', 'caldera-forms-community' ); ?>
 					</option>
 					<option value="trash">
-						<?php esc_html_e( 'Move to Trash', 'caldera-forms' ); ?>
+						<?php esc_html_e( 'Move to Trash', 'caldera-forms-community' ); ?>
 					</option>
 				</select>
 				<button type="button" class="button cf-bulk-action">
-					<?php esc_html_e( 'Apply', 'caldera-forms' ); ?>
+					<?php esc_html_e( 'Apply', 'caldera-forms-community' ); ?>
 				</button>
 			</span>
 

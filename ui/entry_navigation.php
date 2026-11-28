@@ -24,7 +24,7 @@ function setup_pagination(obj){
 		active			= obj.rawData.active,		
 		toggles			= jQuery('.status_toggles'),
 		exporter		= jQuery('.caldera-entry-exporter'),
-		tense			= ( total === 1 ? ' <?php esc_html_e('item', 'caldera-forms' ); ?>' : ' <?php esc_html_e('items', 'caldera-forms' ); ?>' ),
+		tense			= ( total === 1 ? ' <?php esc_html_e('item', 'caldera-forms-community' ); ?>' : ' <?php esc_html_e('items', 'caldera-forms-community' ); ?>' ),
 		pages			= obj.rawData.pages,
 		current			= obj.rawData.current_page,
 		form			= obj.params.trigger.data('form'),

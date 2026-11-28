@@ -182,7 +182,8 @@ Third-party add-ons and integrations:
 
 == Installation ==
 
-Upload the caldera-forms folder to /wp-content/plugins/
+Upload the caldera-forms-community folder to /wp-content/plugins/ (or use Plugins > Add New > Upload Plugin with the release zip).
+If the original Caldera Forms is installed, deactivate it first: forms, entries and settings are kept, as both use the same database tables. Never activate both at the same time.
 Activate the plugin through the 'Plugins' menu in WordPress
 Navigate to 'Caldera Forms' in wp-admin.
 

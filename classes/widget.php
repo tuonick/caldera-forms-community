@@ -14,7 +14,7 @@ class Caldera_Forms_Widget extends WP_Widget {
 	 */
 	function __construct() {
 		// Instantiate the parent object
-		parent::__construct( false, __('Caldera Form', 'caldera-forms' ) );
+		parent::__construct( false, __('Caldera Form', 'caldera-forms-community' ) );
 
 		/**
 		 * Runs after Caldera Forms widget is initialized
@@ -81,11 +81,11 @@ class Caldera_Forms_Widget extends WP_Widget {
 		
 		do_action( 'caldera_forms_widget_form_start', $instance );
 
-		echo "<p><label for=\" " . esc_attr( $this->get_field_id('title') ) . "\">" . esc_html__('Title', 'caldera-forms') . ": <input class=\"widefat\" id=\"" . esc_attr( $this->get_field_id('title') ) . "\" name=\"" . esc_attr( $this->get_field_name('title') ) . "\" type=\"text\" value=\"" . esc_attr($title). "\" /></label></p>\r\n";
+		echo "<p><label for=\" " . esc_attr( $this->get_field_id('title') ) . "\">" . esc_html__('Title', 'caldera-forms-community') . ": <input class=\"widefat\" id=\"" . esc_attr( $this->get_field_id('title') ) . "\" name=\"" . esc_attr( $this->get_field_name('title') ) . "\" type=\"text\" value=\"" . esc_attr($title). "\" /></label></p>\r\n";
 		// get forms
 		$forms = Caldera_Forms_Forms::get_forms( true );
 
-		echo "<p><label for=\" " . esc_attr( $this->get_field_id('title') ) . "\">" . esc_html__('Form', 'caldera-forms') . ": </label><select style=\"width:100%;\" name=\"" . esc_attr( $this->get_field_name('form') ) . "\">\r\n";
+		echo "<p><label for=\" " . esc_attr( $this->get_field_id('title') ) . "\">" . esc_html__('Form', 'caldera-forms-community') . ": </label><select style=\"width:100%;\" name=\"" . esc_attr( $this->get_field_name('form') ) . "\">\r\n";
 		echo "<option value=\"\"></option>\r\n";
 		if(!empty($forms)){
 

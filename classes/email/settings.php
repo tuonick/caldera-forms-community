@@ -260,7 +260,7 @@ class Caldera_Forms_Email_Settings {
 	 */
 	public static function ui() {
 		if (  ! version_compare( PHP_VERSION, '5.4.0', '>=' ) ) {
-            echo'<div id="cf-email-settings-ui" aria-hidden="true" style="visibility: hidden;">' . esc_html__( 'Switching email services requires PHP 5.4 or later. PHP 5.6 is strongly recommended.', 'caldera-forms' ) .'</div>';
+            echo'<div id="cf-email-settings-ui" aria-hidden="true" style="visibility: hidden;">' . esc_html__( 'Switching email services requires PHP 5.4 or later. PHP 5.6 is strongly recommended.', 'caldera-forms-community' ) .'</div>';
 		}else{
 			include CFCORE_PATH . '/ui/emails/settings.php';
 

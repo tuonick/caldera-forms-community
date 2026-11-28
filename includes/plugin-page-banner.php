@@ -248,7 +248,7 @@ function caldera_forms_activation_admin_notice() {
 				<header>
 					<img src="<?php echo esc_attr( CFCORE_URL ); ?>/assets/images/new-icon.png"  class="caldera_forms-logo" style="width:80px;hieght:80px;"/>
 
-					<h3><?php esc_html_e( 'Thanks for installing Caldera Forms','caldera-forms'); ?></h3>
+					<h3><?php esc_html_e( 'Thanks for installing Caldera Forms','caldera-forms-community'); ?></h3>
 
 					<?php printf('<a href="%1$s" class="dismiss"></a>', '?caldera_forms_notice_ignore=0'); ?>
 				</header>
@@ -257,14 +257,14 @@ function caldera_forms_activation_admin_notice() {
 					<div class="caldera_forms-banner-action">
 						<a href="https://calderaforms.com/getting-started?utm_source=wordpress&utm_medium=plugin-page&utm_term=v<?php echo esc_attr( CFCORE_VER ); ?>&utm_campaign=post-install-banner">
 							<span class="dashicons dashicons-admin-settings"></span>
-							<?php esc_html_e('Get Started','caldera-forms'); ?>
+							<?php esc_html_e('Get Started','caldera-forms-community'); ?>
 						</a>
 					</div>
 
 					<div class="caldera_forms-banner-action">
 						<a href="https://calderaforms.com/caldera-forms-add-ons?utm_source=wordpress&utm_medium=plugin-page&utm_term=v<?php echo esc_attr( CFCORE_VER ); ?>&utm_campaign=post-install-banner" target="_blank">
 							<span class="dashicons dashicons-download"></span>
-							<?php esc_html_e('Go Further','caldera-forms'); ?>
+							<?php esc_html_e('Go Further','caldera-forms-community'); ?>
 						</a>
 					</div>
 
@@ -274,10 +274,10 @@ function caldera_forms_activation_admin_notice() {
 							<form action="//CalderaWP.us10.list-manage.com/subscribe/post?u=e8aeee202b02c1fe9eab2037c&amp;id=f402a6993d" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
 								<div class="mc-field-group">
 									<p><small>
-											<?php esc_html_e('Get notified of plugin updates:','caldera-forms'); ?>
+											<?php esc_html_e('Get notified of plugin updates:','caldera-forms-community'); ?>
 										</small></p>
-									<input type="email" value="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>" name="EMAIL" class="email" id="mce-EMAIL" placeholder="<?php esc_attr_e('Email Address', 'caldera-forms'); ?>" required>
-									<input type="submit" value="<?php esc_attr_e('Subscribe', 'caldera-forms'); ?>" name="subscribe" id="mc-embedded-subscribe" class="submit-button" style="background-color:#ff7e30">
+									<input type="email" value="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>" name="EMAIL" class="email" id="mce-EMAIL" placeholder="<?php esc_attr_e('Email Address', 'caldera-forms-community'); ?>" required>
+									<input type="submit" value="<?php esc_attr_e('Subscribe', 'caldera-forms-community'); ?>" name="subscribe" id="mc-embedded-subscribe" class="submit-button" style="background-color:#ff7e30">
 
 								</div>
 								<div id="mce-responses" class="clear">

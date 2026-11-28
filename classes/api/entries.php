@@ -112,9 +112,9 @@ class Caldera_Forms_API_Entries extends Caldera_Forms_API_CRUD {
 
 		$result = Caldera_Forms_Entry_Bulk::delete_entries( array( $request[ 'entry_id' ] ) );
 		if( $result ){
-			return new Caldera_Forms_API_Response( __( 'Entry Deleted', 'caldera-forms' ), 200, array() );
+			return new Caldera_Forms_API_Response( __( 'Entry Deleted', 'caldera-forms-community' ), 200, array() );
 		}else{
-			return new Caldera_Forms_API_Error( 'not-deleted', __( 'Entry Not Deleted', 'caldera-forms' ) );
+			return new Caldera_Forms_API_Error( 'not-deleted', __( 'Entry Not Deleted', 'caldera-forms-community' ) );
 		}
 	}
 
@@ -135,7 +135,7 @@ class Caldera_Forms_API_Entries extends Caldera_Forms_API_CRUD {
         if( false === Caldera_Forms_Forms::is_internal_form( $formID ) ){
             $data = array(
                 'deleted' => false,
-                'message' =>  __( 'Form not found', 'caldera-forms')
+                'message' =>  __( 'Form not found', 'caldera-forms-community')
             );
             return new Caldera_Forms_API_Response( $data, 404, array() );
         }
@@ -151,14 +151,14 @@ class Caldera_Forms_API_Entries extends Caldera_Forms_API_CRUD {
             Caldera_Forms_Entry_Bulk::delete_entries( $entryIds );
             $data = array(
                 'deleted' => true,
-                'message' =>  __( 'Entries deleted', 'caldera-forms')
+                'message' =>  __( 'Entries deleted', 'caldera-forms-community')
             );
             return new Caldera_Forms_API_Response( $data, 200, array() );
 
         } else {
             $data = array(
                 'deleted' => false,
-                'message' =>  __( 'No entries found', 'caldera-forms')
+                'message' =>  __( 'No entries found', 'caldera-forms-community')
             );
             return new Caldera_Forms_API_Response( $data, 404, array() );
         }

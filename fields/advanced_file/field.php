@@ -21,9 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	}
 	if( empty( $field['config']['multi_upload_text'] ) ){
-		$field['config']['multi_upload_text'] = __( 'Add File', 'caldera-forms' );
+		$field['config']['multi_upload_text'] = __( 'Add File', 'caldera-forms-community' );
 		if( !empty( $field['config']['multi_upload'] ) ){
-			$field['config']['multi_upload_text'] = __( 'Add Files', 'caldera-forms' );
+			$field['config']['multi_upload_text'] = __( 'Add Files', 'caldera-forms-community' );
 		}
 	}
 
@@ -67,9 +67,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	$field['config']['max_size'] = wp_max_upload_size();
 
 	$field['config']['notices'] = array(
-		'file_exceeds_size_limit' => esc_html__( 'File exceeds the maximum upload size for this site.', 'caldera-forms' ),
-		'zero_byte_file' => esc_html__( 'This file is empty. Please try another.', 'caldera-forms' ),
-		'invalid_filetype' => esc_html__( 'This file type is not allowed. Please try another.', 'caldera-forms' ),
+		'file_exceeds_size_limit' => esc_html__( 'File exceeds the maximum upload size for this site.', 'caldera-forms-community' ),
+		'zero_byte_file' => esc_html__( 'This file is empty. Please try another.', 'caldera-forms-community' ),
+		'invalid_filetype' => esc_html__( 'This file type is not allowed. Please try another.', 'caldera-forms-community' ),
 	);
 
 ?><?php echo $wrapper_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-built, escaped markup from Caldera_Forms::render_field() ($field_structure). ?>
