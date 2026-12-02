@@ -386,8 +386,9 @@ class Caldera_Forms_Save_Final {
 				} else {
 					$delimiter = ',';
 				}
-				fputcsv( $df, $labels, $delimiter );
-				fputcsv( $df, $submission, $delimiter );
+				// PHP84-FIX: $escape must be passed explicitly (deprecated since PHP 8.4); '\\' keeps the previous output.
+				fputcsv( $df, $labels, $delimiter, '"', '\\' );
+				fputcsv( $df, $submission, $delimiter, '"', '\\' );
 				fclose( $df ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closes a socket or in-memory/php://output CSV stream, not a filesystem file.
 				$csv     = ob_get_clean();
 

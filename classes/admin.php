@@ -1570,7 +1570,8 @@ class Caldera_Forms_Admin {
 			$data = $csv_data[ 'data' ];
 			$headers = $csv_data[ 'headers' ];
 
-			fputcsv($df, $headers, $delimiter);
+			// PHP84-FIX: $escape must be passed explicitly (deprecated since PHP 8.4); '\\' keeps the previous output.
+			fputcsv($df, $headers, $delimiter, '"', '\\');
 			foreach($data as $row){
 				$csvrow = array();
 				foreach($headers as $key=>$label){
@@ -1597,7 +1598,7 @@ class Caldera_Forms_Admin {
 
 					$csvrow[] = $row[$key];
 				}
-				fputcsv($df, $row, $delimiter);
+				fputcsv($df, $row, $delimiter, '"', '\\'); // PHP84-FIX: explicit $escape
 			}
 			fclose($df); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closes a socket or in-memory/php://output CSV stream, not a filesystem file.
 			exit;
